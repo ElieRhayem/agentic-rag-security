@@ -1,0 +1,55 @@
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+class Settings(BaseSettings):
+
+    app_name: str = "University Policy Assistant"
+    app_env: str = "development"
+    app_host: str = "127.0.0.1"
+    app_port: int = 8000
+
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen3:4b"
+
+    ollama_timeout_seconds: int = Field(
+        default=180,
+        gt=0,
+    )
+
+    ollama_temperature: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=2.0,
+    )
+
+    ollama_context_window: int = Field(
+        default=4096,
+        gt=0,
+    )
+
+    ollama_max_tokens: int = Field(
+        default=2048,
+        gt=0,
+    )
+
+    ollama_keep_alive: str = "10m"
+    ollama_think: bool = False
+
+    model_config = SettingsConfigDict(
+        env_file=PROJECT_ROOT / ".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+
+    return Settings()
