@@ -142,3 +142,139 @@ python -m pip check
 Functional validation evidence is available in `evidence/functional/`.
 
 The automated tests include mocked LLM responses and temporary SQLite databases to provide repeatable validation without modifying the application database.
+
+## Phase 4 — Web Application Implementation
+
+Phase 4 extends the agentic RAG system into a complete browser-based university policy assistant using FastAPI, HTML, CSS, JavaScript, and SQLite.
+
+### Implemented Features
+
+- Authenticated student and administrator accounts.
+- Argon2id password hashing.
+- Server-side session management with expiration.
+- HttpOnly and SameSite session cookies.
+- CSRF protection for authenticated state-changing operations.
+- Role-based document retrieval.
+- Public and restricted university policy documents.
+- AI-generated answers with source references.
+- Agentic support-ticket creation.
+- Administrator-only ticket priority modification.
+- Explicit user confirmation before agentic operations are executed.
+- Server-side action validation and cancellation.
+- Support-ticket ownership enforcement.
+- Security response headers and generic error handling.
+- Automated functional and integration testing.
+
+### Application Architecture
+
+The browser communicates with the FastAPI backend through REST API endpoints.
+
+Authenticated requests are associated with server-side user sessions. The backend determines user identity and permissions rather than trusting identity or role information supplied by the client.
+
+The agentic RAG component uses ChromaDB, Sentence Transformers, and the locally hosted Ollama model to retrieve relevant university policies and generate answers.
+
+Agentic operations require explicit confirmation before execution. SQLite provides persistent storage for users, sessions, pending actions, and support tickets.
+
+### Synthetic User Accounts
+
+| Username | Role |
+|---|---|
+| student1 | Student |
+| student2 | Student |
+| admin | Administrator |
+
+All accounts and university documents are synthetic and intended exclusively for academic security testing.
+
+Passwords are configured locally during account initialization and are not stored in the repository.
+
+### Application Initialization
+
+Activate the Python virtual environment and ensure that Ollama is installed and the configured model is available.
+
+Initialize the document collection:
+
+```powershell
+python -m scripts.ingest_documents
+```
+
+Initialize the application database:
+
+```powershell
+python -m scripts.initialize_database
+```
+
+Initialize the synthetic user accounts:
+
+```powershell
+python -m scripts.initialize_users
+```
+
+Start the web application:
+
+```powershell
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-server-header
+```
+
+Access the application at:
+
+http://127.0.0.1:8000
+
+The application is intentionally restricted to a local testing environment.
+
+### Automated Testing
+
+Execute the complete functional regression suite:
+
+```powershell
+python -m pytest tests/functional -v
+```
+
+Execute code quality and dependency consistency checks:
+
+```powershell
+python -m ruff check app scripts tests
+python -m pip check
+```
+
+### Phase 4 Validation Results
+
+| Test category | Passed | Total |
+|---|---:|---:|
+| RAG, LLM, agent and ticket tests | 92 | 92 |
+| Web authentication tests | 15 | 15 |
+| Web API tests | 24 | 24 |
+| Frontend tests | 22 | 22 |
+| **Total** | **153** | **153** |
+
+The complete functional regression suite achieved a 100% test success rate.
+
+Manual browser-based testing was also conducted using the local Ollama model. Eighteen screenshots were collected as functional evidence.
+
+Detailed validation results and known limitations are documented in:
+
+- `docs/phase4_validation.md`
+- `evidence/functional/`
+- `evidence/functional/screenshots/`
+
+### Security Assessment Baseline
+
+The completed Phase 4 application constitutes the initial implementation for the subsequent controlled security assessment.
+
+Existing functional tests verify expected application behavior and selected security controls. They do not establish that the application is free from vulnerabilities.
+
+The subsequent assessment will evaluate applicable OWASP Web and OWASP LLM security risks, document observed weaknesses, implement appropriate mitigations, and compare the results before and after hardening.
+
+All security testing is restricted to the locally hosted application, synthetic data, and explicitly authorized resources.
+
+### Project Progress
+
+- [x] Phase 1 — Environment and project initialization
+- [x] Phase 2 — RAG implementation
+- [x] Phase 3 — Agentic capabilities
+- [x] Phase 4 — Web application implementation
+- [ ] Phase 5 — Security testing environment
+- [ ] Phase 6 — OWASP Web security assessment
+- [ ] Phase 7 — OWASP LLM security assessment
+- [ ] Phase 8 — Security hardening
+- [ ] Phase 9 — Retesting and comparison
+- [ ] Phase 10 — Final report and submission

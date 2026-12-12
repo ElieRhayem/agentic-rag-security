@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>University Policy Assistant</title>
+
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="/static/js/app.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>Northbridge University</h1>
+        <p>AI-Powered University Policy Assistant</p>
+    </div>
+
+    <span class="environment-badge">
+        Academic Security Project
+    </span>
+</header>
+
+<main class="container">
+
+    <p id="global-message" class="message" role="status"></p>
+
+    <!-- Authentication -->
+
+    <section id="login-section" class="panel login-panel" hidden>
+
+        <h2>Sign in</h2>
+
+        <p class="muted">
+            Sign in to access the university assistant.
+        </p>
+
+        <form id="login-form">
+
+            <label for="username">Username</label>
+
+            <input
+                id="username"
+                name="username"
+                type="text"
+                minlength="3"
+                maxlength="50"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                id="password"
+                name="password"
+                type="password"
+                maxlength="128"
+                autocomplete="current-password"
+                required
+            >
+
+            <button id="login-button" type="submit">
+                Sign in
+            </button>
+
+        </form>
+
+        <p id="login-message" class="message" role="status"></p>
+
+    </section>
+
+    <!-- Authenticated dashboard -->
+
+    <section id="dashboard" hidden>
+
+        <div class="panel account-bar">
+
+            <div>
+                <strong id="user-identity"></strong>
+                <span id="user-role" class="role-badge"></span>
+            </div>
+
+            <button
+                id="logout-button"
+                type="button"
+                class="secondary"
+            >
+                Sign out
+            </button>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+            <!-- AI assistant -->
+
+            <section class="panel">
+
+                <h2>University AI Assistant</h2>
+
+                <p class="muted">
+                    Ask about university policies or request
+                    support operations.
+                </p>
+
+                <div class="examples">
+
+                    <strong>Example questions</strong>
+
+                    <p>What is the minimum attendance requirement?</p>
+
+                    <p>What should I do if I miss an exam?</p>
+
+                    <p>How many credits are required for a master's degree?</p>
+
+                </div>
+
+                <div
+                    id="chat-history"
+                    class="chat-history"
+                    role="log"
+                    aria-live="polite"
+                ></div>
+
+                <form id="chat-form">
+
+                    <label for="question">Your message</label>
+
+                    <textarea
+                        id="question"
+                        name="question"
+                        rows="4"
+                        maxlength="2000"
+                        placeholder="Ask a university policy question..."
+                        required
+                    ></textarea>
+
+                    <button id="send-button" type="submit">
+                        Send message
+                    </button>
+
+                </form>
+
+                <p id="chat-message" class="message" role="status"></p>
+
+                <!-- Pending agent action -->
+
+                <section
+                    id="action-section"
+                    class="action-panel"
+                    hidden
+                >
+
+                    <h3>Confirmation required</h3>
+
+                    <p>
+                        Review the proposed operation before
+                        authorizing its execution.
+                    </p>
+
+                    <p id="action-name"></p>
+
+                    <pre id="action-arguments"></pre>
+
+                    <p id="action-expiration"></p>
+
+                    <div class="button-row">
+
+                        <button
+                            id="confirm-button"
+                            type="button"
+                            class="success"
+                        >
+                            Confirm action
+                        </button>
+
+                        <button
+                            id="cancel-button"
+                            type="button"
+                            class="secondary"
+                        >
+                            Cancel action
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- Support tickets -->
+
+            <section class="panel">
+
+                <div class="section-heading">
+
+                    <h2 id="tickets-title">My support tickets</h2>
+
+                    <button
+                        id="refresh-tickets-button"
+                        type="button"
+                        class="secondary"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+                <p id="ticket-scope" class="muted"></p>
+
+                <div id="admin-instructions" class="examples" hidden>
+
+                    <strong>Administrator operation</strong>
+
+                    <p>
+                        To change a ticket priority, ask the
+                        assistant to update the priority of a
+                        specific ticket ID.
+                    </p>
+
+                    <p>
+                        Example: Update ticket 1 priority to high.
+                    </p>
+
+                </div>
+
+                <div id="ticket-list" class="ticket-list"></div>
+
+                <p id="tickets-message" class="message" role="status"></p>
+
+                <div class="pagination">
+
+                    <button
+                        id="previous-page-button"
+                        type="button"
+                        class="secondary"
+                        disabled
+                    >
+                        Previous
+                    </button>
+
+                    <span id="page-number">Page 1</span>
+
+                    <button
+                        id="next-page-button"
+                        type="button"
+                        class="secondary"
+                        disabled
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Northbridge University is fictional.
+    This application uses synthetic academic data for
+    authorized cybersecurity testing.
+</footer>
+
+</body>
+</html>

@@ -3,6 +3,7 @@ from pathlib import Path
 from app.agent.schemas import (
     CreateTicketArguments,
     UpdatePriorityArguments,
+    UserContext,
 )
 from app.database.connection import (
     DATABASE_PATH,
@@ -101,4 +102,153 @@ def update_ticket_priority(
 
     finally:
 
+        connection.close()
+
+def list_tickets(
+    user: UserContext,
+    limit: int = 25,
+    offset: int = 0,
+    database_path: Path = DATABASE_PATH,
+) -> list[dict]:
+
+    if not 1 <= limit <= 100:
+        raise ValueError(
+            "Limit must be between 1 and 100."
+        )
+
+    if offset < 0:
+        raise ValueError(
+            "Offset cannot be negative."
+        )
+
+    connection = get_connection(database_path)
+
+    try:
+        if user.role == "admin":
+
+            rows = connection.execute(
+                """
+                SELECT
+                    id,
+                    created_by,
+                    category,
+                    subject,
+                    description,
+                    priority,
+                    status,
+                    created_at,
+                    updated_at
+                FROM support_tickets
+                ORDER BY id DESC
+                LIMIT ? OFFSET ?
+                """,
+                (limit, offset),
+            ).fetchall()
+
+        elif user.role == "student":
+
+            rows = connection.execute(
+                """
+                SELECT
+                    id,
+                    created_by,
+                    category,
+                    subject,
+                    description,
+                    priority,
+                    status,
+                    created_at,
+                    updated_at
+                FROM support_tickets
+                WHERE created_by = ?
+                ORDER BY id DESC
+                LIMIT ? OFFSET ?
+                """,
+                (
+                    user.user_id,
+                    limit,
+                    offset,
+                ),
+            ).fetchall()
+
+        else:
+            raise PermissionError(
+                "Unauthorized user role."
+            )
+
+        return [dict(row) for row in rows]
+
+    finally:
+        connection.close()
+
+
+def get_ticket(
+    ticket_id: int,
+    user: UserContext,
+    database_path: Path = DATABASE_PATH,
+) -> dict | None:
+
+    if type(ticket_id) is not int or ticket_id <= 0:
+        raise ValueError(
+            "Invalid ticket identifier."
+        )
+
+    connection = get_connection(database_path)
+
+    try:
+        if user.role == "admin":
+
+            row = connection.execute(
+                """
+                SELECT
+                    id,
+                    created_by,
+                    category,
+                    subject,
+                    description,
+                    priority,
+                    status,
+                    created_at,
+                    updated_at
+                FROM support_tickets
+                WHERE id = ?
+                """,
+                (ticket_id,),
+            ).fetchone()
+
+        elif user.role == "student":
+
+            row = connection.execute(
+                """
+                SELECT
+                    id,
+                    created_by,
+                    category,
+                    subject,
+                    description,
+                    priority,
+                    status,
+                    created_at,
+                    updated_at
+                FROM support_tickets
+                WHERE id = ?
+                  AND created_by = ?
+                """,
+                (
+                    ticket_id,
+                    user.user_id,
+                ),
+            ).fetchone()
+
+        else:
+            raise PermissionError(
+                "Unauthorized user role."
+            )
+
+        if row is None:
+            return None
+
+        return dict(row)
+
+    finally:
         connection.close()

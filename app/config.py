@@ -41,6 +41,21 @@ class Settings(BaseSettings):
     ollama_keep_alive: str = "10m"
     ollama_think: bool = False
 
+        # Web authentication configuration
+    session_cookie_name: str = "university_session"
+
+    session_ttl_seconds: int = Field(
+        default=3600,
+        gt=0,
+    )
+
+    session_cookie_secure: bool = False
+
+    action_ttl_seconds: int = Field(
+        default=300,
+        gt=0,
+    )
+
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
         env_file_encoding="utf-8",
