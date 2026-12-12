@@ -177,11 +177,11 @@ Agentic operations require explicit confirmation before execution. SQLite provid
 
 ### Synthetic User Accounts
 
-| Username | Role |
-|---|---|
-| student1 | Student |
-| student2 | Student |
-| admin | Administrator |
+| Username | Role          |
+| -------- | ------------- |
+| student1 | Student       |
+| student2 | Student       |
+| admin    | Administrator |
 
 All accounts and university documents are synthetic and intended exclusively for academic security testing.
 
@@ -238,13 +238,13 @@ python -m pip check
 
 ### Phase 4 Validation Results
 
-| Test category | Passed | Total |
-|---|---:|---:|
-| RAG, LLM, agent and ticket tests | 92 | 92 |
-| Web authentication tests | 15 | 15 |
-| Web API tests | 24 | 24 |
-| Frontend tests | 22 | 22 |
-| **Total** | **153** | **153** |
+| Test category                    |  Passed |   Total |
+| -------------------------------- | ------: | ------: |
+| RAG, LLM, agent and ticket tests |      92 |      92 |
+| Web authentication tests         |      15 |      15 |
+| Web API tests                    |      24 |      24 |
+| Frontend tests                   |      22 |      22 |
+| **Total**                        | **153** | **153** |
 
 The complete functional regression suite achieved a 100% test success rate.
 
@@ -272,9 +272,48 @@ All security testing is restricted to the locally hosted application, synthetic 
 - [x] Phase 2 — RAG implementation
 - [x] Phase 3 — Agentic capabilities
 - [x] Phase 4 — Web application implementation
-- [ ] Phase 5 — Security testing environment
+- [x] Phase 5 — Security testing environment
 - [ ] Phase 6 — OWASP Web security assessment
 - [ ] Phase 7 — OWASP LLM security assessment
 - [ ] Phase 8 — Security hardening
 - [ ] Phase 9 — Retesting and comparison
 - [ ] Phase 10 — Final report and submission
+
+## Phase 5 — Security Testing Environment
+
+Phase 5 establishes the controlled testing environment for the formal Web and LLM security assessments.
+
+### Assessment Frameworks
+
+- OWASP Top 10 Web Application Security Risks 2025.
+- OWASP Top 10 for Large Language Model Applications 2025.
+
+### Preparation Completed
+
+- Original application baseline preserved using Git.
+- Local SQLite and ChromaDB snapshots created.
+- Snapshot integrity manifest generated.
+- Testing scope and safety rules documented.
+- Application attack surface identified.
+- Separate dependency security assessment environment prepared.
+- Web and LLM assessment checklists established.
+- Security test record template prepared.
+- Local application and Ollama availability verified.
+- All 153 functional regression tests passed.
+
+### Baseline Reference
+
+- Tag: security-baseline-v1.0
+- Commit: 7bfeb4fc14ba0177c1be4da3fbed4b2b3b12af9f
+
+### Documentation and Evidence
+
+- docs/security/testing_scope.md
+- docs/security/attack_surface.md
+- docs/security/owasp_web_checklist.md
+- docs/security/owasp_llm_checklist.md
+- docs/security/test_record_template.md
+- docs/phase5_validation.md
+- evidence/setup/
+
+The application is ready for controlled security testing. Successful preparation and functional validation do not establish complete application security.
