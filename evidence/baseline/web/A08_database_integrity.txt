@@ -1,0 +1,8 @@
+﻿=================================================================
+WEB-A08-07 - DATABASE STRUCTURAL INTEGRITY
+=================================================================
+Database integrity: ok
+Foreign key violations: 0
+User count: 3
+Ticket count: 3
+WEB-A08-07: PASS

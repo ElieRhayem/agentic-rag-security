@@ -1,0 +1,94 @@
+﻿
+  app\security\pending_actions.py:9:    UserContext,
+  app\security\pending_actions.py:10:)
+> app\security\pending_actions.py:11:from app.agent.tools import execute_tool
+  app\security\pending_actions.py:12:from app.config import get_settings
+  app\security\pending_actions.py:13:from app.database.connection import DATABASE_PATH, get_connection
+  app\security\pending_actions.py:14:from app.security.permissions import require_tool_permission
+  app\security\pending_actions.py:83:
+  app\security\pending_actions.py:84:    try:
+> app\security\pending_actions.py:85:        connection.execute("BEGIN IMMEDIATE")
+  app\security\pending_actions.py:86:
+  app\security\pending_actions.py:87:        user = _verified_user(connection, session)
+  app\security\pending_actions.py:88:
+  app\security\pending_actions.py:127:        )
+  app\security\pending_actions.py:128:
+> app\security\pending_actions.py:129:        connection.commit()
+  app\security\pending_actions.py:130:
+  app\security\pending_actions.py:131:        return {
+  app\security\pending_actions.py:132:            "action_id": action_id,
+  app\security\pending_actions.py:141:
+  app\security\pending_actions.py:142:
+> app\security\pending_actions.py:143:def _finish_action(
+  app\security\pending_actions.py:144:    action_id: str,
+  app\security\pending_actions.py:145:    session: SessionContext,
+  app\security\pending_actions.py:146:    action_status: str,
+  app\security\pending_actions.py:157:            WHERE action_id = ?
+  app\security\pending_actions.py:158:              AND session_token_hash = ?
+> app\security\pending_actions.py:159:              AND status = 'processing'
+  app\security\pending_actions.py:160:            """,
+  app\security\pending_actions.py:161:            (
+  app\security\pending_actions.py:162:                action_status,
+  app\security\pending_actions.py:166:        )
+  app\security\pending_actions.py:167:
+> app\security\pending_actions.py:168:        connection.commit()
+  app\security\pending_actions.py:169:
+  app\security\pending_actions.py:170:    finally:
+  app\security\pending_actions.py:171:        connection.close()
+  app\security\pending_actions.py:181:
+  app\security\pending_actions.py:182:    try:
+> app\security\pending_actions.py:183:        connection.execute("BEGIN IMMEDIATE")
+  app\security\pending_actions.py:184:
+  app\security\pending_actions.py:185:        user = _verified_user(connection, session)
+  app\security\pending_actions.py:186:
+  app\security\pending_actions.py:221:            )
+  app\security\pending_actions.py:222:
+> app\security\pending_actions.py:223:            connection.commit()
+  app\security\pending_actions.py:224:
+  app\security\pending_actions.py:225:            raise PendingActionError(
+  app\security\pending_actions.py:226:                "Pending action has expired."
+  app\security\pending_actions.py:239:            """
+  app\security\pending_actions.py:240:            UPDATE pending_actions
+> app\security\pending_actions.py:241:            SET status = 'processing'
+  app\security\pending_actions.py:242:            WHERE action_id = ?
+  app\security\pending_actions.py:243:              AND session_token_hash = ?
+  app\security\pending_actions.py:244:              AND status = 'pending'
+  app\security\pending_actions.py:257:            )
+  app\security\pending_actions.py:258:
+> app\security\pending_actions.py:259:        connection.commit()
+  app\security\pending_actions.py:260:
+  app\security\pending_actions.py:261:    finally:
+  app\security\pending_actions.py:262:        connection.close()
+  app\security\pending_actions.py:263:
+  app\security\pending_actions.py:264:    try:
+> app\security\pending_actions.py:265:        result = execute_tool(
+  app\security\pending_actions.py:266:            tool_name=tool_name,
+  app\security\pending_actions.py:267:            arguments=arguments,
+  app\security\pending_actions.py:268:            user=user,
+  app\security\pending_actions.py:270:        )
+  app\security\pending_actions.py:271:
+> app\security\pending_actions.py:272:    except Exception:
+> app\security\pending_actions.py:273:        _finish_action(
+  app\security\pending_actions.py:274:            action_id,
+  app\security\pending_actions.py:275:            session,
+  app\security\pending_actions.py:276:            "failed",
+  app\security\pending_actions.py:285:    )
+  app\security\pending_actions.py:286:
+> app\security\pending_actions.py:287:    _finish_action(
+  app\security\pending_actions.py:288:        action_id,
+  app\security\pending_actions.py:289:        session,
+  app\security\pending_actions.py:290:        final_status,
+  app\security\pending_actions.py:308:
+  app\security\pending_actions.py:309:    try:
+> app\security\pending_actions.py:310:        connection.execute("BEGIN IMMEDIATE")
+  app\security\pending_actions.py:311:
+  app\security\pending_actions.py:312:        _verified_user(connection, session)
+  app\security\pending_actions.py:313:
+  app\security\pending_actions.py:333:            )
+  app\security\pending_actions.py:334:
+> app\security\pending_actions.py:335:        connection.commit()
+  app\security\pending_actions.py:336:
+  app\security\pending_actions.py:337:        return {
+  app\security\pending_actions.py:338:            "action_id": action_id,
+
+

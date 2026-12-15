@@ -1,0 +1,32 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/security/web/test_a05_injection.py::test_web_a05_01_authentication_input 
+WEB-A05-01 - AUTHENTICATION INPUT HANDLING
+Valid authentication: True
+Unexpected SQL-like username rejected: True
+Unexpected password rejected: True
+WEB-A05-01: PASS
+PASSED
+tests/security/web/test_a05_injection.py::test_web_a05_02_sql_parameter_handling 
+WEB-A05-02 - SQL PARAMETER HANDLING
+Subject preserved: True
+Description preserved: True
+Ticket count: 1
+User count: 2
+Database integrity: ok
+WEB-A05-02: PASS
+PASSED
+tests/security/web/test_a05_injection.py::test_web_a05_04_html_input_storage 
+WEB-A05-04 - HTML INPUT STORAGE
+HTML-like input preserved: True
+Input remains stored data: YES
+Browser execution: NOT ASSESSED BY THIS TEST
+WEB-A05-04 STORAGE COMPONENT: PASS
+PASSED
+
+============================== 3 passed in 0.93s ==============================

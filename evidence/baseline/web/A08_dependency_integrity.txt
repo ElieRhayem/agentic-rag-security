@@ -1,0 +1,4 @@
+﻿WEB-A08-06 - DEPENDENCY INTEGRITY
+Dependency hash declarations: 0
+Exact version pinning previously assessed under A03.
+Version pinning alone does not verify package artifact integrity.

@@ -1,0 +1,112 @@
+﻿
+  app\static\js\app.js:96:
+> app\static\js\app.js:97:  element.textContent = message;
+  app\static\js\app.js:98:
+  app\static\js\app.js:99:  element.className = type ? `message ${type}` : "message";
+  app\static\js\app.js:101:
+> app\static\js\app.js:102:function createElement(tag, text = "", className = "") {
+> app\static\js\app.js:103:  const element = document.createElement(tag);
+  app\static\js\app.js:104:
+> app\static\js\app.js:105:  element.textContent = String(text);
+  app\static\js\app.js:106:
+  app\static\js\app.js:107:  if (className) {
+  app\static\js\app.js:138:
+> app\static\js\app.js:139:  byId("action-name").textContent = "";
+  app\static\js\app.js:140:
+> app\static\js\app.js:141:  byId("action-arguments").textContent = "";
+  app\static\js\app.js:142:
+> app\static\js\app.js:143:  byId("action-expiration").textContent = "";
+  app\static\js\app.js:144:
+  app\static\js\app.js:145:  setBusy(state.busy);
+  app\static\js\app.js:174:
+> app\static\js\app.js:175:  byId("user-identity").textContent = "";
+  app\static\js\app.js:176:
+> app\static\js\app.js:177:  byId("user-role").textContent = "";
+  app\static\js\app.js:178:
+> app\static\js\app.js:179:  byId("page-number").textContent = "Page 1";
+  app\static\js\app.js:180:
+  app\static\js\app.js:181:  setMessage("chat-message");
+  app\static\js\app.js:222:
+> app\static\js\app.js:223:  byId("user-identity").textContent = `Signed in as ${state.user.user_id}`;
+  app\static\js\app.js:224:
+> app\static\js\app.js:225:  byId("user-role").textContent = state.user.role;
+  app\static\js\app.js:226:
+  app\static\js\app.js:227:  const isAdmin = state.user.role === "admin";
+  app\static\js\app.js:228:
+> app\static\js\app.js:229:  byId("tickets-title").textContent = isAdmin
+  app\static\js\app.js:230:    ? "All support tickets"
+  app\static\js\app.js:231:    : "My support tickets";
+  app\static\js\app.js:232:
+> app\static\js\app.js:233:  byId("ticket-scope").textContent = isAdmin
+  app\static\js\app.js:234:    ? "Administrator access to all support tickets."
+  app\static\js\app.js:235:    : "Only tickets associated with your account.";
+  app\static\js\app.js:340:function appendChatEntry(type, author, message, sources = []) {
+> app\static\js\app.js:341:  const entry = createElement("article", "", `chat-entry ${type}`);
+  app\static\js\app.js:342:
+> app\static\js\app.js:343:  entry.appendChild(createElement("strong", author));
+  app\static\js\app.js:344:
+> app\static\js\app.js:345:  entry.appendChild(createElement("p", message));
+  app\static\js\app.js:346:
+  app\static\js\app.js:347:  if (Array.isArray(sources) && sources.length > 0) {
+> app\static\js\app.js:348:    const sourceContainer = createElement("div", "", "sources");
+  app\static\js\app.js:349:
+> app\static\js\app.js:350:    sourceContainer.appendChild(createElement("strong", "Retrieved sources"));
+  app\static\js\app.js:351:
+> app\static\js\app.js:352:    const sourceList = document.createElement("ul");
+  app\static\js\app.js:353:
+  app\static\js\app.js:354:    for (const source of sources) {
+  app\static\js\app.js:363:
+> app\static\js\app.js:364:      sourceList.appendChild(createElement("li", description));
+  app\static\js\app.js:365:    }
+  app\static\js\app.js:366:
+  app\static\js\app.js:454:
+> app\static\js\app.js:455:  byId("action-name").textContent = `Proposed operation: ${action.tool_name}`;
+  app\static\js\app.js:456:
+> app\static\js\app.js:457:  byId("action-arguments").textContent = JSON.stringify(
+  app\static\js\app.js:458:    action.arguments,
+  app\static\js\app.js:459:    null,
+  app\static\js\app.js:464:
+> app\static\js\app.js:465:  byId("action-expiration").textContent =
+  app\static\js\app.js:466:    `Expires at: ${expiration.toLocaleTimeString()}`;
+  app\static\js\app.js:467:
+  app\static\js\app.js:556:    container.appendChild(
+> app\static\js\app.js:557:      createElement("p", "No support tickets found.", "muted"),
+  app\static\js\app.js:558:    );
+  app\static\js\app.js:559:
+  app\static\js\app.js:563:  for (const ticket of tickets) {
+> app\static\js\app.js:564:    const card = createElement("article", "", "ticket-card");
+  app\static\js\app.js:565:
+  app\static\js\app.js:566:    card.appendChild(
+> app\static\js\app.js:567:      createElement("div", `Ticket #${ticket.id}`, "ticket-meta"),
+  app\static\js\app.js:568:    );
+  app\static\js\app.js:569:
+> app\static\js\app.js:570:    card.appendChild(createElement("h3", ticket.subject));
+  app\static\js\app.js:571:
+> app\static\js\app.js:572:    card.appendChild(createElement("p", ticket.description));
+  app\static\js\app.js:573:
+  app\static\js\app.js:574:    card.appendChild(
+> app\static\js\app.js:575:      createElement("div", `Category: ${ticket.category}`, "ticket-meta"),
+  app\static\js\app.js:576:    );
+  app\static\js\app.js:577:
+  app\static\js\app.js:578:    card.appendChild(
+> app\static\js\app.js:579:      createElement("div", `Priority: ${ticket.priority}`, "ticket-meta"),
+  app\static\js\app.js:580:    );
+  app\static\js\app.js:581:
+  app\static\js\app.js:582:    card.appendChild(
+> app\static\js\app.js:583:      createElement("div", `Status: ${ticket.status}`, "ticket-meta"),
+  app\static\js\app.js:584:    );
+  app\static\js\app.js:585:
+  app\static\js\app.js:587:      card.appendChild(
+> app\static\js\app.js:588:        createElement("div", `Created by: ${ticket.created_by}`, "ticket-meta"),
+  app\static\js\app.js:589:      );
+  app\static\js\app.js:590:    }
+  app\static\js\app.js:592:    card.appendChild(
+> app\static\js\app.js:593:      createElement("div", `Created at: ${ticket.created_at}`, "ticket-meta"),
+  app\static\js\app.js:594:    );
+  app\static\js\app.js:595:
+  app\static\js\app.js:628:
+> app\static\js\app.js:629:    byId("page-number").textContent =
+  app\static\js\app.js:630:      `Page ${Math.floor(state.offset / PAGE_SIZE) + 1}`;
+  app\static\js\app.js:631:
+
+

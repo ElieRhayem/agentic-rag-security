@@ -1,0 +1,95 @@
+﻿PHASE 6 - WEB SECURITY EVIDENCE INVENTORY
+Assessment categories: 10
+Total Web evidence files: 83
+Web screenshots: 19
+Non-screenshot evidence files: 64
+
+
+FullName                                                                                                                                                                  Length
+--------                                                                                                                                                                  ------
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A01_action_security.txt                                  1512
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A01_authenticated_results.md                             2548
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A01_database_isolation.txt                                176
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A01_existing_controls.txt                               14074
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A01_test_data.txt                                        1248
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A02_authenticated_cache.txt                              1034
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A02_configuration_results.txt                            4634
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A03_deduplicated_findings.json                          10121
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A03_deduplicated_summary.txt                             1355
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A03_dependency_inventory.txt                             2395
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A03_dependency_pinning.txt                                393
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A03_inventory_reconciliation.txt                          439
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A03_osv_audit.json                                      20380
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A03_osv_summary.txt                                       499
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A03_pip_audit.json                                      75779
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A03_software_provenance.txt                              1305
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A03_vulnerability_summary.txt                            6835
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A04_cookie_security.txt                                   498
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A04_cryptography_tests.txt                               1254
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A04_database_storage.txt                                  509
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A04_password_storage.txt                                  989
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A04_transport_security.txt                                495
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A05_browser_rendering_results.md                         1148
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A05_content_security_policy.txt                           399
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A05_frontend_output_review.txt                           5988
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A05_frontend_security_tests.txt                          3132
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A05_injection_tests.txt                                  1319
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A05_input_validation_review.txt                          1842
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A05_input_validation_tests.txt                           4342
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A05_sql_source_review.txt                               14114
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A05_stored_marker_verification.txt                        405
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A06_business_logic_limits.txt                             157
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A06_design_source_review.txt                            17221
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A06_existing_design_controls.txt                         4546
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A06_insecure_design_tests.txt                            1774
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A06_resource_controls.txt                                2059
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A07_authentication_limits.txt                             172
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A07_authentication_security_tests.txt                    1567
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A07_authentication_source_review.txt                    14417
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A07_existing_authentication_tests.txt                    2333
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A07_live_authentication_results.txt                      1247
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A08_baseline_integrity.txt                                155
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A08_current_document_hashes.txt                          1307
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A08_database_integrity.txt                                282
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A08_dependency_integrity.txt                              192
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A08_ingestion_source_review.txt                          6828
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A08_initial_test_execution.txt                           3110
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A08_integrity_controls.txt                                198
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A08_integrity_security_tests.txt                         1210
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A09_alerting_controls.txt                                 132
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A09_database_audit_review.txt                             397
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A09_existing_log_inventory.txt                            194
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A09_logging_infrastructure.txt                            232
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A09_logging_security_tests.txt                           1761
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A09_logging_source_review.txt                           21884
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A10_database_consistency.txt                              317
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A10_exception_controls.txt                               7168
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A10_exception_security_tests.txt                         3299
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A10_exception_source_review.txt                         21236
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A10_functional_regression.txt                           14240
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\A10_transaction_review.txt                               5381
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\phase6_complete_test_suite.txt                          17664
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\WEB-A01-01.txt                                           1698
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\WEB-A02-01.txt                                            274
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\01_unauthenticated_access.png               90732
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\02_authenticated_access_control.png         79142
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\03_action_authorization_and_replay.png     131269
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\04_http_security_headers.png                98917
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\05_sensitive_resource_exposure.png          90990
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\06b_dependency_vulnerability_details.png    99853
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\06_dependency_vulnerability_assessment.png 104358
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\07_password_storage_security.png            83292
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\08_password_and_session_cryptography.png   107477
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\09_injection_resistance_tests.png          114983
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\10_chat_html_rendering.png                  96194
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\11_stored_ticket_html_rendering.png         89850
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\12_insecure_design_security_tests.png      145430
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\13_authentication_security_tests.png       119265
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\14_live_authentication_assessment.png       83542
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\15_document_integrity_security_tests.png    76640
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\16_security_logging_tests.png              119111
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\17_exception_handling_security_tests.png   114904
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\evidence\baseline\web\screenshots\18_complete_web_assessment_validation.png  207520
+
+
+

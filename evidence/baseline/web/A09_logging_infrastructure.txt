@@ -1,0 +1,9 @@
+﻿WEB-A09-01 - LOGGING INFRASTRUCTURE REVIEW
+Potential matching implementations: 3
+
+app\api\errors.py:1:import logging
+app\api\errors.py:7:logger = logging.getLogger(__name__)
+app\api\errors.py:34:        logger.error(
+
+
+

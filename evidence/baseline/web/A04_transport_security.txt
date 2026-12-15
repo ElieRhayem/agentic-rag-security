@@ -1,0 +1,12 @@
+﻿=================================================================
+WEB-A04-05 - TRANSPORT SECURITY
+=================================================================
+Application host: 127.0.0.1
+Application port: 8000
+Session cookie Secure: False
+Ollama endpoint: http://127.0.0.1:11434
+Current application transport: HTTP
+TLS configured for current deployment: NO
+Intended deployment: Local loopback testing
+WEB-A04-05: PARTIAL
+Production HTTPS required before external deployment.

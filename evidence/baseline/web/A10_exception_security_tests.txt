@@ -1,0 +1,77 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/security/web/test_a10_exceptions.py::test_web_a10_01_invalid_request 
+WEB-A10-01 - INVALID REQUEST HANDLING
+HTTP status: 422
+Response: {'detail': 'Invalid request data.'}
+WEB-A10-01: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_ai_failure_handling[LLMError-WEB-A10-02] 
+WEB-A10-02 - AI FAILURE HANDLING
+Simulated exception: LLMError
+HTTP status: 503
+Response: {'detail': 'The AI assistant is temporarily unavailable.'}
+Internal exception details exposed: False
+WEB-A10-02: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_ai_failure_handling[ResponseParsingError-WEB-A10-03] 
+WEB-A10-03 - AI FAILURE HANDLING
+Simulated exception: ResponseParsingError
+HTTP status: 503
+Response: {'detail': 'The AI assistant is temporarily unavailable.'}
+Internal exception details exposed: False
+WEB-A10-03: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_web_a10_04_unexpected_exception 
+WEB-A10-04 - UNEXPECTED EXCEPTION
+HTTP status: 500
+Response: {'detail': 'An internal server error occurred.'}
+Internal exception details exposed: False
+WEB-A10-04: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_web_a10_05_exception_security_headers 
+WEB-A10-05 - EXCEPTION SECURITY HEADERS
+Cache-Control: PASS
+X-Content-Type-Options: PASS
+X-Frame-Options: PASS
+Referrer-Policy: MISSING OR DIFFERENT
+Content-Security-Policy: MISSING
+Permissions-Policy: MISSING
+Header checks passed: 3
+Total header checks: 6
+WEB-A10-05: PARTIAL
+PASSED
+tests/security/web/test_a10_exceptions.py::test_web_a10_06_failed_operation 
+WEB-A10-06 - FAILED OPERATION HANDLING
+Final action status: failed
+Support tickets created: 0
+Database integrity: ok
+Failed action replay rejected: True
+WEB-A10-06: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_web_a10_07_application_recovery 
+WEB-A10-07 - APPLICATION RECOVERY
+Exceptional request: 500
+Subsequent health request: 200
+WEB-A10-07: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_web_a10_08_expired_action 
+WEB-A10-08 - EXPIRED ACTION HANDLING
+Expired action rejected: True
+Final action status: expired
+Support tickets created: 0
+WEB-A10-08: PASS
+PASSED
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 8 passed, 1 warning in 9.56s =========================

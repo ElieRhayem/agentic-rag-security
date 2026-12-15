@@ -1,0 +1,10 @@
+﻿=================================================================
+WEB-A03-03 - DEPENDENCY VERSION PINNING
+=================================================================
+Declared dependency entries: 113
+Exactly pinned entries: 113
+Unpinned entries: 0
+Unparsed entries: 0
+Entries containing hashes: 0
+A03_EXACT_VERSION_PINNING_PASSED
+Dependency hash verification: NOT CONFIGURED

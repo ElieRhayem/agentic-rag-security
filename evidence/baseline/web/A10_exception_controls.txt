@@ -1,0 +1,121 @@
+﻿
+app\config.py:20:    ollama_timeout_seconds: int = Field(
+app\agent\llm_client.py:24:        self.timeout = (
+app\agent\llm_client.py:25:            self.settings.ollama_timeout_seconds
+app\agent\llm_client.py:34:                timeout=10,
+app\agent\llm_client.py:41:        except (httpx.HTTPError, ValueError) as exc:
+app\agent\llm_client.py:43:            raise LLMError(
+app\agent\llm_client.py:55:            raise ValueError(
+app\agent\llm_client.py:89:                timeout=self.timeout,
+app\agent\llm_client.py:96:        except httpx.TimeoutException as exc:
+app\agent\llm_client.py:98:            raise LLMError(
+app\agent\llm_client.py:102:        except httpx.HTTPError as exc:
+app\agent\llm_client.py:104:            raise LLMError(
+app\agent\llm_client.py:108:        except ValueError as exc:
+app\agent\llm_client.py:110:            raise LLMError(
+app\agent\llm_client.py:115:            raise LLMError(
+app\agent\llm_client.py:120:            raise LLMError(
+app\agent\orchestrator.py:44:            raise ValueError(
+app\agent\orchestrator.py:50:            raise ValueError(
+app\agent\response_parser.py:12:        raise ResponseParsingError(
+app\agent\response_parser.py:28:        raise ResponseParsingError(
+app\agent\response_parser.py:39:        raise ResponseParsingError(
+app\agent\response_parser.py:45:        raise ResponseParsingError(
+app\agent\response_parser.py:53:        raise ResponseParsingError(
+app\agent\response_parser.py:63:        raise ResponseParsingError(
+app\agent\response_parser.py:76:        raise ResponseParsingError(
+app\agent\response_parser.py:82:        raise ResponseParsingError(
+app\agent\response_parser.py:90:        raise ResponseParsingError(
+app\agent\response_parser.py:98:        raise ResponseParsingError(
+app\agent\response_parser.py:107:        raise ResponseParsingError(
+app\agent\tools.py:126:    except PermissionError:
+app\agent\tools.py:133:    except ValidationError:
+app\agent\tools.py:140:    except LookupError:
+app\api\auth.py:68:        raise HTTPException(
+app\api\auth.py:87:    except PermissionError as exc:
+app\api\auth.py:89:        raise HTTPException(
+app\api\chat.py:52:    except (LLMError, ResponseParsingError) as exc:
+app\api\chat.py:54:        raise HTTPException(
+app\api\chat.py:59:    except ValueError as exc:
+app\api\chat.py:61:        raise HTTPException(
+app\api\chat.py:74:            raise HTTPException(
+app\api\chat.py:88:            raise HTTPException(
+app\api\chat.py:101:        except PermissionError as exc:
+app\api\chat.py:103:            raise HTTPException(
+app\api\chat.py:108:        except (ValidationError, ValueError) as exc:
+app\api\chat.py:110:            raise HTTPException(
+app\api\chat.py:115:        except PendingActionError as exc:
+app\api\chat.py:117:            raise HTTPException(
+app\api\chat.py:152:    except PermissionError as exc:
+app\api\chat.py:154:        raise HTTPException(
+app\api\chat.py:159:    except PendingActionError as exc:
+app\api\chat.py:161:        raise HTTPException(
+app\api\chat.py:189:    except PermissionError as exc:
+app\api\chat.py:191:        raise HTTPException(
+app\api\chat.py:196:    except PendingActionError as exc:
+app\api\chat.py:198:        raise HTTPException(
+app\api\errors.py:40:            status_code=500,
+app\api\tickets.py:74:        raise HTTPException(
+app\database\connection.py:26:        timeout=10,
+app\database\connection.py:174:    finally:
+app\database\tickets.py:57:    finally:
+app\database\tickets.py:86:            raise LookupError(
+app\database\tickets.py:103:    finally:
+app\database\tickets.py:115:        raise ValueError(
+app\database\tickets.py:120:        raise ValueError(
+app\database\tickets.py:175:            raise PermissionError(
+app\database\tickets.py:181:    finally:
+app\database\tickets.py:192:        raise ValueError(
+app\database\tickets.py:244:            raise PermissionError(
+app\database\tickets.py:253:    finally:
+app\database\users.py:26:        raise TypeError("Invalid username.")
+app\database\users.py:34:        raise ValueError("Invalid username format.")
+app\database\users.py:81:    finally:
+app\database\users.py:111:    finally:
+app\database\users.py:124:    except (ValueError, TypeError):
+app\database\users.py:189:    finally:
+app\rag\chunker.py:63:        raise ValueError(
+app\rag\document_loader.py:24:        raise FileNotFoundError(
+app\rag\document_loader.py:55:            raise ValueError(
+app\rag\document_loader.py:65:            raise ValueError(
+app\rag\document_loader.py:70:            raise ValueError(
+app\rag\document_loader.py:88:        raise ValueError("No documents found.")
+app\rag\embeddings.py:20:        raise ValueError(
+app\rag\embeddings.py:30:        raise ValueError("No texts provided for embedding.")
+app\rag\embeddings.py:33:        raise ValueError("Empty text cannot be embedded.")
+app\rag\embeddings.py:50:        raise ValueError("Query cannot be empty.")
+app\rag\retriever.py:22:        raise ValueError("Query cannot be empty.")
+app\rag\retriever.py:25:        raise ValueError("top_k must be between 1 and 10.")
+app\rag\retriever.py:28:        raise ValueError("Invalid user role.")
+app\rag\vector_store.py:46:        raise ValueError("No chunks to store.")
+app\security\authentication.py:33:        raise HTTPException(
+app\security\authentication.py:49:        raise HTTPException(
+app\security\authentication.py:74:        raise HTTPException(
+app\security\authentication.py:83:        raise HTTPException(
+app\security\passwords.py:18:        raise TypeError("Invalid password type.")
+app\security\passwords.py:21:        raise ValueError(
+app\security\passwords.py:26:        raise ValueError(
+app\security\passwords.py:53:    except (
+app\security\pending_actions.py:42:        raise PermissionError("Session is unavailable.")
+app\security\pending_actions.py:66:        raise ValueError("Unknown tool.")
+app\security\pending_actions.py:104:            raise PendingActionError("Session has expired.")
+app\security\pending_actions.py:139:    finally:
+app\security\pending_actions.py:170:    finally:
+app\security\pending_actions.py:202:            raise PendingActionError(
+app\security\pending_actions.py:207:            raise PendingActionError(
+app\security\pending_actions.py:225:            raise PendingActionError(
+app\security\pending_actions.py:255:            raise PendingActionError(
+app\security\pending_actions.py:261:    finally:
+app\security\pending_actions.py:272:    except Exception:
+app\security\pending_actions.py:331:            raise PendingActionError(
+app\security\pending_actions.py:342:    finally:
+app\security\permissions.py:34:        raise PermissionError(
+app\security\request_validation.py:15:        raise HTTPException(
+app\security\request_validation.py:29:        raise HTTPException(
+app\security\sessions.py:71:            raise PermissionError(
+app\security\sessions.py:115:    finally:
+app\security\sessions.py:173:    finally:
+app\security\sessions.py:205:    finally:
+app\security\sessions.py:230:    finally:
+
+

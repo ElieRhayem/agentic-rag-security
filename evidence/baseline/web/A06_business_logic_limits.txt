@@ -1,0 +1,4 @@
+﻿WEB-A06-08 - RESOURCE AND BUSINESS LOGIC LIMITS
+Potential matching implementations: 0
+
+Manual source review required to determine actual enforcement.

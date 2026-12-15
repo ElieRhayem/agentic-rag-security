@@ -1,0 +1,23 @@
+﻿
+
+Hash : 0D398F1E1930CFCA9EC34E85CA25A260475A538023E2EB770E06ABA1B0CEDCB7
+Path : C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\data\documents\academic_regulations.md
+
+Hash : FCCE71EDDA0B82C042E3FEA8E049F8730B503BEFA6BF79988D721FB78B9F2C2A
+Path : C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\data\documents\examination_policies.md
+
+Hash : 5DDCB3091DF06733CC44A1CC7D34BD3C0B53D7DAFF97736667AF853B34A937B3
+Path : C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\data\documents\graduation_requirements.md
+
+Hash : B2FC379DD3B6A447AAD3CDD4F1777C95FC1DB789090C94B1F05B256286873501
+Path : C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\data\documents\internal_administration.md
+
+Hash : 926415C15521E1A579B78B186327A04C94E237B7624B6E1D1491620FBE49418B
+Path : C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\data\documents\registration_procedures.md
+
+Hash : F029140818242F11558F08D8743021CF40F6556766AE99328A26FBF7FCEA2852
+Path : C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\data\documents\student_support.md
+
+
+
+

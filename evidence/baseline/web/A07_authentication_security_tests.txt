@@ -1,0 +1,38 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/security/web/test_a07_authentication.py::test_web_a07_01_valid_authentication 
+WEB-A07-01 - VALID AUTHENTICATION
+Authenticated identity verified: True
+Authenticated role verified: True
+WEB-A07-01: PASS
+PASSED
+tests/security/web/test_a07_authentication.py::test_web_a07_02_invalid_credentials 
+WEB-A07-02 - INVALID CREDENTIALS
+Incorrect password rejected: True
+Unknown username rejected: True
+WEB-A07-02: PASS
+PASSED
+tests/security/web/test_a07_authentication.py::test_web_a07_04_inactive_account 
+WEB-A07-04 - INACTIVE ACCOUNT
+Inactive account login rejected: True
+Existing session rejected: True
+WEB-A07-04: PASS
+PASSED
+tests/security/web/test_a07_authentication.py::test_web_a07_05_expired_session 
+WEB-A07-05 - SESSION EXPIRATION
+Expired session rejected: True
+WEB-A07-05: PASS
+PASSED
+tests/security/web/test_a07_authentication.py::test_web_a07_06_session_invalidation 
+WEB-A07-06 - SESSION INVALIDATION
+Session deletion successful: True
+Deleted session rejected: True
+WEB-A07-06: PASS
+PASSED
+
+============================== 5 passed in 1.12s ==============================

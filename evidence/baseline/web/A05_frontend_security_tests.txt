@@ -1,0 +1,37 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 22 items
+
+tests/functional/test_web_frontend.py::test_frontend_root PASSED         [  4%]
+tests/functional/test_web_frontend.py::test_required_frontend_elements[id="login-form"] PASSED [  9%]
+tests/functional/test_web_frontend.py::test_required_frontend_elements[id="chat-form"] PASSED [ 13%]
+tests/functional/test_web_frontend.py::test_required_frontend_elements[id="chat-history"] PASSED [ 18%]
+tests/functional/test_web_frontend.py::test_required_frontend_elements[id="confirm-button"] PASSED [ 22%]
+tests/functional/test_web_frontend.py::test_required_frontend_elements[id="cancel-button"] PASSED [ 27%]
+tests/functional/test_web_frontend.py::test_required_frontend_elements[id="ticket-list"] PASSED [ 31%]
+tests/functional/test_web_frontend.py::test_css_delivery PASSED          [ 36%]
+tests/functional/test_web_frontend.py::test_javascript_delivery PASSED   [ 40%]
+tests/functional/test_web_frontend.py::test_content_security_policy PASSED [ 45%]
+tests/functional/test_web_frontend.py::test_security_headers PASSED      [ 50%]
+tests/functional/test_web_frontend.py::test_safe_dom_rendering PASSED    [ 54%]
+tests/functional/test_web_frontend.py::test_no_browser_storage PASSED    [ 59%]
+tests/functional/test_web_frontend.py::test_csrf_frontend_integration PASSED [ 63%]
+tests/functional/test_web_frontend.py::test_unavailable_resources[/docs] PASSED [ 68%]
+tests/functional/test_web_frontend.py::test_unavailable_resources[/redoc] PASSED [ 72%]
+tests/functional/test_web_frontend.py::test_unavailable_resources[/openapi.json] PASSED [ 77%]
+tests/functional/test_web_frontend.py::test_unavailable_resources[/static/.env] PASSED [ 81%]
+tests/functional/test_web_frontend.py::test_unavailable_resources[/static/university_support.db] PASSED [ 86%]
+tests/functional/test_web_frontend.py::test_unavailable_resources[/static/nonexistent.js] PASSED [ 90%]
+tests/functional/test_web_frontend.py::test_health_endpoint PASSED       [ 95%]
+tests/functional/test_web_frontend.py::test_invalid_host_rejected PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 22 passed, 1 warning in 5.65s ========================

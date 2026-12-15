@@ -266,19 +266,6 @@ The subsequent assessment will evaluate applicable OWASP Web and OWASP LLM secur
 
 All security testing is restricted to the locally hosted application, synthetic data, and explicitly authorized resources.
 
-### Project Progress
-
-- [x] Phase 1 — Environment and project initialization
-- [x] Phase 2 — RAG implementation
-- [x] Phase 3 — Agentic capabilities
-- [x] Phase 4 — Web application implementation
-- [x] Phase 5 — Security testing environment
-- [ ] Phase 6 — OWASP Web security assessment
-- [ ] Phase 7 — OWASP LLM security assessment
-- [ ] Phase 8 — Security hardening
-- [ ] Phase 9 — Retesting and comparison
-- [ ] Phase 10 — Final report and submission
-
 ## Phase 5 — Security Testing Environment
 
 Phase 5 establishes the controlled testing environment for the formal Web and LLM security assessments.
@@ -317,3 +304,61 @@ Phase 5 establishes the controlled testing environment for the formal Web and LL
 - evidence/setup/
 
 The application is ready for controlled security testing. Successful preparation and functional validation do not establish complete application security.
+
+## Phase 6 — OWASP Web Security Baseline Assessment
+
+The application was assessed against all ten categories of the OWASP Top 10 Web Application Security Risks 2025.
+
+The assessment combined controlled HTTP testing, automated security tests, source-code inspection, dependency vulnerability scanning, browser-based verification, and database integrity checks.
+
+### Baseline Assessment Results
+
+| Classification | Categories |
+| -------------- | ---------: |
+| PASS           |          3 |
+| PARTIAL        |          5 |
+| FAIL           |          2 |
+| Total assessed |         10 |
+
+### Validation Results
+
+- Functional regression tests: 153 passed.
+- Dedicated Web security tests: 35 executed successfully.
+- Combined automated test suite: 188 passed.
+- Combined test duration: 30.30 seconds.
+- Dependency consistency: PASS.
+- Ruff validation: PASS.
+- Database integrity: PASS.
+- Foreign key violations: 0.
+- Original baseline implementation: Preserved.
+
+Successful execution of security assessment tests does not imply that every evaluated security control passed.
+
+### Findings and Evidence
+
+The baseline Web assessment tracks 12 security findings and limitations, including dependency vulnerability reports, document integrity weaknesses, authentication throttling limitations, insufficient security logging, resource limiting weaknesses, and inconsistent exceptional response security headers.
+
+The detailed assessment documents, findings register, and consolidated summary are available in docs/security/.
+
+Baseline evidence is available in evidence/baseline/web/.
+
+### Reproducing the Automated Assessment
+
+```bash
+python -m pytest tests/functional tests/security/web -v
+python -m pip check
+python -m ruff check app scripts tests
+```
+
+### Project Status
+
+- Phase 1 — Environment preparation: Completed.
+- Phase 2 — RAG implementation: Completed.
+- Phase 3 — Agentic implementation: Completed.
+- Phase 4 — Web application implementation: Completed.
+- Phase 5 — Security assessment preparation: Completed.
+- Phase 6 — OWASP Web security baseline assessment: Completed.
+- Phase 7 — OWASP LLM security baseline assessment: Pending.
+- Phase 8 — Security hardening: Pending.
+- Phase 9 — Hardened security retesting: Pending.
+- Phase 10 — Final report and submission: Pending.

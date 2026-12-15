@@ -1,0 +1,13 @@
+﻿WEB-A02-01 - NETWORK EXPOSURE
+
+LocalAddress LocalPort  State
+------------ ---------  -----
+127.0.0.1        11434 Listen
+127.0.0.1         8000 Listen
+
+
+
+FastAPI listener present: True
+Ollama listener present: True
+Non-loopback listeners: 0
+WEB-A02-01: PASS

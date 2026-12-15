@@ -1,0 +1,30 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/security/web/test_a04_cryptography.py::test_web_a04_02_password_salting 
+WEB-A04-02 - PASSWORD SALTING
+Algorithm: ID
+Same password produces different hashes: True
+First hash verifies: True
+Second hash verifies: True
+Incorrect password rejected: True
+WEB-A04-02: PASS
+PASSED
+tests/security/web/test_a04_cryptography.py::test_web_a04_03_session_token_storage 
+WEB-A04-03 - SESSION TOKEN PROTECTION
+Session token length: 43
+Stored token hash length: 64
+Different session tokens: True
+Different CSRF tokens: True
+Raw session tokens absent: True
+Expected SHA-256 hash stored: True
+Plaintext password absent from password field: True
+Deleted session cannot be reused: True
+WEB-A04-03: PASS
+PASSED
+
+============================== 2 passed in 0.73s ==============================

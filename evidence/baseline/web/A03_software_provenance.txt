@@ -1,0 +1,36 @@
+﻿=================================================================
+WEB-A03-04 - SOFTWARE PROVENANCE REVIEW
+=================================================================
+-----------------------------------------------------------------
+Package: chromadb
+Installed version: 1.5.9
+Installer: pip
+RECORD metadata present: True
+Direct URL metadata present: False
+-----------------------------------------------------------------
+Package: filelock
+Installed version: 4.2.4
+Installer: pip
+RECORD metadata present: True
+Direct URL metadata present: False
+-----------------------------------------------------------------
+Package: orjson
+Installed version: 3.13.0
+Installer: pip
+RECORD metadata present: True
+Direct URL metadata present: False
+-----------------------------------------------------------------
+Package: starlette
+Installed version: 0.46.2
+Installer: pip
+RECORD metadata present: True
+Direct URL metadata present: False
+-----------------------------------------------------------------
+Package: torch
+Installed version: 2.15.0+cpu
+Installer: pip
+RECORD metadata present: True
+Direct URL metadata present: False
+=================================================================
+Cryptographic package authenticity verified: NO
+A03_PROVENANCE_REVIEW_COMPLETED

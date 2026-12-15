@@ -1,0 +1,5 @@
+﻿(1, 'student_001', 'high', 'open')
+(2, 'student_002', 'normal', 'open')
+Original ticket count: 2
+Original ticket records preserved: YES
+A01_DATABASE_ISOLATION_VERIFIED

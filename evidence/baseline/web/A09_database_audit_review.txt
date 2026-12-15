@@ -1,0 +1,12 @@
+﻿=================================================================
+WEB-A09-05 - DATABASE AUDIT INFRASTRUCTURE
+=================================================================
+Database tables:
+ - pending_actions
+ - sessions
+ - sqlite_sequence
+ - support_tickets
+ - users
+Potential audit tables: 0
+Pending actions cascade on session deletion: True
+A09_DATABASE_AUDIT_REVIEW_COMPLETED

@@ -1,0 +1,27 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/security/web/test_a08_integrity.py::test_web_a08_03_invalid_metadata 
+WEB-A08-03 - INVALID DOCUMENT METADATA
+Invalid classification rejected: True
+WEB-A08-03: PASS
+PASSED
+tests/security/web/test_a08_integrity.py::test_web_a08_04_modified_document_content 
+WEB-A08-04 - DOCUMENT CONTENT INTEGRITY
+SHA-256 modification detected: True
+Modified content accepted by loader: True
+WEB-A08-04: FAIL
+Original document unchanged: True
+PASSED
+tests/security/web/test_a08_integrity.py::test_web_a08_05_modified_classification 
+WEB-A08-05 - CLASSIFICATION INTEGRITY
+Modified classification accepted: True
+WEB-A08-05: FAIL
+Original document unchanged: True
+PASSED
+
+============================== 3 passed in 0.10s ==============================

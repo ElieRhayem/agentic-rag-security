@@ -1,0 +1,8 @@
+﻿WEB-A08 - INTEGRITY CONTROL SOURCE REVIEW
+Potential matching implementations: 1
+
+app\security\sessions.py:33:    return hashlib.sha256(
+
+
+
+Matching implementations require manual review.

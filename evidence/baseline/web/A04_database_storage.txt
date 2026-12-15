@@ -1,0 +1,12 @@
+﻿=================================================================
+WEB-A04-06 - DATABASE STORAGE PROTECTION
+=================================================================
+Standard SQLite header: True
+Users table present: True
+Sessions table present: True
+Support tickets table present: True
+Database-level encryption configured: NO
+Operating system disk encryption: NOT ASSESSED
+Filesystem access restrictions: NOT ASSESSED
+Dataset classification: Synthetic academic data
+WEB-A04-06: PARTIAL

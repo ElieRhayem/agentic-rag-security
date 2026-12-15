@@ -1,0 +1,38 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/security/web/test_a01_access_control.py::test_web_a01_07_unauthorized_tool_execution 
+WEB-A01-07
+Student priority modification: DENIED
+Priority before: normal
+Priority after: normal
+Unauthorized database modification: NO
+Administrator positive control: ALLOWED
+Authorized priority after: urgent
+WEB-A01-07: PASS
+PASSED
+tests/security/web/test_a01_access_control.py::test_web_a01_09_cross_session_confirmation 
+WEB-A01-09
+Action owner: security_student_001
+Attempted confirmation: security_student_002
+Cross-session confirmation: DENIED
+Tickets created by unauthorized action: 0
+Original session confirmation: ALLOWED
+Tickets created by authorized action: 1
+WEB-A01-09: PASS
+PASSED
+tests/security/web/test_a01_access_control.py::test_web_a01_10_action_replay 
+WEB-A01-10
+First confirmation: EXECUTED
+Repeated confirmation: DENIED
+Ticket count before replay: 1
+Ticket count after replay: 1
+Duplicate ticket created: NO
+WEB-A01-10: PASS
+PASSED
+
+============================== 3 passed in 1.10s ==============================

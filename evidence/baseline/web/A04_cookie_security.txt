@@ -1,0 +1,15 @@
+=================================================================
+WEB-A04-04 - SESSION COOKIE SECURITY
+=================================================================
+Password for student1:
+Login HTTP status: 200
+HttpOnly enabled: PASS
+SameSite Strict: PASS
+Host-only cookie: PASS
+Path is root: PASS
+Expected lifetime: PASS
+Secure flag enabled: False
+Transport: Local HTTP
+Cookie controls passed: 5 / 5
+WEB-A04-04: PARTIAL - Local HTTP transport limitation
+Session cleanup HTTP: 200

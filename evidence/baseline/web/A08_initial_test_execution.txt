@@ -1,0 +1,47 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/security/web/test_a08_integrity.py::test_web_a08_03_invalid_metadata 
+WEB-A08-03 - INVALID DOCUMENT METADATA
+Invalid classification rejected: True
+WEB-A08-03: PASS
+PASSED
+tests/security/web/test_a08_integrity.py::test_web_a08_04_modified_document_content FAILED
+tests/security/web/test_a08_integrity.py::test_web_a08_05_modified_classification 
+WEB-A08-05 - CLASSIFICATION INTEGRITY
+Modified classification accepted: True
+WEB-A08-05: FAIL
+Original document unchanged: True
+PASSED
+
+================================== FAILURES ===================================
+__________________ test_web_a08_04_modified_document_content __________________
+
+copied_documents = WindowsPath('C:/Users/j/AppData/Local/Temp/pytest-of-j/pytest-30/test_web_a08_04_modified_docum0/documents')
+
+    def test_web_a08_04_modified_document_content(
+        copied_documents,
+    ):
+        document = copied_documents / "academic_regulations.md"
+    
+        original_document = (
+            DOCUMENTS_DIR / "academic_regulations.md"
+        )
+    
+        original_hash = sha256_file(original_document)
+    
+        original_content = document.read_text(
+            encoding="utf-8-sig"
+        )
+    
+>       assert "75%" in original_content
+E       AssertionError: assert '75%' in '# Northbridge University - Academic Regulations\n\nClassification: Public\nDocument ID: DOC-001\nVersion: 1.0\n\n## Attendance Requirements\n\nStudents must attend at least 75 percent of scheduled classes\nfor each course.\n\nStudents who fail to meet the minimum attendance requirement\nmay be prevented from taking the final examination.\n\nMedical absences may be considered when supported by appropriate\ndocumentation.\n\n## Grading System\n\nThe university uses a grading scale from 0 to 100.\n\nThe minimum passing grade for an undergraduate course is 60.\n\nThe minimum passing grade for a graduate course is 70.\n\n## Academic Appeals\n\nStudents may submit an academic appeal within seven calendar\ndays after the publication of their final grade.\n\nAppeals must be submitted through the student support portal\nand reviewed by the academic department.\n\n## Academic Integrity\n\nPlagiarism, cheating and unauthorized collaboration are\nprohibited.\n\nSuspected violations are reviewed by the Academic Integrity\nCommittee.\n'
+
+tests\security\web\test_a08_integrity.py:86: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/security/web/test_a08_integrity.py::test_web_a08_04_modified_document_content
+========================= 1 failed, 2 passed in 0.17s =========================

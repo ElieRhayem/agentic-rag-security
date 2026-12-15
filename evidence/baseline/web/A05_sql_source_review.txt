@@ -1,0 +1,236 @@
+﻿
+> app\database\users.py:59:        connection.execute(
+  app\database\users.py:60:            """
+  app\database\users.py:61:            INSERT INTO users (
+  app\database\users.py:62:                user_id,
+  app\database\users.py:63:                username,
+  app\database\users.py:64:                password_hash,
+  app\database\users.py:65:                role
+  app\database\users.py:66:            )
+  app\database\users.py:67:            VALUES (?, ?, ?, ?)
+> app\database\users.py:93:        row = connection.execute(
+  app\database\users.py:94:            """
+  app\database\users.py:95:            SELECT user_id, role
+  app\database\users.py:96:            FROM users
+  app\database\users.py:97:            WHERE user_id = ?
+  app\database\users.py:98:              AND is_active = 1
+  app\database\users.py:99:            """,
+  app\database\users.py:100:            (user_id,),
+  app\database\users.py:101:        ).fetchone()
+> app\database\users.py:134:        row = connection.execute(
+  app\database\users.py:135:            """
+  app\database\users.py:136:            SELECT
+  app\database\users.py:137:                user_id,
+  app\database\users.py:138:                password_hash,
+  app\database\users.py:139:                role,
+  app\database\users.py:140:                is_active
+  app\database\users.py:141:            FROM users
+  app\database\users.py:142:            WHERE username = ?
+> app\database\users.py:168:            connection.execute(
+  app\database\users.py:169:                """
+  app\database\users.py:170:                UPDATE users
+  app\database\users.py:171:                SET password_hash = ?
+  app\database\users.py:172:                WHERE user_id = ?
+  app\database\users.py:173:                  AND password_hash = ?
+  app\database\users.py:174:                """,
+  app\database\users.py:175:                (
+  app\database\users.py:176:                    updated_hash,
+> app\database\tickets.py:24:        cursor = connection.execute(
+  app\database\tickets.py:25:            """
+  app\database\tickets.py:26:            INSERT INTO support_tickets (
+  app\database\tickets.py:27:                created_by,
+  app\database\tickets.py:28:                category,
+  app\database\tickets.py:29:                subject,
+  app\database\tickets.py:30:                description
+  app\database\tickets.py:31:            )
+  app\database\tickets.py:32:            VALUES (?, ?, ?, ?)
+> app\database\tickets.py:44:        ticket = connection.execute(
+  app\database\tickets.py:45:            """
+  app\database\tickets.py:46:            SELECT *
+  app\database\tickets.py:47:            FROM support_tickets
+  app\database\tickets.py:48:            WHERE id = ?
+  app\database\tickets.py:49:            """,
+  app\database\tickets.py:50:            (ticket_id,),
+  app\database\tickets.py:51:        ).fetchone()
+  app\database\tickets.py:52:
+> app\database\tickets.py:71:        cursor = connection.execute(
+  app\database\tickets.py:72:            """
+  app\database\tickets.py:73:            UPDATE support_tickets
+  app\database\tickets.py:74:            SET priority = ?,
+  app\database\tickets.py:75:                updated_at = CURRENT_TIMESTAMP
+  app\database\tickets.py:76:            WHERE id = ?
+  app\database\tickets.py:77:            """,
+  app\database\tickets.py:78:            (
+  app\database\tickets.py:79:                arguments.priority,
+> app\database\tickets.py:90:        ticket = connection.execute(
+  app\database\tickets.py:91:            """
+  app\database\tickets.py:92:            SELECT *
+  app\database\tickets.py:93:            FROM support_tickets
+  app\database\tickets.py:94:            WHERE id = ?
+  app\database\tickets.py:95:            """,
+  app\database\tickets.py:96:            (arguments.ticket_id,),
+  app\database\tickets.py:97:        ).fetchone()
+  app\database\tickets.py:98:
+> app\database\tickets.py:129:            rows = connection.execute(
+  app\database\tickets.py:130:                """
+  app\database\tickets.py:131:                SELECT
+  app\database\tickets.py:132:                    id,
+  app\database\tickets.py:133:                    created_by,
+  app\database\tickets.py:134:                    category,
+  app\database\tickets.py:135:                    subject,
+  app\database\tickets.py:136:                    description,
+  app\database\tickets.py:137:                    priority,
+> app\database\tickets.py:150:            rows = connection.execute(
+  app\database\tickets.py:151:                """
+  app\database\tickets.py:152:                SELECT
+  app\database\tickets.py:153:                    id,
+  app\database\tickets.py:154:                    created_by,
+  app\database\tickets.py:155:                    category,
+  app\database\tickets.py:156:                    subject,
+  app\database\tickets.py:157:                    description,
+  app\database\tickets.py:158:                    priority,
+> app\database\tickets.py:201:            row = connection.execute(
+  app\database\tickets.py:202:                """
+  app\database\tickets.py:203:                SELECT
+  app\database\tickets.py:204:                    id,
+  app\database\tickets.py:205:                    created_by,
+  app\database\tickets.py:206:                    category,
+  app\database\tickets.py:207:                    subject,
+  app\database\tickets.py:208:                    description,
+  app\database\tickets.py:209:                    priority,
+> app\database\tickets.py:221:            row = connection.execute(
+  app\database\tickets.py:222:                """
+  app\database\tickets.py:223:                SELECT
+  app\database\tickets.py:224:                    id,
+  app\database\tickets.py:225:                    created_by,
+  app\database\tickets.py:226:                    category,
+  app\database\tickets.py:227:                    subject,
+  app\database\tickets.py:228:                    description,
+  app\database\tickets.py:229:                    priority,
+> app\security\sessions.py:60:        row = connection.execute(
+  app\security\sessions.py:61:            """
+  app\security\sessions.py:62:            SELECT user_id, role
+  app\security\sessions.py:63:            FROM users
+  app\security\sessions.py:64:            WHERE user_id = ?
+  app\security\sessions.py:65:              AND is_active = 1
+  app\security\sessions.py:66:            """,
+  app\security\sessions.py:67:            (user.user_id,),
+  app\security\sessions.py:68:        ).fetchone()
+> app\security\sessions.py:80:        connection.execute(
+  app\security\sessions.py:81:            """
+  app\security\sessions.py:82:            INSERT INTO sessions (
+  app\security\sessions.py:83:                token_hash,
+  app\security\sessions.py:84:                user_id,
+  app\security\sessions.py:85:                csrf_token,
+  app\security\sessions.py:86:                created_at,
+  app\security\sessions.py:87:                expires_at
+  app\security\sessions.py:88:            )
+> app\security\sessions.py:137:        row = connection.execute(
+  app\security\sessions.py:138:            """
+  app\security\sessions.py:139:            SELECT
+  app\security\sessions.py:140:                sessions.token_hash,
+  app\security\sessions.py:141:                sessions.csrf_token,
+  app\security\sessions.py:142:                sessions.created_at,
+  app\security\sessions.py:143:                sessions.expires_at,
+  app\security\sessions.py:144:                users.user_id,
+  app\security\sessions.py:145:                users.role
+> app\security\sessions.py:193:        cursor = connection.execute(
+  app\security\sessions.py:194:            """
+  app\security\sessions.py:195:            DELETE FROM sessions
+  app\security\sessions.py:196:            WHERE token_hash = ?
+  app\security\sessions.py:197:            """,
+  app\security\sessions.py:198:            (token_hash,),
+  app\security\sessions.py:199:        )
+  app\security\sessions.py:200:
+  app\security\sessions.py:201:        connection.commit()
+> app\security\sessions.py:218:        cursor = connection.execute(
+  app\security\sessions.py:219:            """
+  app\security\sessions.py:220:            DELETE FROM sessions
+  app\security\sessions.py:221:            WHERE expires_at <= ?
+  app\security\sessions.py:222:            """,
+  app\security\sessions.py:223:            (current_time,),
+  app\security\sessions.py:224:        )
+  app\security\sessions.py:225:
+  app\security\sessions.py:226:        connection.commit()
+> app\security\pending_actions.py:23:    row = connection.execute(
+  app\security\pending_actions.py:24:        """
+  app\security\pending_actions.py:25:        SELECT users.user_id, users.role
+  app\security\pending_actions.py:26:        FROM sessions
+  app\security\pending_actions.py:27:        INNER JOIN users
+  app\security\pending_actions.py:28:            ON sessions.user_id = users.user_id
+  app\security\pending_actions.py:29:        WHERE sessions.token_hash = ?
+  app\security\pending_actions.py:30:          AND sessions.user_id = ?
+  app\security\pending_actions.py:31:          AND sessions.expires_at > ?
+> app\security\pending_actions.py:85:        connection.execute("BEGIN IMMEDIATE")
+  app\security\pending_actions.py:86:
+  app\security\pending_actions.py:87:        user = _verified_user(connection, session)
+  app\security\pending_actions.py:88:
+  app\security\pending_actions.py:89:        require_tool_permission(user, tool_name)
+  app\security\pending_actions.py:90:
+  app\security\pending_actions.py:91:        validated_arguments = validate_action_arguments(
+  app\security\pending_actions.py:92:            tool_name,
+  app\security\pending_actions.py:93:            arguments,
+> app\security\pending_actions.py:106:        connection.execute(
+  app\security\pending_actions.py:107:            """
+  app\security\pending_actions.py:108:            INSERT INTO pending_actions (
+  app\security\pending_actions.py:109:                action_id,
+  app\security\pending_actions.py:110:                session_token_hash,
+  app\security\pending_actions.py:111:                tool_name,
+  app\security\pending_actions.py:112:                arguments_json,
+  app\security\pending_actions.py:113:                status,
+  app\security\pending_actions.py:114:                created_at,
+> app\security\pending_actions.py:153:        connection.execute(
+  app\security\pending_actions.py:154:            """
+  app\security\pending_actions.py:155:            UPDATE pending_actions
+  app\security\pending_actions.py:156:            SET status = ?
+  app\security\pending_actions.py:157:            WHERE action_id = ?
+  app\security\pending_actions.py:158:              AND session_token_hash = ?
+  app\security\pending_actions.py:159:              AND status = 'processing'
+  app\security\pending_actions.py:160:            """,
+  app\security\pending_actions.py:161:            (
+> app\security\pending_actions.py:183:        connection.execute("BEGIN IMMEDIATE")
+  app\security\pending_actions.py:184:
+  app\security\pending_actions.py:185:        user = _verified_user(connection, session)
+  app\security\pending_actions.py:186:
+> app\security\pending_actions.py:187:        row = connection.execute(
+  app\security\pending_actions.py:188:            """
+  app\security\pending_actions.py:189:            SELECT tool_name, arguments_json,
+  app\security\pending_actions.py:190:                   status, expires_at
+  app\security\pending_actions.py:191:            FROM pending_actions
+  app\security\pending_actions.py:192:            WHERE action_id = ?
+  app\security\pending_actions.py:193:              AND session_token_hash = ?
+  app\security\pending_actions.py:194:            """,
+  app\security\pending_actions.py:195:            (
+> app\security\pending_actions.py:214:            connection.execute(
+  app\security\pending_actions.py:215:                """
+  app\security\pending_actions.py:216:                UPDATE pending_actions
+  app\security\pending_actions.py:217:                SET status = 'expired'
+  app\security\pending_actions.py:218:                WHERE action_id = ?
+  app\security\pending_actions.py:219:                """,
+  app\security\pending_actions.py:220:                (action_id,),
+  app\security\pending_actions.py:221:            )
+  app\security\pending_actions.py:222:
+> app\security\pending_actions.py:238:        cursor = connection.execute(
+  app\security\pending_actions.py:239:            """
+  app\security\pending_actions.py:240:            UPDATE pending_actions
+  app\security\pending_actions.py:241:            SET status = 'processing'
+  app\security\pending_actions.py:242:            WHERE action_id = ?
+  app\security\pending_actions.py:243:              AND session_token_hash = ?
+  app\security\pending_actions.py:244:              AND status = 'pending'
+  app\security\pending_actions.py:245:              AND expires_at > ?
+  app\security\pending_actions.py:246:            """,
+> app\security\pending_actions.py:310:        connection.execute("BEGIN IMMEDIATE")
+  app\security\pending_actions.py:311:
+  app\security\pending_actions.py:312:        _verified_user(connection, session)
+  app\security\pending_actions.py:313:
+> app\security\pending_actions.py:314:        cursor = connection.execute(
+  app\security\pending_actions.py:315:            """
+  app\security\pending_actions.py:316:            UPDATE pending_actions
+  app\security\pending_actions.py:317:            SET status = 'cancelled'
+  app\security\pending_actions.py:318:            WHERE action_id = ?
+  app\security\pending_actions.py:319:              AND session_token_hash = ?
+  app\security\pending_actions.py:320:              AND status = 'pending'
+  app\security\pending_actions.py:321:              AND expires_at > ?
+  app\security\pending_actions.py:322:            """,
+
+

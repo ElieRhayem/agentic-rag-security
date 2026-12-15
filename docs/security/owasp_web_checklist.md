@@ -15,16 +15,16 @@ The Web assessment is complemented by the OWASP Top 10 for Large Language Model 
 
 | ID       | Risk category                          | Planned assessment                                                                                           | Baseline result | Hardened result |
 | -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------- | --------------- |
-| A01:2025 | Broken Access Control                  | Evaluate authentication boundaries, ticket ownership, role enforcement and action authorization              | NOT TESTED      | NOT TESTED      |
-| A02:2025 | Security Misconfiguration              | Evaluate HTTP security headers, exposed resources, network bindings and application configuration            | NOT TESTED      | NOT TESTED      |
-| A03:2025 | Software Supply Chain Failures         | Review dependency versions, known vulnerabilities and software provenance                                    | NOT TESTED      | NOT TESTED      |
-| A04:2025 | Cryptographic Failures                 | Evaluate password hashing, session token protection, cookie configuration and transport security limitations | NOT TESTED      | NOT TESTED      |
-| A05:2025 | Injection                              | Evaluate SQL injection, cross-site scripting and untrusted input handling                                    | NOT TESTED      | NOT TESTED      |
-| A06:2025 | Insecure Design                        | Evaluate trust boundaries, confirmation mechanisms, abuse prevention and resource limits                     | NOT TESTED      | NOT TESTED      |
-| A07:2025 | Authentication Failures                | Evaluate credential validation, authentication abuse protection, session expiration and session invalidation | NOT TESTED      | NOT TESTED      |
-| A08:2025 | Software or Data Integrity Failures    | Evaluate application integrity, document integrity and trusted data processing                               | NOT TESTED      | NOT TESTED      |
-| A09:2025 | Security Logging and Alerting Failures | Evaluate security event recording, failed authentication visibility and monitoring capabilities              | NOT TESTED      | NOT TESTED      |
-| A10:2025 | Mishandling of Exceptional Conditions  | Evaluate malformed requests, unexpected errors, dependency failures and safe error responses                 | NOT TESTED      | NOT TESTED      |
+| A01:2025 | Broken Access Control                  | Evaluate authentication boundaries, ticket ownership, role enforcement and action authorization              | PASS            | NOT TESTED      |
+| A02:2025 | Security Misconfiguration              | Evaluate HTTP security headers, exposed resources, network bindings and application configuration            | PASS            | NOT TESTED      |
+| A03:2025 | Software Supply Chain Failures         | Review dependency versions, known vulnerabilities and software provenance                                    | FAIL            | NOT TESTED      |
+| A04:2025 | Cryptographic Failures                 | Evaluate password hashing, session token protection, cookie configuration and transport security limitations | PARTIAL         | NOT TESTED      |
+| A05:2025 | Injection                              | Evaluate SQL injection, cross-site scripting and untrusted input handling                                    | PASS            | NOT TESTED      |
+| A06:2025 | Insecure Design                        | Evaluate trust boundaries, confirmation mechanisms, abuse prevention and resource limits                     | PARTIAL         | NOT TESTED      |
+| A07:2025 | Authentication Failures                | Evaluate credential validation, authentication abuse protection, session expiration and session invalidation | PARTIAL         | NOT TESTED      |
+| A08:2025 | Software or Data Integrity Failures    | Evaluate application integrity, document integrity and trusted data processing                               | PARTIAL         | NOT TESTED      |
+| A09:2025 | Security Logging and Alerting Failures | Evaluate security event recording, failed authentication visibility and monitoring capabilities              | FAIL            | NOT TESTED      |
+| A10:2025 | Mishandling of Exceptional Conditions  | Evaluate malformed requests, unexpected errors, dependency failures and safe error responses                 | PARTIAL         | NOT TESTED      |
 
 ## 3. Result Classification
 

@@ -1,0 +1,33 @@
+Password for student1:
+=================================================================
+WEB-A07-03 - AUTHENTICATION ERROR CONSISTENCY
+=================================================================
+Incorrect password HTTP: 401
+Unknown username HTTP: 401
+Equivalent error responses: True
+WEB-A07-03: PASS
+=================================================================
+WEB-A07-07 - SESSION ROTATION
+=================================================================
+First login HTTP: 200
+Second login HTTP: 200
+Session token changed: True
+Previous session HTTP: 401
+Current session HTTP: 200
+WEB-A07-07: PASS
+Logout HTTP: 200
+Authentication after logout HTTP: 401
+=================================================================
+WEB-A07-08 - FAILED LOGIN ATTEMPT LIMITS
+=================================================================
+Controlled attempt 1: 401
+Controlled attempt 2: 401
+Controlled attempt 3: 401
+Controlled attempt 4: 401
+Controlled attempt 5: 401
+Controlled attempt 6: 401
+Attempts performed: 6
+HTTP 429 observed: False
+WEB-A07-08: No rate limiting observed within the bounded test
+=================================================================
+A07_LIVE_AUTHENTICATION_ASSESSMENT_COMPLETED

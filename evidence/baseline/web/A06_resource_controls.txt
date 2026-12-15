@@ -1,0 +1,37 @@
+﻿
+app\config.py:20:    ollama_timeout_seconds: int = Field(
+app\config.py:47:    session_ttl_seconds: int = Field(
+app\config.py:54:    action_ttl_seconds: int = Field(
+app\api\schemas.py:11:        min_length=3,
+app\api\schemas.py:12:        max_length=50,
+app\api\schemas.py:16:        min_length=1,
+app\api\schemas.py:17:        max_length=128,
+app\api\schemas.py:28:        min_length=1,
+app\api\schemas.py:29:        max_length=2000,
+app\agent\schemas.py:35:        min_length=1,
+app\agent\schemas.py:36:        max_length=100,
+app\agent\schemas.py:52:        min_length=3,
+app\agent\schemas.py:53:        max_length=150,
+app\agent\schemas.py:57:        min_length=5,
+app\agent\schemas.py:58:        max_length=2000,
+app\agent\llm_client.py:24:        self.timeout = (
+app\agent\llm_client.py:25:            self.settings.ollama_timeout_seconds
+app\agent\llm_client.py:34:                timeout=10,
+app\agent\llm_client.py:69:                "num_ctx": (
+app\agent\llm_client.py:72:                "num_predict": (
+app\agent\llm_client.py:89:                timeout=self.timeout,
+app\agent\llm_client.py:96:        except httpx.TimeoutException as exc:
+app\security\pending_actions.py:31:          AND sessions.expires_at > ?
+app\security\pending_actions.py:98:        expires_at = min(
+app\security\pending_actions.py:99:            created_at + settings.action_ttl_seconds,
+app\security\pending_actions.py:100:            session.expires_at,
+app\security\pending_actions.py:103:        if expires_at <= created_at:
+app\security\pending_actions.py:115:                expires_at
+app\security\pending_actions.py:125:                expires_at,
+app\security\pending_actions.py:136:            "expires_at": expires_at,
+app\security\pending_actions.py:190:                   status, expires_at
+app\security\pending_actions.py:213:        if row["expires_at"] <= current_time:
+app\security\pending_actions.py:245:              AND expires_at > ?
+app\security\pending_actions.py:321:              AND expires_at > ?
+
+

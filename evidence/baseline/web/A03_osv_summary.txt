@@ -1,0 +1,19 @@
+﻿=================================================================
+A03 - SECONDARY OSV AUDIT
+=================================================================
+Dependency entries: 116
+Skipped dependencies: 0
+Affected packages: 4
+Vulnerability records: 56
+
+PyTorch assessment:
+Version: 2.15.0+cpu
+Vulnerability records: 0
+
+Affected packages:
+chromadb 1.5.9 - 8 records
+filelock 4.2.4 - 30 records
+orjson 3.13.0 - 4 records
+starlette 0.46.2 - 14 records
+
+A03_OSV_SUMMARY_GENERATED

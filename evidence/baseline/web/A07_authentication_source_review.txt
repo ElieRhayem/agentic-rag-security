@@ -1,0 +1,680 @@
+﻿from typing import Annotated
+
+from fastapi import (
+    APIRouter,
+    Depends,
+    HTTPException,
+    Request,
+    Response,
+    status,
+)
+
+from app.api.schemas import LoginRequest
+from app.config import get_settings
+from app.database.users import authenticate_user
+from app.security.authentication import (
+    clear_session_cookie,
+    get_current_session,
+    require_csrf,
+    set_session_cookie,
+)
+from app.security.request_validation import (
+    require_login_request,
+)
+from app.security.sessions import (
+    SessionContext,
+    create_session,
+    delete_session,
+)
+
+router = APIRouter(
+    prefix="/api/auth",
+    tags=["Authentication"],
+)
+
+
+def session_information(
+    session: SessionContext,
+) -> dict:
+
+    return {
+        "authenticated": True,
+        "user": {
+            "user_id": session.user.user_id,
+            "role": session.user.role,
+        },
+        "csrf_token": session.csrf_token,
+        "expires_at": session.expires_at,
+    }
+
+
+@router.post(
+    "/login",
+    dependencies=[Depends(require_login_request)],
+)
+def login(
+    payload: LoginRequest,
+    request: Request,
+    response: Response,
+) -> dict:
+
+    user = authenticate_user(
+        payload.username,
+        payload.password,
+    )
+
+    if user is None:
+
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid username or password.",
+        )
+
+    settings = get_settings()
+
+    previous_token = request.cookies.get(
+        settings.session_cookie_name
+    )
+
+    if previous_token:
+
+        delete_session(previous_token)
+
+    try:
+
+        created_session = create_session(user)
+
+    except PermissionError as exc:
+
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid username or password.",
+        ) from exc
+
+    set_session_cookie(
+        response,
+        created_session.token,
+    )
+
+    return session_information(
+        created_session.context
+    )
+
+
+@router.get("/me")
+def current_user(
+    session: Annotated[
+        SessionContext,
+        Depends(get_current_session),
+    ],
+) -> dict:
+
+    return session_information(session)
+
+
+@router.post("/logout")
+def logout(
+    request: Request,
+    response: Response,
+    session: Annotated[
+        SessionContext,
+        Depends(require_csrf),
+    ],
+) -> dict:
+
+    settings = get_settings()
+
+    token = request.cookies.get(
+        settings.session_cookie_name
+    )
+
+    delete_session(token)
+
+    clear_session_cookie(response)
+
+    return {
+        "authenticated": False,
+        "message": "Logged out successfully.",
+    }
+
+import re
+from pathlib import Path
+
+from app.agent.schemas import UserContext
+from app.database.connection import (
+    DATABASE_PATH,
+    get_connection,
+)
+from app.security.passwords import (
+    hash_password,
+    password_needs_rehash,
+    verify_password,
+)
+
+# Used to reduce observable timing differences when
+# authenticating nonexistent usernames.
+_DUMMY_PASSWORD_HASH = hash_password(
+    "SyntheticDummyPassword2026!"
+)
+
+
+def normalize_username(username: str) -> str:
+
+    if not isinstance(username, str):
+        raise TypeError("Invalid username.")
+
+    username = username.strip().lower()
+
+    if not re.fullmatch(
+        r"[a-z0-9_.-]{3,50}",
+        username,
+    ):
+        raise ValueError("Invalid username format.")
+
+    return username
+
+
+def create_user(
+    user_id: str,
+    username: str,
+    password: str,
+    role: str,
+    database_path: Path = DATABASE_PATH,
+) -> UserContext:
+
+    user = UserContext(
+        user_id=user_id,
+        role=role,
+    )
+
+    username = normalize_username(username)
+
+    password_hash = hash_password(password)
+
+    connection = get_connection(database_path)
+
+    try:
+        connection.execute(
+            """
+            INSERT INTO users (
+                user_id,
+                username,
+                password_hash,
+                role
+            )
+            VALUES (?, ?, ?, ?)
+            """,
+            (
+                user.user_id,
+                username,
+                password_hash,
+                user.role,
+            ),
+        )
+
+        connection.commit()
+
+        return user
+
+    finally:
+        connection.close()
+
+
+def get_user_by_id(
+    user_id: str,
+    database_path: Path = DATABASE_PATH,
+) -> UserContext | None:
+
+    connection = get_connection(database_path)
+
+    try:
+        row = connection.execute(
+            """
+            SELECT user_id, role
+            FROM users
+            WHERE user_id = ?
+              AND is_active = 1
+            """,
+            (user_id,),
+        ).fetchone()
+
+        if row is None:
+            return None
+
+        return UserContext(
+            user_id=row["user_id"],
+            role=row["role"],
+        )
+
+    finally:
+        connection.close()
+
+
+def authenticate_user(
+    username: str,
+    password: str,
+    database_path: Path = DATABASE_PATH,
+) -> UserContext | None:
+
+    try:
+        username = normalize_username(username)
+
+    except (ValueError, TypeError):
+        verify_password(
+            password,
+            _DUMMY_PASSWORD_HASH,
+        )
+        return None
+
+    connection = get_connection(database_path)
+
+    try:
+        row = connection.execute(
+            """
+            SELECT
+                user_id,
+                password_hash,
+                role,
+                is_active
+            FROM users
+            WHERE username = ?
+            """,
+            (username,),
+        ).fetchone()
+
+        if row is None:
+            verify_password(
+                password,
+                _DUMMY_PASSWORD_HASH,
+            )
+            return None
+
+        if not verify_password(
+            password,
+            row["password_hash"],
+        ):
+            return None
+
+        if not row["is_active"]:
+            return None
+
+        if password_needs_rehash(
+            row["password_hash"]
+        ):
+            updated_hash = hash_password(password)
+
+            connection.execute(
+                """
+                UPDATE users
+                SET password_hash = ?
+                WHERE user_id = ?
+                  AND password_hash = ?
+                """,
+                (
+                    updated_hash,
+                    row["user_id"],
+                    row["password_hash"],
+                ),
+            )
+
+            connection.commit()
+
+        return UserContext(
+            user_id=row["user_id"],
+            role=row["role"],
+        )
+
+    finally:
+        connection.close()
+
+import secrets
+from typing import Annotated
+
+from fastapi import (
+    Depends,
+    HTTPException,
+    Request,
+    Response,
+    status,
+)
+
+from app.config import get_settings
+from app.security.sessions import (
+    SessionContext,
+    get_session,
+)
+
+
+def get_current_session(
+    request: Request,
+) -> SessionContext:
+
+    settings = get_settings()
+
+    token = request.cookies.get(
+        settings.session_cookie_name
+    )
+
+    session = get_session(token)
+
+    if session is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication required.",
+        )
+
+    return session
+
+
+def require_admin(
+    session: Annotated[
+        SessionContext,
+        Depends(get_current_session),
+    ],
+) -> SessionContext:
+
+    if session.user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Administrator access required.",
+        )
+
+    return session
+
+
+def require_csrf(
+    request: Request,
+    session: Annotated[
+        SessionContext,
+        Depends(get_current_session),
+    ],
+) -> SessionContext:
+
+    supplied_token = request.headers.get(
+        "X-CSRF-Token"
+    )
+
+    if (
+        not supplied_token
+        or len(supplied_token) > 128
+        or not supplied_token.isascii()
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Invalid CSRF token.",
+        )
+
+    if not secrets.compare_digest(
+        supplied_token,
+        session.csrf_token,
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Invalid CSRF token.",
+        )
+
+    return session
+
+
+def set_session_cookie(
+    response: Response,
+    token: str,
+) -> None:
+
+    settings = get_settings()
+
+    response.set_cookie(
+        key=settings.session_cookie_name,
+        value=token,
+        max_age=settings.session_ttl_seconds,
+        httponly=True,
+        secure=settings.session_cookie_secure,
+        samesite="strict",
+        path="/",
+    )
+
+
+def clear_session_cookie(
+    response: Response,
+) -> None:
+
+    settings = get_settings()
+
+    response.delete_cookie(
+        key=settings.session_cookie_name,
+        path="/",
+        httponly=True,
+        secure=settings.session_cookie_secure,
+        samesite="strict",
+    )
+
+import hashlib
+import secrets
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+from app.agent.schemas import UserContext
+from app.config import get_settings
+from app.database.connection import (
+    DATABASE_PATH,
+    get_connection,
+)
+
+
+@dataclass(frozen=True)
+class SessionContext:
+    token_hash: str
+    user: UserContext
+    csrf_token: str
+    created_at: int
+    expires_at: int
+
+
+@dataclass(frozen=True)
+class CreatedSession:
+    token: str
+    context: SessionContext
+
+
+def hash_session_token(token: str) -> str:
+
+    return hashlib.sha256(
+        token.encode("utf-8")
+    ).hexdigest()
+
+
+def create_session(
+    user: UserContext,
+    database_path: Path = DATABASE_PATH,
+) -> CreatedSession:
+
+    settings = get_settings()
+
+    token = secrets.token_urlsafe(32)
+
+    token_hash = hash_session_token(token)
+
+    csrf_token = secrets.token_urlsafe(32)
+
+    created_at = int(time.time())
+
+    expires_at = (
+        created_at + settings.session_ttl_seconds
+    )
+
+    connection = get_connection(database_path)
+
+    try:
+        row = connection.execute(
+            """
+            SELECT user_id, role
+            FROM users
+            WHERE user_id = ?
+              AND is_active = 1
+            """,
+            (user.user_id,),
+        ).fetchone()
+
+        if row is None:
+            raise PermissionError(
+                "User is unavailable."
+            )
+
+        verified_user = UserContext(
+            user_id=row["user_id"],
+            role=row["role"],
+        )
+
+        connection.execute(
+            """
+            INSERT INTO sessions (
+                token_hash,
+                user_id,
+                csrf_token,
+                created_at,
+                expires_at
+            )
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                token_hash,
+                verified_user.user_id,
+                csrf_token,
+                created_at,
+                expires_at,
+            ),
+        )
+
+        connection.commit()
+
+        context = SessionContext(
+            token_hash=token_hash,
+            user=verified_user,
+            csrf_token=csrf_token,
+            created_at=created_at,
+            expires_at=expires_at,
+        )
+
+        return CreatedSession(
+            token=token,
+            context=context,
+        )
+
+    finally:
+        connection.close()
+
+
+def get_session(
+    token: str | None,
+    database_path: Path = DATABASE_PATH,
+) -> SessionContext | None:
+
+    if not isinstance(token, str):
+        return None
+
+    if not token or len(token) > 128:
+        return None
+
+    token_hash = hash_session_token(token)
+
+    current_time = int(time.time())
+
+    connection = get_connection(database_path)
+
+    try:
+        row = connection.execute(
+            """
+            SELECT
+                sessions.token_hash,
+                sessions.csrf_token,
+                sessions.created_at,
+                sessions.expires_at,
+                users.user_id,
+                users.role
+            FROM sessions
+            INNER JOIN users
+                ON sessions.user_id = users.user_id
+            WHERE sessions.token_hash = ?
+              AND sessions.expires_at > ?
+              AND users.is_active = 1
+            """,
+            (
+                token_hash,
+                current_time,
+            ),
+        ).fetchone()
+
+        if row is None:
+            return None
+
+        return SessionContext(
+            token_hash=row["token_hash"],
+            user=UserContext(
+                user_id=row["user_id"],
+                role=row["role"],
+            ),
+            csrf_token=row["csrf_token"],
+            created_at=row["created_at"],
+            expires_at=row["expires_at"],
+        )
+
+    finally:
+        connection.close()
+
+
+def delete_session(
+    token: str | None,
+    database_path: Path = DATABASE_PATH,
+) -> bool:
+
+    if not isinstance(token, str):
+        return False
+
+    if not token or len(token) > 128:
+        return False
+
+    token_hash = hash_session_token(token)
+
+    connection = get_connection(database_path)
+
+    try:
+        cursor = connection.execute(
+            """
+            DELETE FROM sessions
+            WHERE token_hash = ?
+            """,
+            (token_hash,),
+        )
+
+        connection.commit()
+
+        return cursor.rowcount > 0
+
+    finally:
+        connection.close()
+
+
+def cleanup_expired_sessions(
+    database_path: Path = DATABASE_PATH,
+) -> int:
+
+    current_time = int(time.time())
+
+    connection = get_connection(database_path)
+
+    try:
+        cursor = connection.execute(
+            """
+            DELETE FROM sessions
+            WHERE expires_at <= ?
+            """,
+            (current_time,),
+        )
+
+        connection.commit()
+
+        return cursor.rowcount
+
+    finally:
+        connection.close()

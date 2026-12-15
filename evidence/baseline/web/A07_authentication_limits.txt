@@ -1,0 +1,4 @@
+﻿WEB-A07-08 - AUTHENTICATION THROTTLING REVIEW
+Potential matching implementations: 0
+
+Assessment combined with authentication source review and bounded live testing.

@@ -1,0 +1,12 @@
+﻿=================================================================
+WEB-A05-06 - CONTENT SECURITY POLICY
+=================================================================
+HTTP status 200: PASS
+CSP present: PASS
+Scripts restricted to self: PASS
+Unsafe inline not enabled: PASS
+Unsafe eval not enabled: PASS
+Object sources disabled: PASS
+Checks passed: 6
+Total checks: 6
+WEB-A05-06: PASS

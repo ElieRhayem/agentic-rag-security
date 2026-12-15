@@ -1,0 +1,32 @@
+=================================================================
+WEB-A02-08 - AUTHENTICATED RESPONSE CACHING
+=================================================================
+-----------------------------------------------------------------
+POST /api/auth/login
+HTTP status: 200
+Cache-Control: no-store
+Result: PASS
+-----------------------------------------------------------------
+GET /api/auth/me
+HTTP status: 200
+Cache-Control: no-store
+Result: PASS
+-----------------------------------------------------------------
+GET /api/tickets
+HTTP status: 200
+Cache-Control: no-store
+Result: PASS
+-----------------------------------------------------------------
+GET /api/tickets/1
+HTTP status: 200
+Cache-Control: no-store
+Result: PASS
+-----------------------------------------------------------------
+POST /api/auth/logout
+HTTP status: 200
+Cache-Control: no-store
+Result: PASS
+=================================================================
+Checks passed: 5
+Total checks: 5
+A02_AUTHENTICATED_CACHE_PASSED

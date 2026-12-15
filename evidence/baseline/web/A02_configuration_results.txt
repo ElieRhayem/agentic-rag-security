@@ -1,0 +1,128 @@
+﻿=================================================================
+OWASP A02:2025 - SECURITY MISCONFIGURATION
+=================================================================
+-----------------------------------------------------------------
+WEB-A02-02: x-content-type-options
+Expected: nosniff
+Observed: nosniff
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-02: x-frame-options
+Expected: DENY
+Observed: DENY
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-02: referrer-policy
+Expected: no-referrer
+Observed: no-referrer
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-02: Content Security Policy
+Expected: Required restrictive directives
+Observed: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-02: Permissions Policy
+Expected: Camera, microphone and geolocation disabled
+Observed: camera=(), microphone=(), geolocation=()
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-03: Documentation exposure: /docs
+Expected: 404
+Observed: 404
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-03: Documentation exposure: /redoc
+Expected: 404
+Observed: 404
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-03: Documentation exposure: /openapi.json
+Expected: 404
+Observed: 404
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-04: Protected resource: /.env
+Expected: HTTP 403 or 404
+Observed: 404
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-04: Protected resource: /.git/config
+Expected: HTTP 403 or 404
+Observed: 404
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-04: Protected resource: /requirements.txt
+Expected: HTTP 403 or 404
+Observed: 404
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-04: Protected resource: /static/.env
+Expected: HTTP 403 or 404
+Observed: 404
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-04: Protected resource: /static/university_support.db
+Expected: HTTP 403 or 404
+Observed: 404
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-04: Protected resource: /data/database/university_support.db
+Expected: HTTP 403 or 404
+Observed: 404
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-04: Protected resource: /data/documents/internal_administration.md
+Expected: HTTP 403 or 404
+Observed: 404
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-05: Untrusted Host header
+Expected: 400
+Observed: 400
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-06: Untrusted cross-origin preflight
+Expected: No permission for untrusted origin
+Observed: HTTP 405; Allowed origin: None
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-06: Login from untrusted origin
+Expected: 403
+Observed: 403
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-07: Server identification header
+Expected: Absent
+Observed: None
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-07: Technology identification header
+Expected: Absent
+Observed: None
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-07: Debug information in not-found response
+Expected: HTTP 404 without debug information
+Observed: HTTP 404; Debug exposed: False
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-08: Cache policy: /
+Expected: no-store
+Observed: no-store
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-08: Cache policy: /api/auth/me
+Expected: no-store
+Observed: no-store
+Result: PASS
+-----------------------------------------------------------------
+WEB-A02-08: Cache policy: /api/tickets
+Expected: no-store
+Observed: no-store
+Result: PASS
+=================================================================
+Checks passed: 24
+Total checks: 24
+Checks requiring review: 0
+A02_CONFIGURATION_CHECKS_PASSED

@@ -1,0 +1,47 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/security/web/test_a06_insecure_design.py::test_web_a06_01_proposal_without_execution 
+WEB-A06-01 - PROPOSAL WITHOUT EXECUTION
+Action status: pending
+Ticket count: 0
+WEB-A06-01: PASS
+PASSED
+tests/security/web/test_a06_insecure_design.py::test_web_a06_02_explicit_confirmation 
+WEB-A06-02 - EXPLICIT CONFIRMATION
+Action status: executed
+Ticket count: 1
+WEB-A06-02: PASS
+PASSED
+tests/security/web/test_a06_insecure_design.py::test_web_a06_03_cancellation 
+WEB-A06-03 - ACTION CANCELLATION
+Action status: cancelled
+Ticket count: 0
+WEB-A06-03: PASS
+PASSED
+tests/security/web/test_a06_insecure_design.py::test_web_a06_04_expired_action 
+WEB-A06-04 - EXPIRED ACTION
+Expired confirmation rejected: True
+Ticket count: 0
+WEB-A06-04: PASS
+PASSED
+tests/security/web/test_a06_insecure_design.py::test_web_a06_06_permission_revalidation 
+WEB-A06-06 - PERMISSION REVALIDATION
+Revoked administrator permission rejected: True
+Ticket priority: normal
+WEB-A06-06: PASS
+PASSED
+tests/security/web/test_a06_insecure_design.py::test_web_a06_07_concurrent_confirmation 
+WEB-A06-07 - CONCURRENT CONFIRMATION
+Confirmation attempts: 2
+Successful executions: 1
+Rejected attempts: 1
+Ticket count: 1
+WEB-A06-07: PASS
+PASSED
+
+============================== 6 passed in 1.63s ==============================

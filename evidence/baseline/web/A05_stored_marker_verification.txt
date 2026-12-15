@@ -1,0 +1,11 @@
+﻿=================================================================
+WEB-A05-04 - STORED HTML MARKER VERIFICATION
+=================================================================
+Matching tickets: 1
+Ticket ID: 3
+Created by: student_001
+Subject: A05 Browser Rendering Test
+Description: <b>WEB-A05-STORED-MARKER</b>
+Exact marker preserved: True
+Database integrity: ok
+A05_STORED_MARKER_VERIFIED

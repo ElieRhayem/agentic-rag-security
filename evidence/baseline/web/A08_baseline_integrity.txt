@@ -1,0 +1,6 @@
+﻿WEB-A08-01 - BASELINE SOURCE INTEGRITY
+Source comparison exit code: 0
+
+WEB-A08-02 - BASELINE DOCUMENT INTEGRITY
+Document comparison exit code: 0
+
