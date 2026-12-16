@@ -1,0 +1,11 @@
+﻿=== HARDENED OSV AUDIT SUMMARY ===
+Dependency entries: 116
+Assessed dependencies: 116
+Affected packages: 2
+Raw vulnerability records: 12
+Unique advisories: 8
+Skipped dependencies: 0
+chromadb 1.5.9 Advisories: 4
+orjson 3.13.0 Advisories: 4
+
+OSV_AUDIT_SUMMARY_COMPLETED

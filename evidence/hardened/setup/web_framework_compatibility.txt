@@ -1,0 +1,8 @@
+﻿FastAPI: 0.168.1
+Starlette: 1.10.0
+HTTPX: 0.28.1
+OpenTelemetry API: 1.46.0
+HTTP status: 200
+Response: {'status': 'ok'}
+
+WEB_FRAMEWORK_COMPATIBILITY_PASSED

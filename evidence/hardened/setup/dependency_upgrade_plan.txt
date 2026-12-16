@@ -1,0 +1,11 @@
+﻿
+=== filelock_upgrade_plan.json ===
+Proposed package installations: 1
+filelock==4.6.1
+
+=== web_framework_upgrade_plan.json ===
+Proposed package installations: 2
+fastapi==0.168.1
+starlette==1.10.0
+
+UPGRADE_PLAN_REVIEW_COMPLETED

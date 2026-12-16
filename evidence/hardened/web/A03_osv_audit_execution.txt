@@ -1,0 +1,7 @@
+﻿python.exe : Found 12 known vulnerabilities in 2 packages
+At line:1 char:1
++ & ".venv\security-tools\Scripts\python.exe" `
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Found 12 known ...s in 2 packages:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

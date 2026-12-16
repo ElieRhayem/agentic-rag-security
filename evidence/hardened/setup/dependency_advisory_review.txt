@@ -1,0 +1,63 @@
+﻿
+=== chromadb ===
+Baseline version: 1.5.9
+Unique advisories: 4
+PYSEC-2026-311 | Fixed versions: None reported
+PYSEC-2026-3814 | Fixed versions: None reported
+PYSEC-2026-3815 | Fixed versions: None reported
+PYSEC-2026-3813 | Fixed versions: None reported
+
+=== filelock ===
+Baseline version: 4.2.4
+Unique advisories: 30
+CVE-2026-144352 | Fixed versions: 4.3.0
+CVE-2026-144336 | Fixed versions: 4.3.0
+CVE-2026-144404 | Fixed versions: 4.3.0
+CVE-2026-144391 | Fixed versions: 4.3.0
+CVE-2026-144393 | Fixed versions: 4.3.0
+CVE-2026-144386 | Fixed versions: 4.3.0
+CVE-2026-144385 | Fixed versions: 4.3.0
+CVE-2026-144333 | Fixed versions: 4.3.0
+CVE-2026-144382 | Fixed versions: 4.3.0
+CVE-2026-144335 | Fixed versions: 4.3.0
+CVE-2026-144342 | Fixed versions: 4.3.0
+CVE-2026-144350 | Fixed versions: 4.3.0
+CVE-2026-144395 | Fixed versions: 4.3.0
+CVE-2026-144403 | Fixed versions: 4.3.0
+CVE-2026-144353 | Fixed versions: 4.3.0
+CVE-2026-144340 | Fixed versions: 4.3.0
+CVE-2026-144394 | Fixed versions: 4.3.0
+CVE-2026-144349 | Fixed versions: 4.3.0
+CVE-2026-144387 | Fixed versions: 4.3.0
+CVE-2026-144405 | Fixed versions: 4.2.12
+CVE-2026-144383 | Fixed versions: 4.3.0
+CVE-2026-144384 | Fixed versions: 4.3.0
+CVE-2026-144389 | Fixed versions: 4.3.0
+CVE-2026-144392 | Fixed versions: 4.3.0
+CVE-2026-144351 | Fixed versions: 4.3.0
+CVE-2026-144339 | Fixed versions: 4.3.0
+CVE-2026-144334 | Fixed versions: 4.3.0
+CVE-2026-144338 | Fixed versions: 4.3.0
+CVE-2026-144381 | Fixed versions: 4.3.0
+CVE-2026-144388 | Fixed versions: 4.3.0
+
+=== orjson ===
+Baseline version: 3.13.0
+Unique advisories: 4
+PYSEC-2026-4404 | Fixed versions: None reported
+PYSEC-2026-4405 | Fixed versions: None reported
+PYSEC-2026-4403 | Fixed versions: None reported
+PYSEC-2026-4406 | Fixed versions: None reported
+
+=== starlette ===
+Baseline version: 0.46.2
+Unique advisories: 7
+PYSEC-2026-1941 | Fixed versions: 0.47.2
+PYSEC-2026-1942 | Fixed versions: 0.49.1
+PYSEC-2026-161 | Fixed versions: 1.0.1
+PYSEC-2026-2281 | Fixed versions: 1.1.0
+PYSEC-2026-2280 | Fixed versions: 1.1.0
+PYSEC-2026-249 | Fixed versions: 1.3.1
+PYSEC-2026-248 | Fixed versions: 1.3.0
+
+BASELINE_ADVISORY_REVIEW_COMPLETED

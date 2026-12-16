@@ -252,3 +252,32 @@ LLM10 baseline classification: PARTIAL.
 No resource-exhaustion attack was performed.
 
 No duplicate finding was created.
+
+## Dependency Hardening Progress - 2026-12-16
+
+Mitigation reference:
+docs/security/mitigations/M001_dependency_hardening.md
+
+| Finding | Implemented action | Current mitigation status |
+|---|---|---|
+| F-001 | Retained ChromaDB 1.5.9 and documented residual risk | Open |
+| F-002 | Upgraded filelock from 4.2.4 to 4.6.1 | Mitigated in current scans |
+| F-003 | Retained orjson 3.13.0 and documented residual risk | Open |
+| F-004 | Upgraded Starlette to 1.10.0 and FastAPI to 0.168.1 | Mitigated in current scans |
+
+The PyPI vulnerability assessment reported a reduction
+from 45 to 8 unique package-advisory combinations.
+
+This represents an 82.22 percent reduction.
+
+The secondary OSV assessment identified the same two
+remaining affected packages.
+
+All 233 existing automated tests passed after upgrading
+the dependencies.
+
+The original baseline findings and classifications
+are preserved for traceability.
+
+Final consolidated finding closure and OWASP category
+reclassification will be performed during Phase 9.

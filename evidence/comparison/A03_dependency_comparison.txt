@@ -1,0 +1,42 @@
+﻿=== DEPENDENCY SECURITY COMPARISON ===
+
+Baseline:
+Raw records: 53
+Unique advisories: 45
+Affected packages: 4
+Skipped packages: 1
+
+Hardened:
+Raw records: 9
+Unique advisories: 8
+Affected packages: 2
+Skipped packages: 1
+
+Comparison:
+No longer reported: 37
+Remaining: 8
+Newly reported: 0
+Not reassessed: 0
+
+=== PACKAGE-LEVEL COMPARISON ===
+
+chromadb
+Version: 1.5.9 -> 1.5.9
+Advisories: 4 -> 4
+
+filelock
+Version: 4.2.4 -> 4.6.1
+Advisories: 30 -> 0
+
+orjson
+Version: 3.13.0 -> 3.13.0
+Advisories: 4 -> 4
+
+starlette
+Version: 0.46.2 -> 1.10.0
+Advisories: 7 -> 0
+
+Net reported advisory reduction: 82.22%
+
+Comparison saved: evidence\comparison\A03_dependency_comparison.json
+DEPENDENCY_SECURITY_COMPARISON_COMPLETED

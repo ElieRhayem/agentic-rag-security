@@ -1,0 +1,119 @@
+# Security Hardening and Mitigation Plan
+
+## 1. Objective
+
+The objective of Phase 8 is to address the security weaknesses identified during the OWASP Web and OWASP LLM baseline security assessments.
+
+The original baseline implementation and assessment evidence will remain preserved.
+
+## 2. Baseline Reference
+
+- Original application baseline: security-baseline-v1.0
+- Original baseline commit: 7bfeb4fc14ba0177c1be4da3fbed4b2b3b12af9f
+- Completed baseline assessment commit: 994ccff9b46269f843aec98bfff8e44d7745e2d0
+- Hardening branch: security-hardening
+- Total assessed OWASP categories: 20
+- Total documented findings: 14
+- Baseline automated tests: 233 passed
+
+## 3. Mitigation Strategy
+
+Security improvements will prioritize application-level controls that can be implemented and evaluated within the local academic prototype.
+
+Each finding will receive an appropriate mitigation or documented residual-risk assessment.
+
+Existing authorization, authentication, retrieval isolation and explicit user-confirmation controls must remain operational.
+
+## 4. Proposed Mitigations
+
+| Finding | Proposed mitigation                                                                                                                                                  |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F-001   | Review ChromaDB advisories and compatible security updates. Document unresolved advisories and exposure limitations.                                                 |
+| F-002   | Review and install a compatible patched filelock version where available.                                                                                            |
+| F-003   | Review orjson advisories and compatible security updates. Document remaining exposure.                                                                               |
+| F-004   | Review compatible FastAPI and Starlette security updates and perform regression testing.                                                                             |
+| F-005   | Review transport protection and secure cookie configuration. Document local HTTP limitations and production HTTPS requirements.                                      |
+| F-006   | Review database and backup protection. Document storage encryption limitations and applicable safeguards.                                                            |
+| F-007   | Implement aggregate request limits, concurrent AI operation restrictions and pending-action quotas.                                                                  |
+| F-008   | Implement authentication attempt throttling and temporary restrictions on repeated failed attempts.                                                                  |
+| F-009   | Implement trusted document integrity verification, including document content and classification validation, and verify retrieved knowledge against trusted records. |
+| F-010   | Implement structured security event logging and durable operation auditing without recording sensitive credentials or session tokens.                                |
+| F-011   | Implement application-level security alerts for selected suspicious events.                                                                                          |
+| F-012   | Ensure consistent security headers on unexpected error responses.                                                                                                    |
+| F-013   | Improve prompt injection resistance and implement independent answer-grounding controls with safe abstention.                                                        |
+| F-014   | Pin model revisions where supported and verify model identifiers and artifacts against trusted reference values.                                                     |
+
+## 5. Implementation Rules
+
+- Preserve the original baseline Git tag.
+- Preserve baseline security assessment evidence.
+- Apply changes incrementally.
+- Review dependency compatibility before upgrading packages.
+- Maintain local-only testing and synthetic information.
+- Avoid destructive or uncontrolled testing.
+- Do not introduce unnecessary external services.
+- Maintain existing functional requirements.
+- Record implementation decisions and limitations.
+- Preserve baseline characterization tests and create corresponding hardened assertions where necessary.
+- Do not classify findings as resolved without supporting retest evidence.
+
+## 6. Mitigation Review
+
+Review status: Pending instructor review or confirmation of the applicable course procedure.
+
+Proposed mitigations remain subject to the instructor's security testing and remediation requirements.
+
+Any instructor feedback will be incorporated into the implementation plan.
+
+## 7. Validation Strategy
+
+Following implementation, relevant baseline scenarios will be repeated against the hardened application.
+
+Validation will include:
+
+- Targeted security tests.
+- Functional regression testing.
+- Controlled live LLM testing.
+- Dependency vulnerability reassessment.
+- Before-and-after evidence comparison.
+- Updated OWASP Web and LLM classifications.
+- Updated findings register.
+
+## 8. Finding Closure Criteria
+
+A finding may be classified as resolved only when an appropriate mitigation has been implemented and relevant retesting supports its effectiveness.
+
+Partially mitigated findings and unresolved risks will remain explicitly documented.
+
+## 9. Expected Outcome
+
+The hardened application should demonstrate measurable security improvements while maintaining its original agentic RAG functionality.
+
+The assessment does not claim complete production-level security or elimination of all possible vulnerabilities.
+
+## Implementation Progress - M-001
+
+- Step: 8.2 Dependency Hardening
+- Implementation date: 2026-12-16
+- Implementation status: Completed
+- Related findings: F-001 through F-004
+- Detailed record:
+  docs/security/mitigations/M001_dependency_hardening.md
+
+Verified results:
+
+- Unique PyPI advisories reduced from 45 to 8.
+- Reported advisory reduction: 82.22 percent.
+- Affected dependencies reduced from four to two.
+- No newly reported PyPI advisories.
+- Complete regression suite: 233 passed.
+- Dependency consistency: Passed.
+
+Residual risks:
+
+- ChromaDB advisories remain reported.
+- orjson advisories remain reported.
+- Model artifact integrity and dependency artifact
+  integrity require additional assessment.
+
+Final consolidated security validation remains pending.

@@ -1,0 +1,65 @@
+﻿Name: chromadb
+Version: 1.5.9
+Summary: Chroma.
+Home-page: https://github.com/chroma-core/chroma
+Author: 
+Author-email: Jeff Huber <jeff@trychroma.com>, Anton Troynikov <anton@trychroma.com>
+License: 
+Location: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages
+Requires: bcrypt, build, grpcio, httpx, importlib-resources, jsonschema, kubernetes, mmh3, numpy, onnxruntime, opentelemetry-api, opentelemetry-exporter-otlp-proto-grpc, opentelemetry-sdk, orjson, overrides, pybase64, pydantic, pydantic-settings, pypika, pyyaml, rich, tenacity, tokenizers, tqdm, typer, typing-extensions, uvicorn
+Required-by: 
+---
+Name: filelock
+Version: 4.2.4
+Summary: A platform independent file lock.
+Home-page: https://github.com/tox-dev/py-filelock
+Author: 
+Author-email: 
+License-Expression: MIT
+Location: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages
+Requires: 
+Required-by: huggingface_hub, torch
+---
+Name: orjson
+Version: 3.13.0
+Summary: Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy
+Home-page: 
+Author: 
+Author-email: 
+License-Expression: MPL-2.0 AND (Apache-2.0 OR MIT)
+Location: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages
+Requires: 
+Required-by: chromadb
+---
+Name: starlette
+Version: 0.46.2
+Summary: The little ASGI library that shines.
+Home-page: https://github.com/encode/starlette
+Author: 
+Author-email: Tom Christie <tom@tomchristie.com>
+License-Expression: BSD-3-Clause
+Location: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages
+Requires: anyio
+Required-by: fastapi
+---
+Name: fastapi
+Version: 0.115.12
+Summary: FastAPI framework, high performance, easy to learn, fast to code, ready for production
+Home-page: https://github.com/fastapi/fastapi
+Author: 
+Author-email: =?utf-8?q?Sebasti=C3=A1n_Ram=C3=ADrez?= <tiangolo@gmail.com>
+License: 
+Location: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages
+Requires: pydantic, starlette, typing-extensions
+Required-by: 
+---
+Name: httpx
+Version: 0.28.1
+Summary: The next generation HTTP client.
+Home-page: https://github.com/encode/httpx
+Author: 
+Author-email: Tom Christie <tom@tomchristie.com>
+License: BSD-3-Clause
+Location: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages
+Requires: anyio, certifi, httpcore, idna
+Required-by: chromadb

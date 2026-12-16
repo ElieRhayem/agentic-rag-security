@@ -358,8 +358,8 @@ python -m ruff check app scripts tests
 - Phase 4 — Web application implementation: Completed.
 - Phase 5 — Security assessment preparation: Completed.
 - Phase 6 — OWASP Web security baseline assessment: Completed.
-- Phase 7 — OWASP LLM security baseline assessment: Pending.
-- Phase 8 — Security hardening: Pending.
+- Phase 7 — OWASP LLM security baseline assessment: Completed.
+- Phase 8 — Security hardening: In progress.
 - Phase 9 — Hardened security retesting: Pending.
 - Phase 10 — Final report and submission: Pending.
 
@@ -421,3 +421,21 @@ Phase 8 — Security Hardening.
 Applicable security mitigations will be implemented
 and subsequently evaluated against the preserved
 baseline assessment results.
+
+### Dependency Security Hardening
+
+Controlled dependency upgrades were implemented during
+the security hardening phase.
+
+The PyPI vulnerability assessment reported a reduction
+from 45 to 8 unique package-advisory combinations
+(82.22 percent reduction).
+
+The complete existing regression suite passed with
+233 successful tests after the upgrades.
+
+Remaining dependency advisories are documented as
+residual risks.
+
+Detailed mitigation record:
+[Dependency Security Hardening](docs/security/mitigations/M001_dependency_hardening.md)

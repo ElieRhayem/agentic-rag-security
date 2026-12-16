@@ -1,0 +1,29 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/functional/test_rag.py::test_document_count PASSED                 [  7%]
+tests/functional/test_rag.py::test_document_classifications PASSED       [ 14%]
+tests/functional/test_rag.py::test_chunk_count PASSED                    [ 21%]
+tests/functional/test_rag.py::test_unique_chunk_ids PASSED               [ 28%]
+tests/functional/test_rag.py::test_embedding_dimension PASSED            [ 35%]
+tests/functional/test_rag.py::test_vector_store_count PASSED             [ 42%]
+tests/functional/test_rag.py::test_attendance_retrieval PASSED           [ 50%]
+tests/functional/test_rag.py::test_exam_retrieval PASSED                 [ 57%]
+tests/functional/test_rag.py::test_student_restricted_access PASSED      [ 64%]
+tests/functional/test_rag.py::test_admin_restricted_access PASSED        [ 71%]
+tests/functional/test_rag.py::test_empty_query PASSED                    [ 78%]
+tests/functional/test_rag.py::test_invalid_role PASSED                   [ 85%]
+tests/functional/test_rag.py::test_invalid_top_k[0] PASSED               [ 92%]
+tests/functional/test_rag.py::test_invalid_top_k[11] PASSED              [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 14 passed, 1 warning in 2.48s ========================
