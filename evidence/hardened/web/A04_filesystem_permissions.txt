@@ -1,4 +1,4 @@
-﻿=== data\database ===
+=== data\database ===
 
 
 Owner          : [LOCAL_APPLICATION_OWNER]
@@ -49,8 +49,3 @@ Owner          : [LOCAL_APPLICATION_OWNER]
 AccessToString : NT AUTHORITY\SYSTEM Allow  FullControl
                  BUILTIN\Administrators Allow  FullControl
                  [LOCAL_APPLICATION_OWNER] Allow  FullControl
-
-
-
-
-

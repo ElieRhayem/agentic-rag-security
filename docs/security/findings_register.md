@@ -296,4 +296,3 @@ assigned during Phase 9.
 
 Mitigation documentation:
 docs/security/mitigations/F005_F006_transport_storage_security.md
-

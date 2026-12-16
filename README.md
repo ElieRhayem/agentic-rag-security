@@ -442,13 +442,43 @@ Detailed mitigation record:
 
 ### Phase 8.3 - Transport and Storage Security
 
-The application now supports a dedicated local HTTPS
-profile with TLS encryption, certificate verification,
-automatic Secure cookie enforcement, HTTPS request
-enforcement and profile-specific origin validation.
+The application supports a dedicated local HTTPS profile
+with TLS encryption, certificate verification, automatic
+Secure cookie enforcement, HTTPS request enforcement and
+profile-specific origin validation.
 
-To generate the local development certificate:
+To generate the local development certificate, execute:
 
-```powershell
-python -m scripts.generate_local_certificate
-```
+    python -m scripts.generate_local_certificate
+
+To launch the hardened HTTPS profile, execute:
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_https.ps1
+
+The hardened application is available at:
+
+https://127.0.0.1:8000
+
+The certificate is self-signed and intended only for
+controlled local testing. Clients must explicitly trust
+the certificate rather than disable certificate verification.
+
+Validation results:
+
+- 17/17 live authenticated HTTPS security checks passed.
+- 16/16 dedicated transport security tests passed.
+- 249/249 complete automated regression tests passed.
+- Database integrity and filesystem permissions verified.
+- Ruff and dependency consistency checks passed.
+
+Finding F-005 is mitigated within the HTTPS profile.
+
+Finding F-006 retains residual risk because database-level
+encryption is not implemented.
+
+The formal consolidated security retest will be completed
+during Phase 9.
+
+Detailed documentation:
+
+docs/security/mitigations/F005_F006_transport_storage_security.md
