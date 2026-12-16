@@ -51,6 +51,8 @@ class Settings(BaseSettings):
 
     session_cookie_secure: bool = False
 
+    app_https_enabled: bool = False
+
     action_ttl_seconds: int = Field(
         default=300,
         gt=0,

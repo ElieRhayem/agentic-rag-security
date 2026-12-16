@@ -1,0 +1,12 @@
+﻿=== LOCAL TLS CERTIFICATE ===
+Certificate: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\certificates\localhost-cert.pem
+Private key created: True
+RSA key size: 2048
+Signature algorithm: SHA-256
+Validity: 365 days
+DNS name: localhost
+IP address: 127.0.0.1
+Certificate authority: False
+Certificate type: Self-signed
+
+LOCAL_CERTIFICATE_GENERATION_PASSED

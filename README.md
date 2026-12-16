@@ -439,3 +439,16 @@ residual risks.
 
 Detailed mitigation record:
 [Dependency Security Hardening](docs/security/mitigations/M001_dependency_hardening.md)
+
+### Phase 8.3 - Transport and Storage Security
+
+The application now supports a dedicated local HTTPS
+profile with TLS encryption, certificate verification,
+automatic Secure cookie enforcement, HTTPS request
+enforcement and profile-specific origin validation.
+
+To generate the local development certificate:
+
+```powershell
+python -m scripts.generate_local_certificate
+```

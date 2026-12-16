@@ -1,0 +1,9 @@
+﻿=== CURRENT TRANSPORT SECURITY SETTINGS ===
+Application environment: development
+Application host: 127.0.0.1
+Application port: 8000
+Secure session cookie: False
+Session lifetime: 3600
+Pending action lifetime: 300
+
+TRANSPORT_CONFIGURATION_REVIEW_COMPLETED

@@ -14,6 +14,7 @@ from app.config import PROJECT_ROOT, get_settings
 from app.database.connection import initialize_database
 from app.security.headers import SecurityHeadersMiddleware
 from app.security.sessions import cleanup_expired_sessions
+from app.security.transport import HTTPSRequiredMiddleware
 
 
 @asynccontextmanager
@@ -45,6 +46,10 @@ def create_app() -> FastAPI:
             "127.0.0.1",
             "localhost",
         ],
+    )
+
+    application.add_middleware(
+        HTTPSRequiredMiddleware
     )
 
     application.add_middleware(

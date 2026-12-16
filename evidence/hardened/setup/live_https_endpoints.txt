@@ -1,0 +1,7 @@
+﻿https://127.0.0.1:8000/api/health: 200 PASS
+https://localhost:8000/api/health: 200 PASS
+HTTPS home page: PASS
+HTTPS security headers: PASS
+Unauthenticated HTTPS access rejected: PASS
+
+LIVE_HTTPS_ENDPOINT_VALIDATION_PASSED

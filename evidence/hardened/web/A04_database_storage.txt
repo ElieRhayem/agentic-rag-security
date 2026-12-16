@@ -1,0 +1,13 @@
+﻿=== DATABASE STORAGE SECURITY ===
+Database exists: True
+Database size: 69632
+Standard SQLite file format: True
+Database integrity: ok
+Foreign key violations: 0
+Synthetic user accounts: 3
+Non-Argon2id password hashes: 0
+Support ticket count: 3
+Database-level encryption: Not implemented
+BitLocker status: Unverified
+
+DATABASE_STORAGE_ASSESSMENT_COMPLETED

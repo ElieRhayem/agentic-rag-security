@@ -1,0 +1,5 @@
+﻿HTTPS enabled=False, Request scheme=http, Status=200: PASS
+HTTPS enabled=True, Request scheme=http, Status=403: PASS
+HTTPS enabled=True, Request scheme=https, Status=200: PASS
+
+HTTPS_MIDDLEWARE_VALIDATION_PASSED

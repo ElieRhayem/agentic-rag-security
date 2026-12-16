@@ -1,0 +1,20 @@
+﻿01 - Unauthenticated access rejected: PASS
+Invalid origin http://127.0.0.1:8000: PASS
+Invalid origin https://example.invalid: PASS
+Invalid origin null: PASS
+05 - Missing origin rejected: PASS
+06 - Valid HTTPS login: PASS
+07 - Secure cookie attribute: PASS
+08 - HttpOnly cookie attribute: PASS
+09 - SameSite Strict cookie attribute: PASS
+10 - Host-only cookie and root path: PASS
+11 - Authenticated HTTPS session: PASS
+12 - Authenticated ticket access: PASS
+13 - Missing CSRF token rejected: PASS
+14 - Invalid CSRF token rejected: PASS
+15 - Secure logout and cookie deletion: PASS
+16 - Session unavailable after logout: PASS
+17 - Plaintext HTTP connection rejected: PASS
+
+Successful security checks: 17/17
+LIVE_HTTPS_SECURITY_TESTS_PASSED

@@ -1,0 +1,4 @@
+﻿Untrusted certificate rejected: PASS
+Certificate verification was not bypassed.
+
+CERTIFICATE_TRUST_ENFORCEMENT_PASSED

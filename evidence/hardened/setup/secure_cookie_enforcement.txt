@@ -1,0 +1,6 @@
+﻿HTTPS=False, Configured Secure=False, Effective Secure=False: PASS
+HTTPS=False, Configured Secure=True, Effective Secure=True: PASS
+HTTPS=True, Configured Secure=False, Effective Secure=True: PASS
+HTTPS=True, Configured Secure=True, Effective Secure=True: PASS
+
+SECURE_COOKIE_ENFORCEMENT_PASSED

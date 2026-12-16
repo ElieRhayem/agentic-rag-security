@@ -100,7 +100,10 @@ def set_session_cookie(
         value=token,
         max_age=settings.session_ttl_seconds,
         httponly=True,
-        secure=settings.session_cookie_secure,
+        secure=(
+            settings.app_https_enabled
+            or settings.session_cookie_secure
+        ),
         samesite="strict",
         path="/",
     )
@@ -116,6 +119,9 @@ def clear_session_cookie(
         key=settings.session_cookie_name,
         path="/",
         httponly=True,
-        secure=settings.session_cookie_secure,
+        secure=(
+            settings.app_https_enabled
+            or settings.session_cookie_secure
+        ),
         samesite="strict",
     )

@@ -1,0 +1,7 @@
+﻿TLS protocol: TLSv1.3
+Cipher suite: TLS_AES_256_GCM_SHA384
+Cipher bits: 256
+Certificate verification: Enabled
+Hostname verification: True
+
+LIVE_TLS_CONNECTION_PASSED

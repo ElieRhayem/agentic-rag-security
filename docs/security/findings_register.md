@@ -281,3 +281,19 @@ are preserved for traceability.
 
 Final consolidated finding closure and OWASP category
 reclassification will be performed during Phase 9.
+
+## Phase 8.3 - Transport and Storage Mitigation Progress
+
+| Finding | Mitigation status | Verification | Residual risk |
+|---|---|---|---|
+| F-005 | Mitigated within HTTPS profile | 17 live checks and 16 automated tests passed | HTTP development profile remains available |
+| F-006 | Partially mitigated | Database integrity, Argon2id and filesystem permissions verified | Database-level encryption absent; disk encryption unverified |
+
+The original baseline classifications remain unchanged.
+
+The final consolidated hardened classifications will be
+assigned during Phase 9.
+
+Mitigation documentation:
+docs/security/mitigations/F005_F006_transport_storage_security.md
+
