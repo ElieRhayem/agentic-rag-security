@@ -1,0 +1,8 @@
+﻿chat_rate_limit: 10
+chat_rate_window_seconds: 60
+chat_user_concurrency: 1
+chat_global_concurrency: 2
+max_pending_actions_per_user: 3
+ticket_creation_limit: 10
+ticket_creation_window_seconds: 3600
+PERMANENT_RESOURCE_CONFIGURATION_RESTORED

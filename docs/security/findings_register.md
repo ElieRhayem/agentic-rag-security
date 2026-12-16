@@ -296,3 +296,34 @@ assigned during Phase 9.
 
 Mitigation documentation:
 docs/security/mitigations/F005_F006_transport_storage_security.md
+
+### F-007 - Resource protection mitigation progress
+
+Status: Provisionally mitigated within the local
+single-process deployment scope.
+
+Implemented controls:
+
+- Sliding-window per-user chat rate limiting.
+- Per-user and global AI concurrency limits.
+- Transactional pending action quotas.
+- Transactional support ticket creation quotas.
+- Structured HTTP 429 responses with Retry-After.
+- Rejection of replayed failed confirmations.
+
+Verification:
+
+- 40 dedicated resource protection tests passed.
+- Complete regression suite: 289 passed.
+- Controlled live HTTPS verification: 18 checks passed.
+- Observed live chat sequence: HTTP 200, HTTP 200, HTTP 429.
+- Permanent configuration restored after testing.
+
+Residual limitations include in-memory chat quota state,
+single-process enforcement and the absence of a separate
+administrator priority-update quota.
+
+Detailed mitigation documentation:
+docs/security/mitigations/F007_resource_protection.md
+
+Final closure: Pending Phase 9 consolidated retesting.

@@ -4,6 +4,8 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.security.resource_limits import ResourceLimitError
+
 logger = logging.getLogger(__name__)
 
 
@@ -22,6 +24,25 @@ def register_error_handlers(app: FastAPI) -> None:
             },
             headers={
                 "Cache-Control": "no-store"
+            },
+        )
+
+    @app.exception_handler(ResourceLimitError)
+    async def resource_limit_handler(
+        request: Request,
+        exc: ResourceLimitError,
+    ) -> JSONResponse:
+
+        return JSONResponse(
+            status_code=429,
+            content={
+                "detail": str(exc),
+                "error_code": "RESOURCE_LIMIT_EXCEEDED",
+                "retry_after": exc.retry_after,
+            },
+            headers={
+                "Retry-After": str(exc.retry_after),
+                "Cache-Control": "no-store",
             },
         )
 

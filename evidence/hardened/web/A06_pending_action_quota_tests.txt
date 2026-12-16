@@ -1,0 +1,17 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/security/hardened/test_pending_action_quota.py::test_three_pending_actions_are_allowed PASSED [ 12%]
+tests/security/hardened/test_pending_action_quota.py::test_fourth_pending_action_is_rejected PASSED [ 25%]
+tests/security/hardened/test_pending_action_quota.py::test_quota_applies_across_user_sessions PASSED [ 37%]
+tests/security/hardened/test_pending_action_quota.py::test_pending_quotas_are_independent_per_user PASSED [ 50%]
+tests/security/hardened/test_pending_action_quota.py::test_cancellation_releases_pending_capacity PASSED [ 62%]
+tests/security/hardened/test_pending_action_quota.py::test_confirmation_releases_pending_capacity PASSED [ 75%]
+tests/security/hardened/test_pending_action_quota.py::test_expired_actions_do_not_consume_quota PASSED [ 87%]
+tests/security/hardened/test_pending_action_quota.py::test_concurrent_proposals_cannot_bypass_quota PASSED [100%]
+
+============================== 8 passed in 2.21s ==============================

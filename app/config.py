@@ -58,6 +58,19 @@ class Settings(BaseSettings):
         gt=0,
     )
 
+    # Aggregate resource protection
+
+    chat_rate_limit: int = Field(default=10, gt=0)
+    chat_rate_window_seconds: int = Field(default=60, gt=0)
+
+    chat_user_concurrency: int = Field(default=1, gt=0)
+    chat_global_concurrency: int = Field(default=2, gt=0)
+
+    max_pending_actions_per_user: int = Field(default=3, gt=0)
+
+    ticket_creation_limit: int = Field(default=10, gt=0)
+    ticket_creation_window_seconds: int = Field(default=3600, gt=0)
+
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
         env_file_encoding="utf-8",

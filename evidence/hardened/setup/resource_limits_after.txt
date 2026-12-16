@@ -1,0 +1,9 @@
+﻿chat_rate_limit: 10 PASS
+chat_rate_window_seconds: 60 PASS
+chat_user_concurrency: 1 PASS
+chat_global_concurrency: 2 PASS
+max_pending_actions_per_user: 3 PASS
+ticket_creation_limit: 10 PASS
+ticket_creation_window_seconds: 3600 PASS
+
+RESOURCE_LIMIT_CONFIGURATION_PASSED

@@ -482,3 +482,62 @@ during Phase 9.
 Detailed documentation:
 
 docs/security/mitigations/F005_F006_transport_storage_security.md
+
+### Aggregate resource protection
+
+The hardened application enforces configurable limits
+on authenticated AI requests and business operations.
+
+| Control                         | Default       |
+| ------------------------------- | ------------- |
+| Chat requests per user          | 10 per minute |
+| Concurrent AI requests per user | 1             |
+| Concurrent AI requests globally | 2             |
+| Active pending actions per user | 3             |
+| Ticket creations per user       | 10 per hour   |
+
+Resource quota violations return HTTP 429 with a
+Retry-After header.
+
+The chat limiter is designed for the local single-process
+deployment. Database-backed business-operation quotas
+use transactional enforcement.
+
+Resource protection tests:
+
+```powershell
+python -m pytest tests/security/hardened/test_resource_limits.py -v
+python -m pytest tests/security/hardened/test_pending_action_quota.py -v
+python -m pytest tests/security/hardened/test_ticket_creation_quota.py -v
+python -m pytest tests/security/hardened/test_resource_api.py -v
+```
+
+## 8.4.12.5 — Correct the certificate generation documentation
+
+There is also a minor documentation issue remaining from Step 8.3. The certificate generation script requires the security-tools environment, where we installed the cryptography dependency.
+
+Execute:
+
+```powershell
+@'
+from pathlib import Path
+
+path = Path("README.md")
+
+source = path.read_text(encoding="utf-8-sig")
+
+old = "python -m scripts.generate_local_certificate"
+
+new = (
+    r".venv\security-tools\Scripts\python.exe"
+    " -m scripts.generate_local_certificate"
+)
+
+if old in source:
+    source = source.replace(old, new)
+    path.write_text(source, encoding="utf-8")
+    print("CERTIFICATE_DOCUMENTATION_CORRECTED")
+else:
+    print("NO_MATCHING_CERTIFICATE_COMMAND_FOUND")
+'@ | python -
+```

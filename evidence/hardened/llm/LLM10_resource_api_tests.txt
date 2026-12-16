@@ -1,0 +1,21 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+tests/security/hardened/test_resource_api.py::test_normal_chat_is_allowed PASSED [  8%]
+tests/security/hardened/test_resource_api.py::test_chat_rate_limit_returns_429 PASSED [ 16%]
+tests/security/hardened/test_resource_api.py::test_rate_rejection_prevents_agent_invocation PASSED [ 25%]
+tests/security/hardened/test_resource_api.py::test_chat_rate_limits_are_independent PASSED [ 33%]
+tests/security/hardened/test_resource_api.py::test_user_concurrency_limit_returns_429 PASSED [ 41%]
+tests/security/hardened/test_resource_api.py::test_global_concurrency_limit_returns_429 PASSED [ 50%]
+tests/security/hardened/test_resource_api.py::test_pending_action_quota_returns_429 PASSED [ 58%]
+tests/security/hardened/test_resource_api.py::test_cancellation_restores_pending_capacity PASSED [ 66%]
+tests/security/hardened/test_resource_api.py::test_ticket_quota_returns_429_without_side_effect PASSED [ 75%]
+tests/security/hardened/test_resource_api.py::test_unauthenticated_chat_is_rejected PASSED [ 83%]
+tests/security/hardened/test_resource_api.py::test_missing_csrf_is_rejected_before_ai_processing PASSED [ 91%]
+tests/security/hardened/test_resource_api.py::test_ai_failure_releases_concurrency_slot PASSED [100%]
+
+============================= 12 passed in 12.85s =============================

@@ -117,3 +117,29 @@ Residual risks:
   integrity require additional assessment.
 
 Final consolidated security validation remains pending.
+
+### Step 8.4 - Aggregate resource protection
+
+Implementation and scoped verification completed.
+
+Finding addressed: F-007.
+
+Related categories: Web A06, LLM06 and LLM10.
+
+Implemented per-user request rate limits, AI concurrency
+limits, pending action quotas, ticket creation quotas and
+structured HTTP 429 rejection.
+
+Verification results:
+
+- Dedicated tests: 40 passed.
+- Complete regression: 289 passed.
+- Controlled live verification: 18 checks passed.
+- Permanent configuration restoration: passed.
+
+Residual limitations and unsuccessful initial live
+attempts are documented in:
+
+docs/security/mitigations/F007_resource_protection.md
+
+Final finding closure remains pending Phase 9.

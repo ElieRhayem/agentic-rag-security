@@ -1,0 +1,5 @@
+﻿Application resource limiter: PASS
+Independent application instances: PASS
+Resource limit exception handler: PASS
+
+RESOURCE_API_INITIALIZATION_PASSED

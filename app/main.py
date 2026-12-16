@@ -13,6 +13,7 @@ from app.api.tickets import router as tickets_router
 from app.config import PROJECT_ROOT, get_settings
 from app.database.connection import initialize_database
 from app.security.headers import SecurityHeadersMiddleware
+from app.security.resource_limits import ChatResourceLimiter
 from app.security.sessions import cleanup_expired_sessions
 from app.security.transport import HTTPSRequiredMiddleware
 
@@ -88,6 +89,8 @@ def create_app() -> FastAPI:
             ),
             media_type="text/html",
         )
+
+    application.state.chat_resource_limiter = ChatResourceLimiter()
 
     return application
 

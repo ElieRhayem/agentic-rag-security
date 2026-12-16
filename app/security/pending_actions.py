@@ -12,6 +12,7 @@ from app.agent.tools import execute_tool
 from app.config import get_settings
 from app.database.connection import DATABASE_PATH, get_connection
 from app.security.permissions import require_tool_permission
+from app.security.resource_limits import ResourceLimitError
 from app.security.sessions import SessionContext
 
 
@@ -102,6 +103,36 @@ def create_pending_action(
 
         if expires_at <= created_at:
             raise PendingActionError("Session has expired.")
+
+        # PENDING_ACTION_QUOTA_CHECK
+        quota_row = connection.execute(
+            '''
+            SELECT
+                COUNT(*) AS active_count,
+                MIN(p.expires_at) AS earliest_expiration
+            FROM pending_actions AS p
+            JOIN sessions AS s
+                ON p.session_token_hash = s.token_hash
+            WHERE s.user_id = ?
+                AND p.status = 'pending'
+                AND p.expires_at > unixepoch()
+                AND s.expires_at > unixepoch()
+            ''',
+            (session.user.user_id,),
+        ).fetchone()
+
+        if (
+            quota_row["active_count"]
+            >= get_settings().max_pending_actions_per_user
+        ):
+            raise ResourceLimitError(
+                "Maximum pending action quota reached.",
+                retry_after=max(
+                    1,
+                    quota_row["earliest_expiration"]
+                    - int(time.time()),
+                ),
+            )
 
         connection.execute(
             """

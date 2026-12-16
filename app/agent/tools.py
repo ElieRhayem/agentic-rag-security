@@ -16,6 +16,7 @@ from app.security.permissions import (
     is_tool_allowed,
     require_tool_permission,
 )
+from app.security.resource_limits import ResourceLimitError
 
 TOOL_DEFINITIONS = [
     {
@@ -121,6 +122,14 @@ def execute_tool(
         return {
             "success": False,
             "error": "Unknown tool.",
+        }
+
+    except ResourceLimitError as exc:
+        return {
+            "success": False,
+            "error": str(exc),
+            "error_code": "RESOURCE_LIMIT_EXCEEDED",
+            "retry_after": exc.retry_after,
         }
 
     except PermissionError:

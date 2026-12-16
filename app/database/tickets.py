@@ -1,3 +1,4 @@
+import time
 from pathlib import Path
 
 from app.agent.schemas import (
@@ -5,10 +6,12 @@ from app.agent.schemas import (
     UpdatePriorityArguments,
     UserContext,
 )
+from app.config import get_settings
 from app.database.connection import (
     DATABASE_PATH,
     get_connection,
 )
+from app.security.resource_limits import ResourceLimitError
 
 
 def create_ticket(
@@ -20,6 +23,38 @@ def create_ticket(
     connection = get_connection(database_path)
 
     try:
+
+        # TICKET_CREATION_QUOTA_CHECK
+        connection.execute("BEGIN IMMEDIATE")
+
+        settings = get_settings()
+
+        window = settings.ticket_creation_window_seconds
+
+        quota_row = connection.execute(
+            '''
+            SELECT
+                COUNT(*) AS recent_count,
+                MIN(unixepoch(created_at)) AS oldest_creation
+            FROM support_tickets
+            WHERE created_by = ?
+                AND unixepoch(created_at) > unixepoch() - ?
+            ''',
+            (user_id, window),
+        ).fetchone()
+
+        if quota_row["recent_count"] >= settings.ticket_creation_limit:
+            retry_after = max(
+                1,
+                quota_row["oldest_creation"]
+                + window
+                - int(time.time()),
+            )
+
+            raise ResourceLimitError(
+                "Support ticket creation quota exceeded.",
+                retry_after=retry_after,
+            )
 
         cursor = connection.execute(
             """

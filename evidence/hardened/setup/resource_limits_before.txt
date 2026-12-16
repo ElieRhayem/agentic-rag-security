@@ -1,0 +1,10 @@
+﻿=== RESOURCE LIMITS BEFORE HARDENING ===
+Ollama model: qwen3:4b
+Request timeout: 180
+Context window: 4096
+Maximum output tokens: 2048
+Model keep-alive: 10m
+Session lifetime: 3600
+Pending action lifetime: 300
+
+RESOURCE_CONFIGURATION_REVIEW_COMPLETED
