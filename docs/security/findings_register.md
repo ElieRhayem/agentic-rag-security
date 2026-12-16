@@ -327,3 +327,53 @@ Detailed mitigation documentation:
 docs/security/mitigations/F007_resource_protection.md
 
 Final closure: Pending Phase 9 consolidated retesting.
+
+## Phase 8.5 mitigation update - F-008
+
+Date: 2026-12-16
+
+Finding F-008: Missing authentication throttling.
+
+Implementation status: Mitigated within the tested
+local single-process deployment.
+
+Verification status: Preliminary verification passed.
+
+Implemented controls:
+
+- Five failed authentication attempts per username
+  within a 300-second window.
+- Thirty authentication attempts per source IP
+  within a 300-second window.
+- Username normalization.
+- Concurrent authentication protection.
+- Automatic restriction expiration.
+- Structured HTTP 429 responses.
+- Retry-After header.
+
+Verification results:
+
+- Authentication limiter tests: 14/14 passed.
+- Authentication API tests: 10/10 passed.
+- Controlled live HTTPS checks: 21/21 passed.
+- Complete regression suite: 313/313 passed.
+
+Baseline: six incorrect requests returned HTTP 401.
+
+Hardened: five incorrect requests returned HTTP 401,
+followed by HTTP 429 on the sixth request.
+
+Independent legitimate authentication remained available.
+
+Residual limitations:
+
+- Application-local in-memory restriction state.
+- Restrictions reset on application restart.
+- Potential temporary restrictions affecting legitimate users.
+- Distributed deployment protection not established.
+
+Detailed documentation:
+
+docs/security/mitigations/F008_authentication_throttling.md
+
+Formal Phase 9 retest: Pending.

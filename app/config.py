@@ -71,6 +71,14 @@ class Settings(BaseSettings):
     ticket_creation_limit: int = Field(default=10, gt=0)
     ticket_creation_window_seconds: int = Field(default=3600, gt=0)
 
+
+    # Authentication throttling
+    login_failure_limit: int = Field(default=5, gt=0)
+    login_failure_window_seconds: int = Field(default=300, gt=0)
+
+    login_ip_rate_limit: int = Field(default=30, gt=0)
+    login_ip_window_seconds: int = Field(default=300, gt=0)
+
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
         env_file_encoding="utf-8",

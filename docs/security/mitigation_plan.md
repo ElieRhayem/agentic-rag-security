@@ -143,3 +143,42 @@ attempts are documented in:
 docs/security/mitigations/F007_resource_protection.md
 
 Final finding closure remains pending Phase 9.
+
+## Phase 8.5 implementation progress
+
+Date: 2026-12-16
+
+Finding: F-008
+
+Mitigation: Authentication throttling.
+
+Implementation: Completed.
+
+Preliminary verification: Passed.
+
+The application now enforces username-based failure
+restrictions and aggregate source IP authentication
+request limits.
+
+Verification evidence:
+
+- 14 authentication limiter tests passed.
+- 10 authentication API tests passed.
+- 21 controlled live HTTPS checks passed.
+- 313 complete regression tests passed.
+
+The original six-request baseline behavior was
+reproduced under the hardened application.
+
+The sixth incorrect request was rejected with
+HTTP 429 and Retry-After: 300.
+
+Legitimate authentication remained available.
+
+Residual risks are documented in:
+
+docs/security/mitigations/F008_authentication_throttling.md
+
+Consolidated Phase 9 retest: Pending.
+
+Next mitigation: Phase 8.6 - Knowledge-base integrity.

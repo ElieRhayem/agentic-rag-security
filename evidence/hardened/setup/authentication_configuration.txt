@@ -1,0 +1,5 @@
+﻿login_failure_limit: 5
+login_failure_window_seconds: 300
+login_ip_rate_limit: 30
+login_ip_window_seconds: 300
+AUTHENTICATION_CONFIGURATION_PASSED

@@ -1,0 +1,24 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+tests/functional/test_web_auth.py::test_unauthenticated_session PASSED   [  6%]
+tests/functional/test_web_auth.py::test_valid_student_login PASSED       [ 13%]
+tests/functional/test_web_auth.py::test_valid_admin_login PASSED         [ 20%]
+tests/functional/test_web_auth.py::test_invalid_password PASSED          [ 26%]
+tests/functional/test_web_auth.py::test_unknown_username PASSED          [ 33%]
+tests/functional/test_web_auth.py::test_login_without_origin PASSED      [ 40%]
+tests/functional/test_web_auth.py::test_login_invalid_origin PASSED      [ 46%]
+tests/functional/test_web_auth.py::test_login_role_injection_rejected PASSED [ 53%]
+tests/functional/test_web_auth.py::test_session_cookie_security PASSED   [ 60%]
+tests/functional/test_web_auth.py::test_authenticated_session PASSED     [ 66%]
+tests/functional/test_web_auth.py::test_logout_without_csrf PASSED       [ 73%]
+tests/functional/test_web_auth.py::test_logout_invalid_csrf PASSED       [ 80%]
+tests/functional/test_web_auth.py::test_valid_logout PASSED              [ 86%]
+tests/functional/test_web_auth.py::test_logged_out_session_cannot_be_reused PASSED [ 93%]
+tests/functional/test_web_auth.py::test_login_rotates_session PASSED     [100%]
+
+============================= 15 passed in 5.03s ==============================

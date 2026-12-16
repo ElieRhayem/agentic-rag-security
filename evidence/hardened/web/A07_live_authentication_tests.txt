@@ -1,0 +1,38 @@
+﻿[PASS] Synthetic test username is not an existing account
+[PASS] HTTPS application available
+
+Testing five controlled incorrect login attempts...
+Attempt 1: HTTP 401
+[PASS] Incorrect login attempt 1 rejected
+Attempt 2: HTTP 401
+[PASS] Incorrect login attempt 2 rejected
+Attempt 3: HTTP 401
+[PASS] Incorrect login attempt 3 rejected
+Attempt 4: HTTP 401
+[PASS] Incorrect login attempt 4 rejected
+Attempt 5: HTTP 401
+[PASS] Incorrect login attempt 5 rejected
+
+Testing sixth authentication attempt...
+HTTP status: 429
+Response: {'detail': 'Too many authentication attempts. Try again later.', 'error_code': 'RESOURCE_LIMIT_EXCEEDED', 'retry_after': 300}
+[PASS] Sixth attempt throttled with HTTP 429
+[PASS] Structured resource limit error
+[PASS] Generic authentication throttling message
+Retry-After: 300
+[PASS] Valid Retry-After interval
+[PASS] Retry-After header matches response
+[PASS] Throttled response is not cacheable
+[PASS] Throttled response did not issue a session cookie
+[PASS] Unauthenticated session remains unauthorized
+
+Testing legitimate student authentication...
+[PASS] Independent legitimate student can authenticate
+[PASS] Legitimate student identity preserved
+[PASS] Authenticated session remains accessible
+[PASS] Application remains healthy
+[PASS] Successful logout
+[PASS] Logged-out session is unauthorized
+
+Total successful checks: 21
+CONTROLLED_LIVE_AUTHENTICATION_TEST_PASSED

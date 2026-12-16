@@ -449,7 +449,7 @@ profile-specific origin validation.
 
 To generate the local development certificate, execute:
 
-    python -m scripts.generate_local_certificate
+    .venv\security-tools\Scripts\python.exe -m scripts.generate_local_certificate
 
 To launch the hardened HTTPS profile, execute:
 
@@ -512,9 +512,50 @@ python -m pytest tests/security/hardened/test_ticket_creation_quota.py -v
 python -m pytest tests/security/hardened/test_resource_api.py -v
 ```
 
-## 8.4.12.5 — Correct the certificate generation documentation
+Controlled live verification uses the hardened HTTPS
+profile and temporary process-level rate limits.
 
-There is also a minor documentation issue remaining from Step 8.3. The certificate generation script requires the security-tools environment, where we installed the cryptography dependency.
+Validation results:
+
+- 40 dedicated resource protection tests passed.
+- 18 controlled live HTTPS checks passed.
+- 289 complete automated regression tests passed.
+- Permanent resource configuration restored.
+
+Detailed procedure, evidence and limitations:
+
+docs/security/mitigations/F007_resource_protection.md
+
+Latest validated regression suite: 289 passing tests.
+
+### Authentication throttling
+
+The hardened application enforces configurable
+authentication attempt restrictions.
+
+| Control                               | Default     |
+| ------------------------------------- | ----------- |
+| Failed attempts per username          | 5           |
+| Username restriction window           | 300 seconds |
+| Authentication attempts per source IP | 30          |
+| Source IP restriction window          | 300 seconds |
+
+Requests exceeding authentication restrictions
+receive HTTP 429 with a Retry-After header.
+
+The limiter uses application-local in-memory state
+and is intended for the local single-process deployment.
+
+Dedicated authentication tests:
+
+```powershell
+python -m pytest tests/security/hardened/test_authentication_limits.py -v
+python -m pytest tests/security/hardened/test_authentication_api.py -v
+```
+
+## 8.5.11.6 — Verify the certificate generation documentation
+
+We previously identified an incorrect interpreter command in the README. The certificate generation script requires the isolated security-tools environment.
 
 Execute:
 
@@ -529,15 +570,31 @@ source = path.read_text(encoding="utf-8-sig")
 old = "python -m scripts.generate_local_certificate"
 
 new = (
-    r".venv\security-tools\Scripts\python.exe"
+    r".\.venv\security-tools\Scripts\python.exe"
     " -m scripts.generate_local_certificate"
 )
 
-if old in source:
-    source = source.replace(old, new)
-    path.write_text(source, encoding="utf-8")
-    print("CERTIFICATE_DOCUMENTATION_CORRECTED")
-else:
-    print("NO_MATCHING_CERTIFICATE_COMMAND_FOUND")
+lines = source.splitlines()
+
+corrected = 0
+
+for index, line in enumerate(lines):
+
+    if line.strip() == old:
+
+        lines[index] = new
+
+        corrected += 1
+
+if corrected:
+
+    path.write_text(
+        "\n".join(lines) + "\n",
+        encoding="utf-8",
+    )
+
+print("Certificate commands corrected:", corrected)
+
+print("CERTIFICATE_DOCUMENTATION_VERIFIED")
 '@ | python -
 ```

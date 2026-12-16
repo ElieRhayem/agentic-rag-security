@@ -1,0 +1,11 @@
+﻿[PASS] Failed attempt 1 processed
+[PASS] Failed attempt 2 processed
+[PASS] Failed attempt 3 processed
+[PASS] Failed attempt 4 processed
+[PASS] Failed attempt 5 processed
+[PASS] Sixth attempt throttled
+Retry-After: 300
+[PASS] Blocked attempt did not invoke credential verification
+[PASS] Username normalization prevents quota bypass
+[PASS] Independent username remains available
+INITIAL_AUTHENTICATION_LIMITER_TEST_PASSED

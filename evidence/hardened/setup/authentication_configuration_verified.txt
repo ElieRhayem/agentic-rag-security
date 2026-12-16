@@ -1,0 +1,12 @@
+﻿login_failure_limit: 5
+login_failure_window_seconds: 300
+login_ip_rate_limit: 30
+login_ip_window_seconds: 300
+chat_rate_limit: 10
+chat_rate_window_seconds: 60
+chat_user_concurrency: 1
+chat_global_concurrency: 2
+max_pending_actions_per_user: 3
+ticket_creation_limit: 10
+ticket_creation_window_seconds: 3600
+PERMANENT_SECURITY_CONFIGURATION_VERIFIED

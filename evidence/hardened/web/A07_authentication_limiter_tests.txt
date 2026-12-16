@@ -1,0 +1,23 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/security/hardened/test_authentication_limits.py::test_five_failed_attempts_are_processed PASSED [  7%]
+tests/security/hardened/test_authentication_limits.py::test_sixth_failed_attempt_is_blocked PASSED [ 14%]
+tests/security/hardened/test_authentication_limits.py::test_blocked_attempt_does_not_verify_password PASSED [ 21%]
+tests/security/hardened/test_authentication_limits.py::test_username_normalization PASSED [ 28%]
+tests/security/hardened/test_authentication_limits.py::test_username_limit_applies_across_source_ips PASSED [ 35%]
+tests/security/hardened/test_authentication_limits.py::test_independent_username_remains_available PASSED [ 42%]
+tests/security/hardened/test_authentication_limits.py::test_successful_authentication_clears_failures PASSED [ 50%]
+tests/security/hardened/test_authentication_limits.py::test_username_restriction_expires PASSED [ 57%]
+tests/security/hardened/test_authentication_limits.py::test_ip_quota_blocks_multiple_usernames PASSED [ 64%]
+tests/security/hardened/test_authentication_limits.py::test_ip_quota_expires PASSED [ 71%]
+tests/security/hardened/test_authentication_limits.py::test_independent_source_ip_remains_available PASSED [ 78%]
+tests/security/hardened/test_authentication_limits.py::test_success_does_not_reset_ip_quota PASSED [ 85%]
+tests/security/hardened/test_authentication_limits.py::test_verifier_exception_releases_reservation PASSED [ 92%]
+tests/security/hardened/test_authentication_limits.py::test_concurrent_attempt_cannot_bypass_limit PASSED [100%]
+
+============================= 14 passed in 0.23s ==============================

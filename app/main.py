@@ -12,6 +12,7 @@ from app.api.health import router as health_router
 from app.api.tickets import router as tickets_router
 from app.config import PROJECT_ROOT, get_settings
 from app.database.connection import initialize_database
+from app.security.authentication_limits import AuthenticationLimiter
 from app.security.headers import SecurityHeadersMiddleware
 from app.security.resource_limits import ChatResourceLimiter
 from app.security.sessions import cleanup_expired_sessions
@@ -91,6 +92,8 @@ def create_app() -> FastAPI:
         )
 
     application.state.chat_resource_limiter = ChatResourceLimiter()
+
+    application.state.authentication_limiter = AuthenticationLimiter()
 
     return application
 

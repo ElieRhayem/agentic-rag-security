@@ -1,0 +1,19 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/security/hardened/test_authentication_api.py::test_normal_authentication_preserved PASSED [ 10%]
+tests/security/hardened/test_authentication_api.py::test_sixth_failed_login_returns_429 PASSED [ 20%]
+tests/security/hardened/test_authentication_api.py::test_throttled_request_skips_password_verification PASSED [ 30%]
+tests/security/hardened/test_authentication_api.py::test_correct_password_is_temporarily_throttled PASSED [ 40%]
+tests/security/hardened/test_authentication_api.py::test_normalized_username_cannot_bypass_throttling PASSED [ 50%]
+tests/security/hardened/test_authentication_api.py::test_other_account_remains_available PASSED [ 60%]
+tests/security/hardened/test_authentication_api.py::test_unknown_username_has_equivalent_throttling PASSED [ 70%]
+tests/security/hardened/test_authentication_api.py::test_successful_login_resets_username_failures PASSED [ 80%]
+tests/security/hardened/test_authentication_api.py::test_existing_session_survives_throttled_login PASSED [ 90%]
+tests/security/hardened/test_authentication_api.py::test_login_recovery_after_expiration PASSED [100%]
+
+============================= 10 passed in 14.34s =============================

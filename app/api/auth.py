@@ -58,9 +58,19 @@ def login(
     response: Response,
 ) -> dict:
 
-    user = authenticate_user(
-        payload.username,
-        payload.password,
+    source_ip = (
+        request.client.host
+        if request.client is not None
+        else "unknown"
+    )
+
+    user = request.app.state.authentication_limiter.authenticate(
+        username=payload.username,
+        source_ip=source_ip,
+        verifier=lambda: authenticate_user(
+            payload.username,
+            payload.password,
+        ),
     )
 
     if user is None:
