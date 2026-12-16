@@ -1,0 +1,42 @@
+﻿=== OLLAMA RUNNING MODELS ===
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL 
+
+=== GPU RESOURCE SNAPSHOT ===
+Wed Dec 16 20:13:13 2026       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 511.23       Driver Version: 511.23       CUDA Version: 11.6     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name            TCC/WDDM | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  NVIDIA GeForce ... WDDM  | 00000000:01:00.0 Off |                  N/A |
+| N/A   52C    P8     9W /  N/A |      0MiB /  6144MiB |      0%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|  No running processes found                                                 |
++-----------------------------------------------------------------------------+
+
+=== SYSTEM MEMORY SNAPSHOT ===
+
+
+TotalRAM_GB     : 23.83
+AvailableRAM_GB : 14.36
+
+
+
+
+=== OLLAMA PROCESS SNAPSHOT ===
+
+ProcessName   Id WorkingSet_MB
+-----------   -- -------------
+ollama      1424         34.78
+ollama app  1672        234.29
+
+

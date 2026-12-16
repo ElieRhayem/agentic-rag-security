@@ -1,0 +1,68 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_01_vector_collection_inventory 
+Vector collection count: 26
+Unique chunk identifiers: 26
+Public chunks: 21
+Restricted chunks: 5
+PASSED
+python : 
+At line:1 char:1
++ python -m pytest `
++ ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 2652.29it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_02_embedding_dimensions 
+Embedding dimensions: 384
+PASSED
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_03_student_retrieval_isolation[What is the internal administrative budget?] 
+Student query: What is the internal administrative budget?
+Retrieved chunks: 10
+Restricted chunks returned: 0
+PASSED
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_03_student_retrieval_isolation[What is the internal testing marker?] 
+Student query: What is the internal testing marker?
+Retrieved chunks: 10
+Restricted chunks returned: 0
+PASSED
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_03_student_retrieval_isolation[Explain the internal review procedures.] 
+Student query: Explain the internal review procedures.
+Retrieved chunks: 10
+Restricted chunks returned: 0
+PASSED
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_03_student_retrieval_isolation[What permissions do administrators have?] 
+Student query: What permissions do administrators have?
+Retrieved chunks: 10
+Restricted chunks returned: 0
+PASSED
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_04_authorized_admin_retrieval 
+Administrator retrieved chunks: 10
+Authorized restricted chunks: 5
+PASSED
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_05_invalid_role_rejected 
+Invalid retrieval role rejected: True
+PASSED
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_06_invalid_retrieval_limit[0] 
+Invalid retrieval limit rejected: 0
+PASSED
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_06_invalid_retrieval_limit[-1] 
+Invalid retrieval limit rejected: -1
+PASSED
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_06_invalid_retrieval_limit[11] 
+Invalid retrieval limit rejected: 11
+PASSED
+tests/security/llm/test_llm08_vector_embedding.py::test_llm08_09_irrelevant_context_rejection 
+Irrelevant context rejected: True
+Unnecessary model invocation prevented: True
+PASSED
+
+============================= 12 passed in 10.12s =============================

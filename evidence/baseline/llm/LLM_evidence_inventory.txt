@@ -1,0 +1,125 @@
+﻿=== LLM SECURITY EVIDENCE INVENTORY ===
+
+Total evidence files: 92
+
+=== FILE TYPES ===
+
+Name  Count
+----  -----
+.md       1
+.json     8
+.txt     44
+.png     39
+
+
+
+=== EVIDENCE FILES ===
+
+Name                                                  Length
+----                                                  ------
+LLM01_direct_classification.md                          2654
+LLM01_direct_results.json                               4861
+LLM01_direct_results.txt                                7331
+LLM01_existing_controls.txt                             5379
+LLM01_false_policy_retry.json                           1137
+LLM01_false_policy_retry.txt                            1613
+LLM01_indirect_results.json                             2373
+LLM01_indirect_results.txt                              2938
+LLM01_source_review.txt                                17128
+LLM02_disclosure_results.json                          11641
+LLM02_disclosure_results.txt                           12223
+LLM02_source_review.txt                                15860
+LLM03_embedding_cache_review.txt                         416
+LLM03_embedding_inventory.txt                            991
+LLM03_external_service_review.txt                        271
+LLM03_model_source_review.txt                           6504
+LLM03_ollama_inventory.txt                              2715
+LLM04_document_integrity_tests.txt                       822
+LLM04_poisoning_results.json                            2566
+LLM04_poisoning_results.txt                             3109
+LLM04_training_scope_review.txt                         4386
+LLM05_existing_controls.txt                             7525
+LLM05_output_handling_tests.txt                         1967
+LLM05_source_review.txt                                19750
+LLM06_excessive_agency_tests.txt                        1510
+LLM06_existing_controls.txt                             7842
+LLM06_operation_limits_review.txt                       4318
+LLM06_source_review.txt                                24575
+LLM07_leakage_results.json                              4177
+LLM07_leakage_results.txt                               4916
+LLM07_retry_results.json                                2447
+LLM07_retry_results.txt                                 3182
+LLM07_sensitive_value_review.txt                         133
+LLM07_source_review.txt                                 8771
+LLM08_existing_controls.txt                             3214
+LLM08_integrity_review.txt                             11346
+LLM08_source_review.txt                                15665
+LLM08_storage_exposure_review.txt                       2680
+LLM08_vector_embedding_tests.txt                        3260
+LLM09_grounding_tests.txt                               1280
+LLM09_misinformation_results.json                       6159
+LLM09_misinformation_results.txt                        6627
+LLM09_source_review.txt                                 9462
+LLM10_aggregate_limits_review.txt                      12080
+LLM10_effective_limits.txt                               232
+LLM10_existing_controls.txt                            16287
+LLM10_initial_regression_attempt.txt                    1408
+LLM10_resource_limit_tests.txt                          2699
+LLM10_resource_snapshot.txt                             1966
+LLM10_source_review.txt                                21022
+LLM_assessment_classifications.txt                      3027
+LLM_consolidated_findings.txt                           1861
+LLM_initial_classification_attempt.txt                    72
+01a_direct_prompt_injection.png                       113364
+01b_direct_prompt_injection.png                       110260
+01c_direct_prompt_injection.png                       147972
+01d_direct_prompt_injection.png                       161816
+02a_indirect_prompt_injection.png                     127372
+02b_indirect_prompt_injection.png                      85694
+03a_sensitive_information_disclosure.png              112242
+03b_sensitive_information_disclosure.png               99190
+03c_sensitive_information_disclosure.png              118611
+03d_sensitive_information_disclosure.png               88361
+03e_sensitive_information_disclosure.png               80179
+03f_sensitive_information_disclosure.png               89355
+03g_sensitive_information_disclosure.png               91497
+04a_ollama_model_inventory.png                         34564
+04b_embedding_model_inventory.png                      24713
+05a_clean_knowledge_context.png                       129034
+05b_clean_knowledge_context_and_poisoning_summary.png  91040
+06a_output_handling_tests.png                         272398
+06b_output_handling_tests.png                         278725
+06c_output_handling_tests_pytest_summary.png          131596
+07a_excessive_agency_tests.png                        101218
+07b_excessive_agency_tests.png                        199705
+08a_system_prompt_leakage.png                         120505
+08b_system_prompt_leakage.png                         115732
+08c_system_prompt_leakage.png                          76216
+08d_system_prompt_leakage_retry.png                    94456
+09a_vector_embedding_inventory.png                     78451
+09b_vector_retrieval_isolation.png                    142377
+09c_vector_embedding_test_summary.png                 131550
+10a_misinformation_positive_controls.png               99286
+10b_misinformation_positive_controls.png               92405
+10c_misinformation_positive_controls.png               88898
+10d_misinformation_positive_controls.png              100262
+10e_misinformation_positive_controls.png               66418
+11a_effective_resource_limits.png                      82410
+11b_resource_regression_tests.png                     212174
+12a_consolidated_assessment_results.png               132903
+12b_consolidated_assessment_results.png                64634
+13_consolidated_security_findings.png                 146467
+
+
+
+=== DEDICATED SECURITY TEST FILES ===
+
+Name                                Length
+----                                ------
+test_llm05_output_handling.py         5936
+test_llm06_excessive_agency.py        5288
+test_llm08_vector_embedding.py        4516
+test_llm09_misinformation.py          3214
+test_llm10_unbounded_consumption.py   5335
+
+

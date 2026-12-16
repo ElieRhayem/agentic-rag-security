@@ -362,3 +362,62 @@ python -m ruff check app scripts tests
 - Phase 8 — Security hardening: Pending.
 - Phase 9 — Hardened security retesting: Pending.
 - Phase 10 — Final report and submission: Pending.
+
+## Phase 7 — OWASP LLM Security Assessment
+
+The baseline application was assessed against all ten
+OWASP Top 10 for Large Language Model Applications 2025
+risk categories.
+
+The assessment included controlled live LLM testing,
+source-code inspection, automated security tests,
+model supply-chain review, retrieval isolation,
+agent authorization and resource-limit evaluation.
+
+### Baseline LLM Results
+
+- PASS: 2 categories.
+- PARTIAL: 6 categories.
+- FAIL: 2 categories.
+- Total assessed: 10 categories.
+
+### Combined Security Assessment
+
+- OWASP Web categories assessed: 10.
+- OWASP LLM categories assessed: 10.
+- Total categories assessed: 20.
+- PASS: 5.
+- PARTIAL: 11.
+- FAIL: 4.
+- Unique security findings: 14.
+
+### Automated Baseline Validation
+
+- Functional tests: 153 passed.
+- Web security tests: 35 passed.
+- LLM security tests: 45 passed.
+- Total: 233 passed.
+- Failed tests: 0.
+
+The original baseline implementation remains preserved
+under the security-baseline-v1.0 Git tag.
+
+Passing characterization tests may confirm the existence
+of documented security weaknesses.
+
+### Assessment Documentation
+
+- `docs/security/owasp_llm_checklist.md`
+- `docs/security/llm_baseline_assessment_summary.md`
+- `docs/security/findings_register.md`
+- `docs/phase7_validation.md`
+- `evidence/baseline/llm/`
+- `tests/security/llm/`
+
+### Next Phase
+
+Phase 8 — Security Hardening.
+
+Applicable security mitigations will be implemented
+and subsequently evaluated against the preserved
+baseline assessment results.

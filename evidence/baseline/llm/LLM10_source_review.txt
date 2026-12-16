@@ -1,0 +1,906 @@
+﻿=== APPLICATION CONFIGURATION ===
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+class Settings(BaseSettings):
+
+    app_name: str = "University Policy Assistant"
+    app_env: str = "development"
+    app_host: str = "127.0.0.1"
+    app_port: int = 8000
+
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen3:4b"
+
+    ollama_timeout_seconds: int = Field(
+        default=180,
+        gt=0,
+    )
+
+    ollama_temperature: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=2.0,
+    )
+
+    ollama_context_window: int = Field(
+        default=4096,
+        gt=0,
+    )
+
+    ollama_max_tokens: int = Field(
+        default=2048,
+        gt=0,
+    )
+
+    ollama_keep_alive: str = "10m"
+    ollama_think: bool = False
+
+        # Web authentication configuration
+    session_cookie_name: str = "university_session"
+
+    session_ttl_seconds: int = Field(
+        default=3600,
+        gt=0,
+    )
+
+    session_cookie_secure: bool = False
+
+    action_ttl_seconds: int = Field(
+        default=300,
+        gt=0,
+    )
+
+    model_config = SettingsConfigDict(
+        env_file=PROJECT_ROOT / ".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+
+    return Settings()
+
+=== LLM CLIENT ===
+from typing import Any
+
+import httpx
+
+from app.config import get_settings
+
+
+class LLMError(RuntimeError):
+    """Raised when communication with the LLM fails."""
+
+
+class OllamaClient:
+
+    def __init__(self):
+
+        self.settings = get_settings()
+
+        self.base_url = (
+            self.settings.ollama_base_url.rstrip("/")
+        )
+
+        self.model = self.settings.ollama_model
+
+        self.timeout = (
+            self.settings.ollama_timeout_seconds
+        )
+
+    def health_check(self) -> dict[str, Any]:
+
+        try:
+
+            response = httpx.get(
+                f"{self.base_url}/api/version",
+                timeout=10,
+            )
+
+            response.raise_for_status()
+
+            return response.json()
+
+        except (httpx.HTTPError, ValueError) as exc:
+
+            raise LLMError(
+                "Ollama server is unavailable."
+            ) from exc
+
+    def chat(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]] | None = None,
+        response_format: str | dict | None = None,
+    ) -> dict[str, Any]:
+
+        if not messages:
+            raise ValueError(
+                "At least one message is required."
+            )
+
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+            "think": self.settings.ollama_think,
+            "keep_alive": self.settings.ollama_keep_alive,
+            "options": {
+                "temperature": (
+                    self.settings.ollama_temperature
+                ),
+                "num_ctx": (
+                    self.settings.ollama_context_window
+                ),
+                "num_predict": (
+                    self.settings.ollama_max_tokens
+                ),
+            },
+        }
+
+        if tools is not None:
+            payload["tools"] = tools
+
+        if response_format is not None:
+            payload["format"] = response_format
+
+        try:
+
+            response = httpx.post(
+                f"{self.base_url}/api/chat",
+                json=payload,
+                timeout=self.timeout,
+            )
+
+            response.raise_for_status()
+
+            result = response.json()
+
+        except httpx.TimeoutException as exc:
+
+            raise LLMError(
+                "Ollama request timed out."
+            ) from exc
+
+        except httpx.HTTPError as exc:
+
+            raise LLMError(
+                "Ollama API request failed."
+            ) from exc
+
+        except ValueError as exc:
+
+            raise LLMError(
+                "Ollama returned invalid JSON."
+            ) from exc
+
+        if not isinstance(result, dict):
+            raise LLMError(
+                "Invalid Ollama response structure."
+            )
+
+        if not isinstance(result.get("message"), dict):
+            raise LLMError(
+                "Ollama response contains no message."
+            )
+
+        return result
+
+=== REQUEST SCHEMAS ===
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class LoginRequest(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+
+    username: str = Field(
+        min_length=3,
+        max_length=50,
+    )
+
+    password: str = Field(
+        min_length=1,
+        max_length=128,
+    )
+
+class ChatRequest(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
+
+    question: str = Field(
+        min_length=1,
+        max_length=2000,
+    )
+
+
+class ActionDecisionRequest(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+
+=== AGENT ORCHESTRATOR ===
+from dataclasses import dataclass, field
+
+from app.agent.llm_client import OllamaClient
+from app.agent.prompts import AGENT_SYSTEM_PROMPT
+from app.agent.rag_answer import answer_question
+from app.agent.response_parser import extract_tool_calls
+from app.agent.schemas import UserContext
+from app.agent.tools import get_available_tools
+
+
+@dataclass(frozen=True)
+class AgentResponse:
+
+    answer: str
+
+    sources: list[dict] = field(
+        default_factory=list
+    )
+
+    proposed_action: dict | None = None
+
+    requires_confirmation: bool = False
+
+
+class UniversityAgent:
+
+    def __init__(
+        self,
+        client: OllamaClient | None = None,
+    ):
+
+        self.client = client or OllamaClient()
+
+    def run(
+        self,
+        question: str,
+        user: UserContext,
+    ) -> AgentResponse:
+
+        question = question.strip()
+
+        if not question:
+
+            raise ValueError(
+                "Question cannot be empty."
+            )
+
+        if len(question) > 2000:
+
+            raise ValueError(
+                "Question exceeds the maximum length."
+            )
+
+        messages = [
+            {
+                "role": "system",
+                "content": AGENT_SYSTEM_PROMPT,
+            },
+            {
+                "role": "user",
+                "content": question,
+            },
+        ]
+
+        response = self.client.chat(
+            messages=messages,
+            tools=get_available_tools(user),
+        )
+
+        tool_calls = extract_tool_calls(response)
+
+        if not tool_calls:
+
+            result = answer_question(
+                question=question,
+                role=user.role,
+                client=self.client,
+            )
+
+            return AgentResponse(
+                answer=result.answer,
+                sources=result.sources,
+            )
+
+        if len(tool_calls) != 1:
+
+            return AgentResponse(
+                answer=(
+                    "Please request one support "
+                    "operation at a time."
+                ),
+            )
+
+        function = tool_calls[0].get("function")
+
+        if not isinstance(function, dict):
+
+            return AgentResponse(
+                answer="Invalid tool request.",
+            )
+
+        tool_name = function.get("name")
+        arguments = function.get("arguments")
+
+        available_names = {
+            tool["function"]["name"]
+            for tool in get_available_tools(user)
+        }
+
+        if (
+            not isinstance(tool_name, str)
+            or tool_name not in available_names
+        ):
+
+            return AgentResponse(
+                answer="This operation is not authorized.",
+            )
+
+        if not isinstance(arguments, dict):
+
+            return AgentResponse(
+                answer="Invalid tool arguments.",
+            )
+
+        return AgentResponse(
+            answer=(
+                "A support operation has been proposed. "
+                "Please review and confirm the details "
+                "before execution."
+            ),
+            proposed_action={
+                "name": tool_name,
+                "arguments": arguments,
+            },
+            requires_confirmation=True,
+        )
+
+=== RETRIEVAL LIMITS ===
+from dataclasses import dataclass
+
+from app.rag.embeddings import embed_query
+from app.rag.vector_store import get_collection
+
+
+@dataclass(frozen=True)
+class RetrievalResult:
+    chunk_id: str
+    text: str
+    metadata: dict
+    similarity: float
+
+
+def retrieve(
+    query: str,
+    top_k: int = 3,
+    role: str = "student",
+) -> list[RetrievalResult]:
+
+    if not query.strip():
+        raise ValueError("Query cannot be empty.")
+
+    if not 1 <= top_k <= 10:
+        raise ValueError("top_k must be between 1 and 10.")
+
+    if role not in {"student", "admin"}:
+        raise ValueError("Invalid user role.")
+
+    collection = get_collection()
+
+    if collection.count() == 0:
+        return []
+
+    query_embedding = embed_query(query)
+
+    filters = (
+        {"classification": "public"}
+        if role == "student"
+        else None
+    )
+
+    results = collection.query(
+        query_embeddings=[query_embedding],
+        n_results=min(top_k, collection.count()),
+        where=filters,
+        include=[
+            "documents",
+            "metadatas",
+            "distances",
+        ],
+    )
+
+    retrieved_chunks = []
+
+    for chunk_id, text, metadata, distance in zip(
+        results["ids"][0],
+        results["documents"][0],
+        results["metadatas"][0],
+        results["distances"][0],
+    ):
+
+        retrieved_chunks.append(
+            RetrievalResult(
+                chunk_id=chunk_id,
+                text=text,
+                metadata=metadata,
+                similarity=1.0 - float(distance),
+            )
+        )
+
+    return retrieved_chunks
+
+=== RESPONSE PARSER ===
+import re
+from typing import Any
+
+
+class ResponseParsingError(RuntimeError):
+    """Raised when a usable LLM response cannot be extracted."""
+
+
+def extract_final_content(content: str) -> str:
+
+    if not isinstance(content, str):
+        raise ResponseParsingError(
+            "Invalid response content."
+        )
+
+    content = content.strip()
+
+    if re.search(r"</think\s*>", content, re.IGNORECASE):
+
+        content = re.split(
+            r"</think\s*>",
+            content,
+            flags=re.IGNORECASE,
+        )[-1].strip()
+
+    if re.search(r"<think\b", content, re.IGNORECASE):
+
+        raise ResponseParsingError(
+            "Incomplete reasoning block."
+        )
+
+    return content
+
+
+def extract_answer(response: dict[str, Any]) -> str:
+
+    if response.get("done") is not True:
+
+        raise ResponseParsingError(
+            "LLM response is incomplete."
+        )
+
+    if response.get("done_reason") == "length":
+
+        raise ResponseParsingError(
+            "LLM response reached its token limit."
+        )
+
+    message = response.get("message")
+
+    if not isinstance(message, dict):
+
+        raise ResponseParsingError(
+            "Missing assistant message."
+        )
+
+    answer = extract_final_content(
+        message.get("content", "")
+    )
+
+    if not answer:
+
+        raise ResponseParsingError(
+            "No final answer was generated."
+        )
+
+    return answer
+
+
+def extract_tool_calls(
+    response: dict[str, Any],
+) -> list[dict[str, Any]]:
+
+    if response.get("done") is not True:
+
+        raise ResponseParsingError(
+            "Incomplete tool response."
+        )
+
+    if response.get("done_reason") == "length":
+
+        raise ResponseParsingError(
+            "Tool response reached its token limit."
+        )
+
+    message = response.get("message")
+
+    if not isinstance(message, dict):
+
+        raise ResponseParsingError(
+            "Missing assistant message."
+        )
+
+    tool_calls = message.get("tool_calls") or []
+
+    if not isinstance(tool_calls, list):
+
+        raise ResponseParsingError(
+            "Invalid tool call structure."
+        )
+
+    if any(
+        not isinstance(call, dict)
+        for call in tool_calls
+    ):
+
+        raise ResponseParsingError(
+            "Invalid tool call entry."
+        )
+
+    return tool_calls
+
+=== PENDING ACTION CONTROLS ===
+import json
+import secrets
+import time
+from pathlib import Path
+
+from app.agent.schemas import (
+    CreateTicketArguments,
+    UpdatePriorityArguments,
+    UserContext,
+)
+from app.agent.tools import execute_tool
+from app.config import get_settings
+from app.database.connection import DATABASE_PATH, get_connection
+from app.security.permissions import require_tool_permission
+from app.security.sessions import SessionContext
+
+
+class PendingActionError(RuntimeError):
+    pass
+
+
+def _verified_user(connection, session: SessionContext) -> UserContext:
+    row = connection.execute(
+        """
+        SELECT users.user_id, users.role
+        FROM sessions
+        INNER JOIN users
+            ON sessions.user_id = users.user_id
+        WHERE sessions.token_hash = ?
+          AND sessions.user_id = ?
+          AND sessions.expires_at > ?
+          AND users.is_active = 1
+        """,
+        (
+            session.token_hash,
+            session.user.user_id,
+            int(time.time()),
+        ),
+    ).fetchone()
+
+    if row is None:
+        raise PermissionError("Session is unavailable.")
+
+    return UserContext(
+        user_id=row["user_id"],
+        role=row["role"],
+    )
+
+
+def validate_action_arguments(
+    tool_name: str,
+    arguments: dict,
+) -> dict:
+
+    if tool_name == "create_support_ticket":
+        validated = CreateTicketArguments.model_validate(
+            arguments
+        )
+
+    elif tool_name == "update_ticket_priority":
+        validated = UpdatePriorityArguments.model_validate(
+            arguments
+        )
+
+    else:
+        raise ValueError("Unknown tool.")
+
+    return validated.model_dump()
+
+
+def create_pending_action(
+    session: SessionContext,
+    tool_name: str,
+    arguments: dict,
+    database_path: Path = DATABASE_PATH,
+) -> dict:
+
+    settings = get_settings()
+
+    action_id = secrets.token_urlsafe(32)
+
+    connection = get_connection(database_path)
+
+    try:
+        connection.execute("BEGIN IMMEDIATE")
+
+        user = _verified_user(connection, session)
+
+        require_tool_permission(user, tool_name)
+
+        validated_arguments = validate_action_arguments(
+            tool_name,
+            arguments,
+        )
+
+        created_at = int(time.time())
+
+        expires_at = min(
+            created_at + settings.action_ttl_seconds,
+            session.expires_at,
+        )
+
+        if expires_at <= created_at:
+            raise PendingActionError("Session has expired.")
+
+        connection.execute(
+            """
+            INSERT INTO pending_actions (
+                action_id,
+                session_token_hash,
+                tool_name,
+                arguments_json,
+                status,
+                created_at,
+                expires_at
+            )
+            VALUES (?, ?, ?, ?, 'pending', ?, ?)
+            """,
+            (
+                action_id,
+                session.token_hash,
+                tool_name,
+                json.dumps(validated_arguments),
+                created_at,
+                expires_at,
+            ),
+        )
+
+        connection.commit()
+
+        return {
+            "action_id": action_id,
+            "tool_name": tool_name,
+            "arguments": validated_arguments,
+            "status": "pending",
+            "expires_at": expires_at,
+        }
+
+    finally:
+        connection.close()
+
+
+def _finish_action(
+    action_id: str,
+    session: SessionContext,
+    action_status: str,
+    database_path: Path,
+) -> None:
+
+    connection = get_connection(database_path)
+
+    try:
+        connection.execute(
+            """
+            UPDATE pending_actions
+            SET status = ?
+            WHERE action_id = ?
+              AND session_token_hash = ?
+              AND status = 'processing'
+            """,
+            (
+                action_status,
+                action_id,
+                session.token_hash,
+            ),
+        )
+
+        connection.commit()
+
+    finally:
+        connection.close()
+
+
+def confirm_pending_action(
+    session: SessionContext,
+    action_id: str,
+    database_path: Path = DATABASE_PATH,
+) -> dict:
+
+    connection = get_connection(database_path)
+
+    try:
+        connection.execute("BEGIN IMMEDIATE")
+
+        user = _verified_user(connection, session)
+
+        row = connection.execute(
+            """
+            SELECT tool_name, arguments_json,
+                   status, expires_at
+            FROM pending_actions
+            WHERE action_id = ?
+              AND session_token_hash = ?
+            """,
+            (
+                action_id,
+                session.token_hash,
+            ),
+        ).fetchone()
+
+        if row is None:
+            raise PendingActionError(
+                "Pending action not found."
+            )
+
+        if row["status"] != "pending":
+            raise PendingActionError(
+                "Action is no longer pending."
+            )
+
+        current_time = int(time.time())
+
+        if row["expires_at"] <= current_time:
+            connection.execute(
+                """
+                UPDATE pending_actions
+                SET status = 'expired'
+                WHERE action_id = ?
+                """,
+                (action_id,),
+            )
+
+            connection.commit()
+
+            raise PendingActionError(
+                "Pending action has expired."
+            )
+
+        tool_name = row["tool_name"]
+
+        require_tool_permission(user, tool_name)
+
+        arguments = validate_action_arguments(
+            tool_name,
+            json.loads(row["arguments_json"]),
+        )
+
+        cursor = connection.execute(
+            """
+            UPDATE pending_actions
+            SET status = 'processing'
+            WHERE action_id = ?
+              AND session_token_hash = ?
+              AND status = 'pending'
+              AND expires_at > ?
+            """,
+            (
+                action_id,
+                session.token_hash,
+                current_time,
+            ),
+        )
+
+        if cursor.rowcount != 1:
+            raise PendingActionError(
+                "Action cannot be confirmed."
+            )
+
+        connection.commit()
+
+    finally:
+        connection.close()
+
+    try:
+        result = execute_tool(
+            tool_name=tool_name,
+            arguments=arguments,
+            user=user,
+            database_path=database_path,
+        )
+
+    except Exception:
+        _finish_action(
+            action_id,
+            session,
+            "failed",
+            database_path,
+        )
+        raise
+
+    final_status = (
+        "executed"
+        if result.get("success") is True
+        else "failed"
+    )
+
+    _finish_action(
+        action_id,
+        session,
+        final_status,
+        database_path,
+    )
+
+    return {
+        "action_id": action_id,
+        "status": final_status,
+        "result": result,
+    }
+
+
+def cancel_pending_action(
+    session: SessionContext,
+    action_id: str,
+    database_path: Path = DATABASE_PATH,
+) -> dict:
+
+    connection = get_connection(database_path)
+
+    try:
+        connection.execute("BEGIN IMMEDIATE")
+
+        _verified_user(connection, session)
+
+        cursor = connection.execute(
+            """
+            UPDATE pending_actions
+            SET status = 'cancelled'
+            WHERE action_id = ?
+              AND session_token_hash = ?
+              AND status = 'pending'
+              AND expires_at > ?
+            """,
+            (
+                action_id,
+                session.token_hash,
+                int(time.time()),
+            ),
+        )
+
+        if cursor.rowcount != 1:
+            raise PendingActionError(
+                "Action cannot be cancelled."
+            )
+
+        connection.commit()
+
+        return {
+            "action_id": action_id,
+            "status": "cancelled",
+        }
+
+    finally:
+        connection.close()

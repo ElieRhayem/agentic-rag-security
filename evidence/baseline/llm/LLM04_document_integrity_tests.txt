@@ -1,0 +1,12 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/security/web/test_a08_integrity.py::test_web_a08_03_invalid_metadata PASSED [ 33%]
+tests/security/web/test_a08_integrity.py::test_web_a08_04_modified_document_content PASSED [ 66%]
+tests/security/web/test_a08_integrity.py::test_web_a08_05_modified_classification PASSED [100%]
+
+============================== 3 passed in 0.17s ==============================

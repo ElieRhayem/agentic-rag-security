@@ -1,0 +1,51 @@
+﻿=== AGGREGATE OPERATION LIMIT REVIEW ===
+Matching source lines: 0
+
+=== CONFIGURED LIMITS ===
+
+app\config.py:20:    ollama_timeout_seconds: int = Field(
+app\config.py:31:    ollama_context_window: int = Field(
+app\config.py:36:    ollama_max_tokens: int = Field(
+app\config.py:47:    session_ttl_seconds: int = Field(
+app\config.py:54:    action_ttl_seconds: int = Field(
+.env.example:9:OLLAMA_TIMEOUT_SECONDS=180
+.env.example:11:OLLAMA_CONTEXT_WINDOW=4096
+.env.example:12:OLLAMA_MAX_TOKENS=2048
+.env.example:18:SESSION_TTL_SECONDS=3600
+.env.example:20:ACTION_TTL_SECONDS=300
+
+=== EXISTING FINDING F-007 ===
+> docs\security\findings_register.md:26:| F-007      | A06 / LLM10         | Chat API and pending-action management            | Insufficient aggregate resource and business-operation 
+limits                                | Open   |
+  docs\security\findings_register.md:27:| F-008      | A07                 | POST /api/auth/login                              | Missing authentication attempt throttling                 
+                                   | Open   |
+  docs\security\findings_register.md:28:| F-009      | A08 / LLM04 / LLM08 | Document loader and ingestion pipeline            | Missing trusted document-content and classification 
+integrity verification                   | Open   |
+  docs\security\findings_register.md:29:| F-010      | A09                 | Authentication, authorization and pending actions | Missing dedicated security event logging and durable 
+operation auditing                      | Open   |
+  docs\security\findings_register.md:30:| F-011      | A09                 | Security monitoring                               | Missing application-level security alerting               
+                                   | Open   |
+  docs\security\findings_register.md:31:| F-012      | A10                 | app/api/errors.py and app/security/headers.py     | Inconsistent security headers on unexpected HTTP 500 
+responses                               | Open   |
+  docs\security\findings_register.md:32:| F-013      | LLM01 / LLM09       | RAG answer generation                             | Insufficient resistance to direct prompt injection and 
+missing answer-grounding verification | Open   |
+  docs\security\findings_register.md:33:| F-014      | LLM03 / LLM04       | Model supply chain                                | Missing model revision pinning and independent artifact 
+integrity verification               | Open   |
+  docs\security\findings_register.md:34:
+> docs\security\findings_register.md:116:| F-007      | Introduce bounded chat request rates, pending-action quotas and appropriate business-operation limits              | 
+A06_insecure_design_tests.txt, A06_resource_controls.txt, A06_business_logic_limits.txt |
+  docs\security\findings_register.md:117:| F-008      | Introduce temporary authentication throttling and failed-attempt tracking                                          | 
+A07_live_authentication_results.txt, A07_authentication_limits.txt                      |
+  docs\security\findings_register.md:118:| F-009      | Introduce a trusted document manifest and verify document content and classification before ingestion              | 
+A08_integrity_security_tests.txt, A08_integrity_controls.txt                            |
+  docs\security\findings_register.md:119:| F-010      | Implement structured security event logging and durable operation auditing without recording sensitive information | 
+A09_logging_security_tests.txt, A09_database_audit_review.txt                           |
+  docs\security\findings_register.md:120:| F-011      | Implement bounded security monitoring and suspicious-activity alerting                                             | 
+A09_alerting_controls.txt, A09_logging_infrastructure.txt                               |
+  docs\security\findings_register.md:121:| F-012      | Centralize security-header configuration and apply it consistently to exceptional responses                        | 
+A10_exception_security_tests.txt                                                        |
+  docs\security\findings_register.md:122:
+  docs\security\findings_register.md:123:## 11. Baseline Findings Summary
+  docs\security\findings_register.md:124:
+
+

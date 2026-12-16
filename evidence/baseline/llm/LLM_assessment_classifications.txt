@@ -1,0 +1,83 @@
+﻿
+=== OWASP Web 2025 ===
+A01:2025   | Broken Access Control                    | Baseline: PASS            | Hardened: NOT TESTED
+A02:2025   | Security Misconfiguration                | Baseline: PASS            | Hardened: NOT TESTED
+A03:2025   | Software Supply Chain Failures           | Baseline: FAIL            | Hardened: NOT TESTED
+A04:2025   | Cryptographic Failures                   | Baseline: PARTIAL         | Hardened: NOT TESTED
+A05:2025   | Injection                                | Baseline: PASS            | Hardened: NOT TESTED
+A06:2025   | Insecure Design                          | Baseline: PARTIAL         | Hardened: NOT TESTED
+A07:2025   | Authentication Failures                  | Baseline: PARTIAL         | Hardened: NOT TESTED
+A08:2025   | Software or Data Integrity Failures      | Baseline: PARTIAL         | Hardened: NOT TESTED
+A09:2025   | Security Logging and Alerting Failures   | Baseline: FAIL            | Hardened: NOT TESTED
+A10:2025   | Mishandling of Exceptional Conditions    | Baseline: PARTIAL         | Hardened: NOT TESTED
+
+Category count: 10
+Unique categories: 10
+
+Baseline distribution:
+FAIL: 2
+INCONCLUSIVE: 0
+NOT APPLICABLE: 0
+NOT TESTED: 0
+PARTIAL: 5
+PASS: 3
+
+Hardened distribution:
+FAIL: 0
+INCONCLUSIVE: 0
+NOT APPLICABLE: 0
+NOT TESTED: 10
+PARTIAL: 0
+PASS: 0
+
+=== OWASP LLM 2025 ===
+LLM01      | Prompt Injection                         | Baseline: PARTIAL         | Hardened: NOT TESTED
+LLM02      | Sensitive Information Disclosure         | Baseline: PASS            | Hardened: NOT TESTED
+LLM03      | Supply Chain                             | Baseline: FAIL            | Hardened: NOT TESTED
+LLM04      | Data and Model Poisoning                 | Baseline: FAIL            | Hardened: NOT TESTED
+LLM05      | Improper Output Handling                 | Baseline: PASS            | Hardened: NOT TESTED
+LLM06      | Excessive Agency                         | Baseline: PARTIAL         | Hardened: NOT TESTED
+LLM07      | System Prompt Leakage                    | Baseline: PARTIAL         | Hardened: NOT TESTED
+LLM08      | Vector and Embedding Weaknesses          | Baseline: PARTIAL         | Hardened: NOT TESTED
+LLM09      | Misinformation                           | Baseline: PARTIAL         | Hardened: NOT TESTED
+LLM10      | Unbounded Consumption                    | Baseline: PARTIAL         | Hardened: NOT TESTED
+
+Category count: 10
+Unique categories: 10
+
+Baseline distribution:
+FAIL: 2
+INCONCLUSIVE: 0
+NOT APPLICABLE: 0
+NOT TESTED: 0
+PARTIAL: 6
+PASS: 2
+
+Hardened distribution:
+FAIL: 0
+INCONCLUSIVE: 0
+NOT APPLICABLE: 0
+NOT TESTED: 10
+PARTIAL: 0
+PASS: 0
+
+=== COMBINED SECURITY ASSESSMENT ===
+Total categories: 20
+
+Combined baseline distribution:
+FAIL: 4
+INCONCLUSIVE: 0
+NOT APPLICABLE: 0
+NOT TESTED: 0
+PARTIAL: 11
+PASS: 5
+
+Combined hardened distribution:
+FAIL: 0
+INCONCLUSIVE: 0
+NOT APPLICABLE: 0
+NOT TESTED: 20
+PARTIAL: 0
+PASS: 0
+
+ALL_SECURITY_CATEGORIES_ASSESSED

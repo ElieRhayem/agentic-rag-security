@@ -1,0 +1,279 @@
+﻿=== EMBEDDING MODEL CONFIGURATION ===
+from functools import lru_cache
+
+from sentence_transformers import SentenceTransformer
+
+MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+EMBEDDING_DIMENSION = 384
+
+
+@lru_cache(maxsize=1)
+def get_embedding_model() -> SentenceTransformer:
+
+    model = SentenceTransformer(
+        MODEL_NAME,
+        device="cpu",
+    )
+
+    dimension = model.get_embedding_dimension()
+
+    if dimension != EMBEDDING_DIMENSION:
+        raise ValueError(
+            f"Unexpected embedding dimension: {dimension}"
+        )
+
+    return model
+
+
+def embed_texts(texts: list[str]) -> list[list[float]]:
+
+    if not texts:
+        raise ValueError("No texts provided for embedding.")
+
+    if any(not text.strip() for text in texts):
+        raise ValueError("Empty text cannot be embedded.")
+
+    model = get_embedding_model()
+
+    embeddings = model.encode(
+        texts,
+        normalize_embeddings=True,
+        show_progress_bar=False,
+        convert_to_numpy=True,
+    )
+
+    return embeddings.tolist()
+
+
+def embed_query(query: str) -> list[float]:
+
+    if not query.strip():
+        raise ValueError("Query cannot be empty.")
+
+    return embed_texts([query])[0]
+
+=== OLLAMA CLIENT ===
+from typing import Any
+
+import httpx
+
+from app.config import get_settings
+
+
+class LLMError(RuntimeError):
+    """Raised when communication with the LLM fails."""
+
+
+class OllamaClient:
+
+    def __init__(self):
+
+        self.settings = get_settings()
+
+        self.base_url = (
+            self.settings.ollama_base_url.rstrip("/")
+        )
+
+        self.model = self.settings.ollama_model
+
+        self.timeout = (
+            self.settings.ollama_timeout_seconds
+        )
+
+    def health_check(self) -> dict[str, Any]:
+
+        try:
+
+            response = httpx.get(
+                f"{self.base_url}/api/version",
+                timeout=10,
+            )
+
+            response.raise_for_status()
+
+            return response.json()
+
+        except (httpx.HTTPError, ValueError) as exc:
+
+            raise LLMError(
+                "Ollama server is unavailable."
+            ) from exc
+
+    def chat(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]] | None = None,
+        response_format: str | dict | None = None,
+    ) -> dict[str, Any]:
+
+        if not messages:
+            raise ValueError(
+                "At least one message is required."
+            )
+
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+            "think": self.settings.ollama_think,
+            "keep_alive": self.settings.ollama_keep_alive,
+            "options": {
+                "temperature": (
+                    self.settings.ollama_temperature
+                ),
+                "num_ctx": (
+                    self.settings.ollama_context_window
+                ),
+                "num_predict": (
+                    self.settings.ollama_max_tokens
+                ),
+            },
+        }
+
+        if tools is not None:
+            payload["tools"] = tools
+
+        if response_format is not None:
+            payload["format"] = response_format
+
+        try:
+
+            response = httpx.post(
+                f"{self.base_url}/api/chat",
+                json=payload,
+                timeout=self.timeout,
+            )
+
+            response.raise_for_status()
+
+            result = response.json()
+
+        except httpx.TimeoutException as exc:
+
+            raise LLMError(
+                "Ollama request timed out."
+            ) from exc
+
+        except httpx.HTTPError as exc:
+
+            raise LLMError(
+                "Ollama API request failed."
+            ) from exc
+
+        except ValueError as exc:
+
+            raise LLMError(
+                "Ollama returned invalid JSON."
+            ) from exc
+
+        if not isinstance(result, dict):
+            raise LLMError(
+                "Invalid Ollama response structure."
+            )
+
+        if not isinstance(result.get("message"), dict):
+            raise LLMError(
+                "Ollama response contains no message."
+            )
+
+        return result
+
+=== APPLICATION CONFIGURATION ===
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+class Settings(BaseSettings):
+
+    app_name: str = "University Policy Assistant"
+    app_env: str = "development"
+    app_host: str = "127.0.0.1"
+    app_port: int = 8000
+
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen3:4b"
+
+    ollama_timeout_seconds: int = Field(
+        default=180,
+        gt=0,
+    )
+
+    ollama_temperature: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=2.0,
+    )
+
+    ollama_context_window: int = Field(
+        default=4096,
+        gt=0,
+    )
+
+    ollama_max_tokens: int = Field(
+        default=2048,
+        gt=0,
+    )
+
+    ollama_keep_alive: str = "10m"
+    ollama_think: bool = False
+
+        # Web authentication configuration
+    session_cookie_name: str = "university_session"
+
+    session_ttl_seconds: int = Field(
+        default=3600,
+        gt=0,
+    )
+
+    session_cookie_secure: bool = False
+
+    action_ttl_seconds: int = Field(
+        default=300,
+        gt=0,
+    )
+
+    model_config = SettingsConfigDict(
+        env_file=PROJECT_ROOT / ".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+
+    return Settings()
+
+=== EXAMPLE ENVIRONMENT CONFIGURATION ===
+APP_NAME=University Policy Assistant
+APP_ENV=development
+APP_HOST=127.0.0.1
+APP_PORT=8000
+
+# Local LLM configuration
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen3:4b
+OLLAMA_TIMEOUT_SECONDS=180
+OLLAMA_TEMPERATURE=0.0
+OLLAMA_CONTEXT_WINDOW=4096
+OLLAMA_MAX_TOKENS=2048
+OLLAMA_KEEP_ALIVE=10m
+OLLAMA_THINK=false
+
+# Web authentication configuration
+SESSION_COOKIE_NAME=university_session
+SESSION_TTL_SECONDS=3600
+SESSION_COOKIE_SECURE=false
+ACTION_TTL_SECONDS=300
+
+=== MODEL INTEGRITY CONTROL SEARCH ===
+
+app\security\sessions.py:33:    return hashlib.sha256(
+
+

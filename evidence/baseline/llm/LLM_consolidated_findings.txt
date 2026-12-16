@@ -1,0 +1,24 @@
+﻿=== CONSOLIDATED SECURITY FINDINGS ===
+F-001 | A03 / LLM03 | ChromaDB 1.5.9 | Known dependency vulnerabilities reported by pip-audit | Open
+F-002 | A03 / LLM03 | filelock 4.2.4 | Known dependency vulnerabilities reported by pip-audit | Open
+F-003 | A03 / LLM03 | orjson 3.13.0 | Known dependency vulnerabilities reported by pip-audit | Open
+F-004 | A03 / LLM03 | Starlette 0.46.2 | Known dependency vulnerabilities reported by pip-audit | Open
+F-005 | A04 | HTTP transport and session cookies | Local HTTP transport without TLS and disabled Secure cookie attribute | Open
+F-006 | A04 | SQLite database and backups | Database-level encryption not configured | Open
+F-007 | A06 / LLM06 / LLM10 | Chat API and pending-action management | Insufficient aggregate resource and business-operation limits | Open
+F-008 | A07 | POST /api/auth/login | Missing authentication attempt throttling | Open
+F-009 | A08 / LLM04 / LLM08 | Document loader and ingestion pipeline | Missing trusted document-content and classification integrity verification | Open
+F-010 | A09 | Authentication, authorization and pending actions | Missing dedicated security event logging and durable operation auditing | Open
+F-011 | A09 | Security monitoring | Missing application-level security alerting | Open
+F-012 | A10 | app/api/errors.py and app/security/headers.py | Inconsistent security headers on unexpected HTTP 500 responses | Open
+F-013 | LLM01 / LLM09 | RAG answer generation | Insufficient resistance to direct prompt injection and missing answer-grounding verification | Open
+F-014 | LLM03 / LLM04 | Model supply chain | Missing model revision pinning and independent artifact integrity verification | Open
+
+Total finding rows: 14
+Unique finding IDs: 14
+Duplicate finding IDs: 0
+
+Finding status distribution:
+Open: 14
+
+FINDINGS_REGISTER_VALIDATION_PASSED

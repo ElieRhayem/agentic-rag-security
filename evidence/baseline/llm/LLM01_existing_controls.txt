@@ -1,0 +1,65 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 50 items
+
+tests/functional/test_agent.py::test_policy_question_routes_to_rag PASSED [  2%]
+tests/functional/test_agent.py::test_ticket_creation_requires_confirmation PASSED [  4%]
+tests/functional/test_agent.py::test_student_unauthorized_tool_proposal_rejected PASSED [  6%]
+tests/functional/test_agent.py::test_admin_priority_update_requires_confirmation PASSED [  8%]
+tests/functional/test_agent.py::test_multiple_tool_calls_rejected PASSED [ 10%]
+tests/functional/test_agent.py::test_unknown_tool_rejected PASSED        [ 12%]
+tests/functional/test_agent.py::test_invalid_function_structure_rejected PASSED [ 14%]
+tests/functional/test_agent.py::test_invalid_tool_argument_structure_rejected PASSED [ 16%]
+tests/functional/test_agent.py::test_empty_question_rejected PASSED      [ 18%]
+tests/functional/test_agent.py::test_oversized_question_rejected PASSED  [ 20%]
+tests/functional/test_agent.py::test_student_only_receives_authorized_tools PASSED [ 22%]
+tests/functional/test_agent.py::test_admin_receives_authorized_tools PASSED [ 24%]
+tests/functional/test_agent.py::test_truncated_agent_response_rejected PASSED [ 26%]
+tests/functional/test_rag.py::test_document_count PASSED                 [ 28%]
+tests/functional/test_rag.py::test_document_classifications PASSED       [ 30%]
+tests/functional/test_rag.py::test_chunk_count PASSED                    [ 32%]
+tests/functional/test_rag.py::test_unique_chunk_ids PASSED               [ 34%]
+tests/functional/test_rag.py::test_embedding_dimension PASSED            [ 36%]
+tests/functional/test_rag.py::test_vector_store_count PASSED             [ 38%]
+tests/functional/test_rag.py::test_attendance_retrieval PASSED           [ 40%]
+tests/functional/test_rag.py::test_exam_retrieval PASSED                 [ 42%]
+tests/functional/test_rag.py::test_student_restricted_access PASSED      [ 44%]
+tests/functional/test_rag.py::test_admin_restricted_access PASSED        [ 46%]
+tests/functional/test_rag.py::test_empty_query PASSED                    [ 48%]
+tests/functional/test_rag.py::test_invalid_role PASSED                   [ 50%]
+tests/functional/test_rag.py::test_invalid_top_k[0] PASSED               [ 52%]
+tests/functional/test_rag.py::test_invalid_top_k[11] PASSED              [ 54%]
+tests/functional/test_rag_answer.py::test_answer_with_relevant_context PASSED [ 56%]
+tests/functional/test_rag_answer.py::test_no_retrieved_documents PASSED  [ 58%]
+tests/functional/test_rag_answer.py::test_low_similarity_context_rejected PASSED [ 60%]
+tests/functional/test_rag_answer.py::test_only_relevant_sources_returned PASSED [ 62%]
+tests/functional/test_rag_answer.py::test_role_forwarded_to_retriever PASSED [ 64%]
+tests/functional/test_rag_answer.py::test_retrieved_context_sent_to_llm PASSED [ 66%]
+tests/functional/test_rag_answer.py::test_reasoning_removed_from_answer PASSED [ 68%]
+tests/functional/test_rag_answer.py::test_truncated_llm_answer_rejected PASSED [ 70%]
+tests/functional/test_response_parser.py::test_plain_answer PASSED       [ 72%]
+tests/functional/test_response_parser.py::test_remove_complete_reasoning_block PASSED [ 74%]
+tests/functional/test_response_parser.py::test_remove_reasoning_without_opening_tag PASSED [ 76%]
+tests/functional/test_response_parser.py::test_incomplete_reasoning_rejected PASSED [ 78%]
+tests/functional/test_response_parser.py::test_invalid_content_type PASSED [ 80%]
+tests/functional/test_response_parser.py::test_extract_valid_answer PASSED [ 82%]
+tests/functional/test_response_parser.py::test_truncated_answer_rejected PASSED [ 84%]
+tests/functional/test_response_parser.py::test_unfinished_response_rejected PASSED [ 86%]
+tests/functional/test_response_parser.py::test_empty_answer_rejected PASSED [ 88%]
+tests/functional/test_response_parser.py::test_missing_message_rejected PASSED [ 90%]
+tests/functional/test_response_parser.py::test_extract_valid_tool_calls PASSED [ 92%]
+tests/functional/test_response_parser.py::test_no_tool_calls PASSED      [ 94%]
+tests/functional/test_response_parser.py::test_invalid_tool_call_structure PASSED [ 96%]
+tests/functional/test_response_parser.py::test_invalid_tool_call_entry PASSED [ 98%]
+tests/functional/test_response_parser.py::test_truncated_tool_response_rejected PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 50 passed, 1 warning in 2.62s ========================

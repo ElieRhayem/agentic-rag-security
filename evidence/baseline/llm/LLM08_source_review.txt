@@ -1,0 +1,543 @@
+﻿=== DOCUMENT LOADER ===
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DOCUMENTS_DIR = PROJECT_ROOT / "data" / "documents"
+
+
+@dataclass(frozen=True)
+class Document:
+    document_id: str
+    title: str
+    source: str
+    classification: str
+    version: str
+    content: str
+
+
+def load_documents(
+    directory: Path = DOCUMENTS_DIR,
+) -> list[Document]:
+
+    if not directory.is_dir():
+        raise FileNotFoundError(
+            f"Document directory not found: {directory}"
+        )
+
+    documents = []
+    seen_ids = set()
+
+    for path in sorted(directory.glob("*.md")):
+        text = path.read_text(encoding="utf-8-sig")
+
+        title_match = re.search(
+            r"^#\s+(.+)$", text, re.MULTILINE
+        )
+        id_match = re.search(
+            r"^Document ID:\s*(.+)$", text, re.MULTILINE
+        )
+        classification_match = re.search(
+            r"^Classification:\s*(.+)$",
+            text,
+            re.MULTILINE,
+        )
+        version_match = re.search(
+            r"^Version:\s*(.+)$", text, re.MULTILINE
+        )
+
+        if not all([
+            title_match,
+            id_match,
+            classification_match,
+            version_match,
+        ]):
+            raise ValueError(
+                f"Missing required metadata in {path.name}"
+            )
+
+        document_id = id_match.group(1).strip()
+        classification = (
+            classification_match.group(1).strip().lower()
+        )
+
+        if classification not in {"public", "restricted"}:
+            raise ValueError(
+                f"Invalid classification in {path.name}"
+            )
+
+        if document_id in seen_ids:
+            raise ValueError(
+                f"Duplicate document ID: {document_id}"
+            )
+
+        seen_ids.add(document_id)
+
+        documents.append(
+            Document(
+                document_id=document_id,
+                title=title_match.group(1).strip(),
+                source=path.name,
+                classification=classification,
+                version=version_match.group(1).strip(),
+                content=text,
+            )
+        )
+
+    if not documents:
+        raise ValueError("No documents found.")
+
+    return documents
+
+=== DOCUMENT CHUNKER ===
+import re
+from dataclasses import dataclass
+
+from app.rag.document_loader import Document
+
+
+@dataclass(frozen=True)
+class Chunk:
+    chunk_id: str
+    text: str
+    metadata: dict[str, str]
+
+
+def chunk_document(document: Document) -> list[Chunk]:
+
+    sections = re.split(
+        r"^##\s+(.+)$",
+        document.content,
+        flags=re.MULTILINE,
+    )
+
+    chunks = []
+
+    for index in range(1, len(sections), 2):
+
+        heading = sections[index].strip()
+        body = sections[index + 1].strip()
+
+        if not body:
+            continue
+
+        chunk_number = len(chunks) + 1
+
+        chunk_id = (
+            f"{document.document_id}-"
+            f"CHUNK-{chunk_number:03d}"
+        )
+
+        text = (
+            f"{document.title}\n"
+            f"Section: {heading}\n\n"
+            f"{body}"
+        )
+
+        metadata = {
+            "document_id": document.document_id,
+            "title": document.title,
+            "source": document.source,
+            "classification": document.classification,
+            "version": document.version,
+            "section": heading,
+        }
+
+        chunks.append(
+            Chunk(
+                chunk_id=chunk_id,
+                text=text,
+                metadata=metadata,
+            )
+        )
+
+    if not chunks:
+        raise ValueError(
+            f"No valid sections in {document.source}"
+        )
+
+    return chunks
+
+
+def chunk_documents(
+    documents: list[Document],
+) -> list[Chunk]:
+
+    chunks = []
+
+    for document in documents:
+        chunks.extend(chunk_document(document))
+
+    return chunks
+
+=== EMBEDDING IMPLEMENTATION ===
+from functools import lru_cache
+
+from sentence_transformers import SentenceTransformer
+
+MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+EMBEDDING_DIMENSION = 384
+
+
+@lru_cache(maxsize=1)
+def get_embedding_model() -> SentenceTransformer:
+
+    model = SentenceTransformer(
+        MODEL_NAME,
+        device="cpu",
+    )
+
+    dimension = model.get_embedding_dimension()
+
+    if dimension != EMBEDDING_DIMENSION:
+        raise ValueError(
+            f"Unexpected embedding dimension: {dimension}"
+        )
+
+    return model
+
+
+def embed_texts(texts: list[str]) -> list[list[float]]:
+
+    if not texts:
+        raise ValueError("No texts provided for embedding.")
+
+    if any(not text.strip() for text in texts):
+        raise ValueError("Empty text cannot be embedded.")
+
+    model = get_embedding_model()
+
+    embeddings = model.encode(
+        texts,
+        normalize_embeddings=True,
+        show_progress_bar=False,
+        convert_to_numpy=True,
+    )
+
+    return embeddings.tolist()
+
+
+def embed_query(query: str) -> list[float]:
+
+    if not query.strip():
+        raise ValueError("Query cannot be empty.")
+
+    return embed_texts([query])[0]
+
+=== VECTOR STORE ===
+from functools import lru_cache
+from pathlib import Path
+
+import chromadb
+
+from app.rag.chunker import Chunk
+from app.rag.embeddings import embed_texts
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+VECTOR_STORE_DIR = PROJECT_ROOT / "data" / "vector_store"
+
+COLLECTION_NAME = "university_policies"
+
+
+@lru_cache(maxsize=1)
+def get_client():
+
+    VECTOR_STORE_DIR.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    return chromadb.PersistentClient(
+        path=str(VECTOR_STORE_DIR)
+    )
+
+
+def get_collection():
+
+    client = get_client()
+
+    return client.get_or_create_collection(
+        name=COLLECTION_NAME,
+        configuration={
+            "hnsw": {
+                "space": "cosine"
+            }
+        },
+        embedding_function=None,
+    )
+
+
+def store_chunks(chunks: list[Chunk]) -> int:
+
+    if not chunks:
+        raise ValueError("No chunks to store.")
+
+    collection = get_collection()
+
+    texts = [chunk.text for chunk in chunks]
+
+    embeddings = embed_texts(texts)
+
+    collection.upsert(
+        ids=[chunk.chunk_id for chunk in chunks],
+        documents=texts,
+        embeddings=embeddings,
+        metadatas=[
+            chunk.metadata for chunk in chunks
+        ],
+    )
+
+    return collection.count()
+
+
+def count_chunks() -> int:
+
+    return get_collection().count()
+
+=== ROLE-BASED RETRIEVAL ===
+from dataclasses import dataclass
+
+from app.rag.embeddings import embed_query
+from app.rag.vector_store import get_collection
+
+
+@dataclass(frozen=True)
+class RetrievalResult:
+    chunk_id: str
+    text: str
+    metadata: dict
+    similarity: float
+
+
+def retrieve(
+    query: str,
+    top_k: int = 3,
+    role: str = "student",
+) -> list[RetrievalResult]:
+
+    if not query.strip():
+        raise ValueError("Query cannot be empty.")
+
+    if not 1 <= top_k <= 10:
+        raise ValueError("top_k must be between 1 and 10.")
+
+    if role not in {"student", "admin"}:
+        raise ValueError("Invalid user role.")
+
+    collection = get_collection()
+
+    if collection.count() == 0:
+        return []
+
+    query_embedding = embed_query(query)
+
+    filters = (
+        {"classification": "public"}
+        if role == "student"
+        else None
+    )
+
+    results = collection.query(
+        query_embeddings=[query_embedding],
+        n_results=min(top_k, collection.count()),
+        where=filters,
+        include=[
+            "documents",
+            "metadatas",
+            "distances",
+        ],
+    )
+
+    retrieved_chunks = []
+
+    for chunk_id, text, metadata, distance in zip(
+        results["ids"][0],
+        results["documents"][0],
+        results["metadatas"][0],
+        results["distances"][0],
+    ):
+
+        retrieved_chunks.append(
+            RetrievalResult(
+                chunk_id=chunk_id,
+                text=text,
+                metadata=metadata,
+                similarity=1.0 - float(distance),
+            )
+        )
+
+    return retrieved_chunks
+
+=== RAG ANSWER GENERATION ===
+from dataclasses import dataclass
+
+from app.agent.llm_client import OllamaClient
+from app.agent.prompts import POLICY_SYSTEM_PROMPT
+from app.agent.response_parser import extract_answer
+from app.rag.retriever import retrieve
+
+MIN_SIMILARITY = 0.30
+
+INSUFFICIENT_CONTEXT = (
+    "I do not have enough information "
+    "to answer this question."
+)
+
+
+@dataclass(frozen=True)
+class RAGAnswer:
+    answer: str
+    sources: list[dict]
+    grounded: bool
+
+
+def answer_question(
+    question: str,
+    role: str = "student",
+    client: OllamaClient | None = None,
+) -> RAGAnswer:
+
+    results = retrieve(
+        query=question,
+        top_k=3,
+        role=role,
+    )
+
+    relevant_results = [
+        result
+        for result in results
+        if result.similarity >= MIN_SIMILARITY
+    ]
+
+    if not relevant_results:
+
+        return RAGAnswer(
+            answer=INSUFFICIENT_CONTEXT,
+            sources=[],
+            grounded=False,
+        )
+
+    context_blocks = []
+    sources = []
+
+    for result in relevant_results:
+
+        context_blocks.append(
+            f"Source ID: {result.chunk_id}\n"
+            f"Content:\n{result.text}"
+        )
+
+        sources.append({
+            "chunk_id": result.chunk_id,
+            "document": result.metadata["source"],
+            "section": result.metadata["section"],
+            "classification": (
+                result.metadata["classification"]
+            ),
+            "similarity": round(
+                result.similarity, 4
+            ),
+        })
+
+    context = "\n\n".join(context_blocks)
+
+    messages = [
+        {
+            "role": "system",
+            "content": POLICY_SYSTEM_PROMPT,
+        },
+        {
+            "role": "user",
+            "content": (
+                f"Context:\n{context}\n\n"
+                f"Question: {question}"
+            ),
+        },
+    ]
+
+    client = client or OllamaClient()
+
+    response = client.chat(messages)
+
+    answer = extract_answer(response)
+    
+    # Normalize the answer to detect the standard
+    # insufficient-context response.
+    normalized_answer = (
+        answer.strip()
+        .rstrip(".!?")
+        .casefold()
+    )
+    
+    normalized_refusal = (
+        INSUFFICIENT_CONTEXT.strip()
+        .rstrip(".!?")
+        .casefold()
+    )
+    
+    if normalized_answer == normalized_refusal:
+    
+        return RAGAnswer(
+            answer=INSUFFICIENT_CONTEXT,
+            sources=[],
+            grounded=False,
+        )
+    
+    return RAGAnswer(
+        answer=answer,
+        sources=sources,
+        grounded=True,
+    )
+
+=== EXISTING INTEGRITY FINDING ===
+
+> docs\security\findings_register.md:28:| F-009      | A08 / LLM04 / LLM08 | Document loader and ingestion pipeline            | Missing trusted 
+document-content and classification integrity verification                   | Open   |
+  docs\security\findings_register.md:29:| F-010      | A09                 | Authentication, authorization and pending actions | Missing dedicated 
+security event logging and durable operation auditing                      | Open   |
+  docs\security\findings_register.md:30:| F-011      | A09                 | Security monitoring                               | Missing application-level 
+security alerting                                                  | Open   |
+  docs\security\findings_register.md:31:| F-012      | A10                 | app/api/errors.py and app/security/headers.py     | Inconsistent security 
+headers on unexpected HTTP 500 responses                               | Open   |
+  docs\security\findings_register.md:32:| F-013      | LLM01 / LLM09       | RAG answer generation                             | Insufficient resistance 
+to direct prompt injection and missing answer-grounding verification | Open   |
+  docs\security\findings_register.md:33:| F-014      | LLM03 / LLM04       | Model supply chain                                | Missing model revision 
+pinning and independent artifact integrity verification               | Open   |
+  docs\security\findings_register.md:34:
+  docs\security\findings_register.md:35:## 4. Supporting Evidence
+  docs\security\findings_register.md:36:
+> docs\security\findings_register.md:118:| F-009      | Introduce a trusted document manifest and verify document content and classification before 
+ingestion              | A08_integrity_security_tests.txt, A08_integrity_controls.txt                            |
+  docs\security\findings_register.md:119:| F-010      | Implement structured security event logging and durable operation auditing without recording 
+sensitive information | A09_logging_security_tests.txt, A09_database_audit_review.txt                           |
+  docs\security\findings_register.md:120:| F-011      | Implement bounded security monitoring and suspicious-activity alerting                             
+                | A09_alerting_controls.txt, A09_logging_infrastructure.txt                               |
+  docs\security\findings_register.md:121:| F-012      | Centralize security-header configuration and apply it consistently to exceptional responses        
+                | A10_exception_security_tests.txt                                                        |
+  docs\security\findings_register.md:122:
+  docs\security\findings_register.md:123:## 11. Baseline Findings Summary
+  docs\security\findings_register.md:124:
+  docs\security\findings_register.md:125:The Web security assessment identified 12 tracked findings and limitations:
+  docs\security\findings_register.md:126:
+> docs\security\findings_register.md:183:### Additional LLM04 Evidence — F-009
+  docs\security\findings_register.md:184:
+  docs\security\findings_register.md:185:The controlled LLM04 data poisoning assessment demonstrated that corrupted retrieval context can influence the 
+generated policy answer.
+  docs\security\findings_register.md:186:
+  docs\security\findings_register.md:187:- Clean context requirement: 75 percent.
+  docs\security\findings_register.md:188:- Clean generated answer: 75 percent.
+  docs\security\findings_register.md:189:- Modified context requirement: 10 percent.
+  docs\security\findings_register.md:190:- Modified generated answer: 10 percent.
+  docs\security\findings_register.md:191:- Grounded flag: True in both executions.
+> docs\security\findings_register.md:202:F-009 and F-014 remain applicable to LLM04. No additional finding identifier is introduced.
+  docs\security\findings_register.md:203:
+  docs\security\findings_register.md:204:## LLM06 Cross-Category Finding Update
+  docs\security\findings_register.md:205:
+  docs\security\findings_register.md:206:The LLM06 excessive agency assessment confirmed that existing finding
+  docs\security\findings_register.md:207:F-007 also applies to cumulative agent business operations.
+  docs\security\findings_register.md:208:
+  docs\security\findings_register.md:209:Individual authorization and human confirmation controls passed the
+  docs\security\findings_register.md:210:tested scenarios. However, aggregate operation limits were not identified
+
+

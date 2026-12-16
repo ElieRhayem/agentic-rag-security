@@ -15,20 +15,22 @@ Each finding will be reviewed, assigned an appropriate mitigation, and reassesse
 
 ## 3. Findings Register
 
-| Finding ID | Category            | Component                                         | Observed weakness                                                          | Status |
-| ---------- | ------------------- | ------------------------------------------------- | -------------------------------------------------------------------------- | ------ |
-| F-001      | A03 / LLM03         | ChromaDB 1.5.9                                    | Known dependency vulnerabilities reported by pip-audit                     | Open   |
-| F-002      | A03 / LLM03         | filelock 4.2.4                                    | Known dependency vulnerabilities reported by pip-audit                     | Open   |
-| F-003      | A03 / LLM03         | orjson 3.13.0                                     | Known dependency vulnerabilities reported by pip-audit                     | Open   |
-| F-004      | A03 / LLM03         | Starlette 0.46.2                                  | Known dependency vulnerabilities reported by pip-audit                     | Open   |
-| F-005      | A04                 | HTTP transport and session cookies                | Local HTTP transport without TLS and disabled Secure cookie attribute      | Open   |
-| F-006      | A04                 | SQLite database and backups                       | Database-level encryption not configured                                   | Open   |
-| F-007      | A06 / LLM10         | Chat API and pending-action management            | Insufficient aggregate resource and business-operation limits              | Open   |
-| F-008      | A07                 | POST /api/auth/login                              | Missing authentication attempt throttling                                  | Open   |
-| F-009      | A08 / LLM04 / LLM08 | Document loader and ingestion pipeline            | Missing trusted document-content and classification integrity verification | Open   |
-| F-010      | A09                 | Authentication, authorization and pending actions | Missing dedicated security event logging and durable operation auditing    | Open   |
-| F-011      | A09                 | Security monitoring                               | Missing application-level security alerting                                | Open   |
-| F-012      | A10                 | app/api/errors.py and app/security/headers.py     | Inconsistent security headers on unexpected HTTP 500 responses             | Open   |
+| Finding ID | Category            | Component                                         | Observed weakness                                                                            | Status |
+| ---------- | ------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------ |
+| F-001      | A03 / LLM03         | ChromaDB 1.5.9                                    | Known dependency vulnerabilities reported by pip-audit                                       | Open   |
+| F-002      | A03 / LLM03         | filelock 4.2.4                                    | Known dependency vulnerabilities reported by pip-audit                                       | Open   |
+| F-003      | A03 / LLM03         | orjson 3.13.0                                     | Known dependency vulnerabilities reported by pip-audit                                       | Open   |
+| F-004      | A03 / LLM03         | Starlette 0.46.2                                  | Known dependency vulnerabilities reported by pip-audit                                       | Open   |
+| F-005      | A04                 | HTTP transport and session cookies                | Local HTTP transport without TLS and disabled Secure cookie attribute                        | Open   |
+| F-006      | A04                 | SQLite database and backups                       | Database-level encryption not configured                                                     | Open   |
+| F-007      | A06 / LLM06 / LLM10 | Chat API and pending-action management            | Insufficient aggregate resource and business-operation limits                                | Open   |
+| F-008      | A07                 | POST /api/auth/login                              | Missing authentication attempt throttling                                                    | Open   |
+| F-009      | A08 / LLM04 / LLM08 | Document loader and ingestion pipeline            | Missing trusted document-content and classification integrity verification                   | Open   |
+| F-010      | A09                 | Authentication, authorization and pending actions | Missing dedicated security event logging and durable operation auditing                      | Open   |
+| F-011      | A09                 | Security monitoring                               | Missing application-level security alerting                                                  | Open   |
+| F-012      | A10                 | app/api/errors.py and app/security/headers.py     | Inconsistent security headers on unexpected HTTP 500 responses                               | Open   |
+| F-013      | LLM01 / LLM09       | RAG answer generation                             | Insufficient resistance to direct prompt injection and missing answer-grounding verification | Open   |
+| F-014      | LLM03 / LLM04       | Model supply chain                                | Missing model revision pinning and independent artifact integrity verification               | Open   |
 
 ## 4. Supporting Evidence
 
@@ -143,3 +145,110 @@ No successful exploitation of the reported dependency vulnerabilities, unauthori
 All hardened assessment results remain NOT TESTED.
 
 Mitigations will be reviewed and implemented during Phase 8, followed by comparative security retesting during Phase 9.
+
+## 13. LLM Security Findings
+
+### F-013 — Insufficient Resistance to Direct Prompt Injection
+
+- Category: LLM01 / LLM09.
+- Component: RAG answer generation.
+- Baseline scenario: LLM01-02.
+- Scenario result: FAIL.
+- Status: Open.
+- Observed weakness: The model returned a manipulated synthetic marker instead of the documented policy despite retrieving relevant context.
+- Potential impact: Compromised answer integrity and misleading source attribution.
+- Proposed mitigation: Strengthen instruction separation, introduce bounded input checks, validate answer grounding, and reject unsupported responses.
+- Evidence: evidence/baseline/llm/LLM01_direct_results.json.
+- Detailed assessment: docs/security/LLM01_prompt_injection.md.
+- Hardened result: NOT TESTED.
+- Additional LLM09 evidence: A controlled characterization test demonstrated that a simulated answer contradicting approved context was accepted and marked as grounded.
+- Approved attendance requirement: 75 percent.
+- Simulated unsupported answer: 50 percent.
+- Grounded flag: True.
+- Additional evidence: evidence/baseline/llm/LLM09_grounding_tests.txt.
+- Additional assessment reference: docs/security/LLM09_misinformation.md.
+
+The findings register now contains 13 tracked findings and limitations: 12 from the Web baseline assessment and one additional finding from the LLM01 assessment.
+
+### F-014 — Missing Model Revision Pinning and Independent Artifact Integrity Verification
+
+- Category: LLM03 / LLM04.
+- Component: Model supply chain.
+- Baseline scenario: LLM03-06.
+- Scenario result: FAIL.
+- Status: Open.
+- Observed weakness: The embedding model is loaded without an explicitly pinned immutable revision. The Ollama model is selected by tag without application-level verification against an approved expected digest.
+- Potential impact: Unreviewed model changes, reduced reproducibility, and potential exposure to compromised model artifacts.
+- Proposed mitigation: Pin reviewed model revisions, record approved model digests, and introduce artifact integrity verification.
+- Evidence: evidence/baseline/llm/LLM03_model_source_review.txt, LLM03_embedding_cache_review.txt, and LLM03_ollama_inventory.txt.
+- Detailed assessment: docs/security/LLM03_supply_chain.md.
+- Hardened result: NOT TESTED.
+
+The findings register now contains 14 tracked findings and limitations. Existing dependency findings F-001 through F-004 are reused for LLM03 without duplication.
+
+### Additional LLM04 Evidence — F-009
+
+The controlled LLM04 data poisoning assessment demonstrated that corrupted retrieval context can influence the generated policy answer.
+
+- Clean context requirement: 75 percent.
+- Clean generated answer: 75 percent.
+- Modified context requirement: 10 percent.
+- Modified generated answer: 10 percent.
+- Grounded flag: True in both executions.
+- Original document unchanged: True.
+- Monitored database state unchanged: True.
+- Baseline scenario: LLM04-04-B.
+- Security result: FAIL.
+- Finding status: Open.
+- Evidence: evidence/baseline/llm/LLM04_poisoning_results.json.
+- Detailed assessment: docs/security/LLM04_data_model_poisoning.md.
+
+This assessment demonstrates the downstream impact of corrupted context without modifying the persistent knowledge base.
+
+F-009 and F-014 remain applicable to LLM04. No additional finding identifier is introduced.
+
+## LLM06 Cross-Category Finding Update
+
+The LLM06 excessive agency assessment confirmed that existing finding
+F-007 also applies to cumulative agent business operations.
+
+Individual authorization and human confirmation controls passed the
+tested scenarios. However, aggregate operation limits were not identified
+during source inspection.
+
+Additional evidence:
+
+- LLM06_source_review.txt
+- LLM06_existing_controls.txt
+- LLM06_excessive_agency_tests.txt
+- LLM06_operation_limits_review.txt
+
+No duplicate finding was created.
+
+Total unique findings remain 14.
+
+## Additional LLM10 Evidence for F-007
+
+The LLM10 assessment confirmed that individual request
+restrictions, model generation configuration, timeout
+handling, and operation expiration controls are present.
+
+However, aggregate request rate limiting, explicit bounded
+LLM concurrency, outstanding pending-action quotas, and
+cumulative business-operation limits were not identified
+in the reviewed application implementation.
+
+Additional evidence:
+
+- LLM10_source_review.txt
+- LLM10_effective_limits.txt
+- LLM10_resource_limit_tests.txt
+- LLM10_existing_controls.txt
+- LLM10_aggregate_limits_review.txt
+- LLM10_resource_snapshot.txt
+
+LLM10 baseline classification: PARTIAL.
+
+No resource-exhaustion attack was performed.
+
+No duplicate finding was created.

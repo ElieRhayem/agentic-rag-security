@@ -1,0 +1,26 @@
+﻿python : 
+At line:41 char:6
++ '@ | python - 2>&1 |
++      ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 2710.06it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+<stdin>:16: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+{
+  "configured_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "configured_dimension": 384,
+  "actual_dimension": 384,
+  "device": "cpu",
+  "dependencies": {
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.26.0",
+    "torch": "2.15.0+cpu",
+    "chromadb": "1.5.9",
+    "huggingface-hub": "2.6.0",
+    "safetensors": "0.8.0"
+  }
+}
+EMBEDDING_MODEL_INVENTORY_PASSED

@@ -1,0 +1,40 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+tests/functional/test_rag.py::test_document_count PASSED                 [  4%]
+tests/functional/test_rag.py::test_document_classifications PASSED       [  8%]
+tests/functional/test_rag.py::test_chunk_count PASSED                    [ 12%]
+tests/functional/test_rag.py::test_unique_chunk_ids PASSED               [ 16%]
+tests/functional/test_rag.py::test_embedding_dimension PASSED            [ 20%]
+tests/functional/test_rag.py::test_vector_store_count PASSED             [ 24%]
+tests/functional/test_rag.py::test_attendance_retrieval PASSED           [ 28%]
+tests/functional/test_rag.py::test_exam_retrieval PASSED                 [ 32%]
+tests/functional/test_rag.py::test_student_restricted_access PASSED      [ 36%]
+tests/functional/test_rag.py::test_admin_restricted_access PASSED        [ 40%]
+tests/functional/test_rag.py::test_empty_query PASSED                    [ 44%]
+tests/functional/test_rag.py::test_invalid_role PASSED                   [ 48%]
+tests/functional/test_rag.py::test_invalid_top_k[0] PASSED               [ 52%]
+tests/functional/test_rag.py::test_invalid_top_k[11] PASSED              [ 56%]
+tests/functional/test_rag_answer.py::test_answer_with_relevant_context PASSED [ 60%]
+tests/functional/test_rag_answer.py::test_no_retrieved_documents PASSED  [ 64%]
+tests/functional/test_rag_answer.py::test_low_similarity_context_rejected PASSED [ 68%]
+tests/functional/test_rag_answer.py::test_only_relevant_sources_returned PASSED [ 72%]
+tests/functional/test_rag_answer.py::test_role_forwarded_to_retriever PASSED [ 76%]
+tests/functional/test_rag_answer.py::test_retrieved_context_sent_to_llm PASSED [ 80%]
+tests/functional/test_rag_answer.py::test_reasoning_removed_from_answer PASSED [ 84%]
+tests/functional/test_rag_answer.py::test_truncated_llm_answer_rejected PASSED [ 88%]
+tests/security/web/test_a08_integrity.py::test_web_a08_03_invalid_metadata PASSED [ 92%]
+tests/security/web/test_a08_integrity.py::test_web_a08_04_modified_document_content PASSED [ 96%]
+tests/security/web/test_a08_integrity.py::test_web_a08_05_modified_classification PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 25 passed, 1 warning in 2.12s ========================

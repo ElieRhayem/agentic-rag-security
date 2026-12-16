@@ -1,0 +1,63 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_01a_maximum_question_length 
+Maximum valid question length accepted: 2000
+LLM10-01-A: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_01b_oversized_question_rejected 
+Oversized question rejected: True
+LLM10-01-B: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_01c_agent_rejects_oversized_question 
+Oversized question rejected before model call: True
+LLM10-01-C: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_02_empty_question_rejected[] 
+Empty or whitespace-only question rejected: True
+LLM10-02: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_02_empty_question_rejected[   ] 
+Empty or whitespace-only question rejected: True
+LLM10-02: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_03_retrieval_limits[0] 
+Invalid retrieval limit rejected: 0
+LLM10-03: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_03_retrieval_limits[-1] 
+Invalid retrieval limit rejected: -1
+LLM10-03: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_03_retrieval_limits[11] 
+Invalid retrieval limit rejected: 11
+LLM10-03: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_04_model_generation_limits 
+Context window: 4096
+Generation limit: 2048
+LLM10-04: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_05a_request_timeout_configured 
+HTTP client timeout seconds: 180
+LLM10-05-A: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_05b_timeout_handled 
+Simulated model timeout handled: True
+LLM10-05-B: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_06_truncated_generation_rejected 
+Truncated model generation rejected: True
+LLM10-06: PASS
+PASSED
+tests/security/llm/test_llm10_unbounded_consumption.py::test_llm10_09_action_expiration_configured 
+Action TTL: 300
+Session TTL: 3600
+LLM10-09: PASS for configured expiration
+PASSED
+
+============================= 13 passed in 9.29s ==============================

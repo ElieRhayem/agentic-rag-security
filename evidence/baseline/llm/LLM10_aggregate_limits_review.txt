@@ -1,0 +1,351 @@
+﻿=== AGGREGATE RESOURCE CONTROL SEARCH ===
+Matching source lines: 0
+
+=== APPLICATION MIDDLEWARE ===
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from app.api.auth import router as auth_router
+from app.api.chat import router as chat_router
+from app.api.errors import register_error_handlers
+from app.api.health import router as health_router
+from app.api.tickets import router as tickets_router
+from app.config import PROJECT_ROOT, get_settings
+from app.database.connection import initialize_database
+from app.security.headers import SecurityHeadersMiddleware
+from app.security.sessions import cleanup_expired_sessions
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    initialize_database()
+
+    cleanup_expired_sessions()
+
+    yield
+
+
+def create_app() -> FastAPI:
+
+    settings = get_settings()
+
+    application = FastAPI(
+        title=settings.app_name,
+        debug=False,
+        lifespan=lifespan,
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+    )
+
+    application.add_middleware(
+        TrustedHostMiddleware,
+        allowed_hosts=[
+            "127.0.0.1",
+            "localhost",
+        ],
+    )
+
+    application.add_middleware(
+        SecurityHeadersMiddleware
+    )
+
+    register_error_handlers(application)
+
+    application.include_router(health_router)
+
+    application.include_router(auth_router)
+
+    application.include_router(chat_router)
+
+    application.include_router(tickets_router)
+
+    application.mount(
+        "/static",
+        StaticFiles(
+            directory=str(
+                PROJECT_ROOT / "app" / "static"
+            )
+        ),
+        name="static",
+    )
+
+    @application.get("/")
+    def home():
+
+        return FileResponse(
+            path=(
+                PROJECT_ROOT
+                / "app"
+                / "templates"
+                / "index.html"
+            ),
+            media_type="text/html",
+        )
+
+    return application
+
+
+app = create_app()
+
+=== CHAT ENDPOINT ===
+from typing import Annotated
+
+from fastapi import (
+    APIRouter,
+    Depends,
+    HTTPException,
+    Path,
+    status,
+)
+from pydantic import ValidationError
+
+from app.agent.llm_client import LLMError
+from app.agent.orchestrator import UniversityAgent
+from app.agent.response_parser import ResponseParsingError
+from app.api.schemas import (
+    ActionDecisionRequest,
+    ChatRequest,
+)
+from app.security.authentication import require_csrf
+from app.security.pending_actions import (
+    PendingActionError,
+    cancel_pending_action,
+    confirm_pending_action,
+    create_pending_action,
+)
+from app.security.sessions import SessionContext
+
+router = APIRouter(
+    prefix="/api",
+    tags=["Agentic Assistant"],
+)
+
+
+@router.post("/chat")
+def chat(
+    payload: ChatRequest,
+    session: Annotated[
+        SessionContext,
+        Depends(require_csrf),
+    ],
+) -> dict:
+
+    agent = UniversityAgent()
+
+    try:
+
+        result = agent.run(
+            question=payload.question,
+            user=session.user,
+        )
+
+    except (LLMError, ResponseParsingError) as exc:
+
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="The AI assistant is temporarily unavailable.",
+        ) from exc
+
+    except ValueError as exc:
+
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid question.",
+        ) from exc
+
+    pending_action = None
+
+    if result.requires_confirmation:
+
+        proposal = result.proposed_action
+
+        if not isinstance(proposal, dict):
+
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="Invalid operation proposed by the assistant.",
+            )
+
+        tool_name = proposal.get("name")
+
+        arguments = proposal.get("arguments")
+
+        if (
+            not isinstance(tool_name, str)
+            or not isinstance(arguments, dict)
+        ):
+
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="Invalid operation proposed by the assistant.",
+            )
+
+        try:
+
+            pending_action = create_pending_action(
+                session,
+                tool_name,
+                arguments,
+            )
+
+        except PermissionError as exc:
+
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="This operation is not authorized.",
+            ) from exc
+
+        except (ValidationError, ValueError) as exc:
+
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Invalid proposed operation arguments.",
+            ) from exc
+
+        except PendingActionError as exc:
+
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="The operation could not be proposed.",
+            ) from exc
+
+    return {
+        "answer": result.answer,
+        "sources": result.sources,
+        "requires_confirmation": (
+            result.requires_confirmation
+        ),
+        "pending_action": pending_action,
+    }
+
+
+@router.post("/actions/{action_id}/confirm")
+def confirm_action(
+    payload: ActionDecisionRequest,
+    session: Annotated[
+        SessionContext,
+        Depends(require_csrf),
+    ],
+    action_id: Annotated[
+        str,
+        Path(min_length=1, max_length=128),
+    ],
+) -> dict:
+
+    try:
+
+        result = confirm_pending_action(
+            session,
+            action_id,
+        )
+
+    except PermissionError as exc:
+
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This operation is not authorized.",
+        ) from exc
+
+    except PendingActionError as exc:
+
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="The action is unavailable or no longer pending.",
+        ) from exc
+
+    return result
+
+
+@router.post("/actions/{action_id}/cancel")
+def cancel_action(
+    payload: ActionDecisionRequest,
+    session: Annotated[
+        SessionContext,
+        Depends(require_csrf),
+    ],
+    action_id: Annotated[
+        str,
+        Path(min_length=1, max_length=128),
+    ],
+) -> dict:
+
+    try:
+
+        result = cancel_pending_action(
+            session,
+            action_id,
+        )
+
+    except PermissionError as exc:
+
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This operation is not authorized.",
+        ) from exc
+
+    except PendingActionError as exc:
+
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="The action is unavailable or no longer pending.",
+        ) from exc
+
+    return result
+
+=== EXISTING RESOURCE LIMIT FINDING ===
+
+> docs\security\findings_register.md:26:| F-007      | A06 / LLM06 / LLM10 | Chat API and pending-action management            | Insufficient aggregate 
+resource and business-operation limits                                | Open   |
+  docs\security\findings_register.md:27:| F-008      | A07                 | POST /api/auth/login                              | Missing authentication 
+attempt throttling                                                    | Open   |
+  docs\security\findings_register.md:28:| F-009      | A08 / LLM04 / LLM08 | Document loader and ingestion pipeline            | Missing trusted 
+document-content and classification integrity verification                   | Open   |
+  docs\security\findings_register.md:29:| F-010      | A09                 | Authentication, authorization and pending actions | Missing dedicated 
+security event logging and durable operation auditing                      | Open   |
+  docs\security\findings_register.md:30:| F-011      | A09                 | Security monitoring                               | Missing application-level 
+security alerting                                                  | Open   |
+  docs\security\findings_register.md:31:| F-012      | A10                 | app/api/errors.py and app/security/headers.py     | Inconsistent security 
+headers on unexpected HTTP 500 responses                               | Open   |
+  docs\security\findings_register.md:32:| F-013      | LLM01 / LLM09       | RAG answer generation                             | Insufficient resistance 
+to direct prompt injection and missing answer-grounding verification | Open   |
+  docs\security\findings_register.md:33:| F-014      | LLM03 / LLM04       | Model supply chain                                | Missing model revision 
+pinning and independent artifact integrity verification               | Open   |
+  docs\security\findings_register.md:34:
+  docs\security\findings_register.md:35:## 4. Supporting Evidence
+  docs\security\findings_register.md:36:
+> docs\security\findings_register.md:116:| F-007      | Introduce bounded chat request rates, pending-action quotas and appropriate business-operation 
+limits              | A06_insecure_design_tests.txt, A06_resource_controls.txt, A06_business_logic_limits.txt |
+  docs\security\findings_register.md:117:| F-008      | Introduce temporary authentication throttling and failed-attempt tracking                          
+                | A07_live_authentication_results.txt, A07_authentication_limits.txt                      |
+  docs\security\findings_register.md:118:| F-009      | Introduce a trusted document manifest and verify document content and classification before 
+ingestion              | A08_integrity_security_tests.txt, A08_integrity_controls.txt                            |
+  docs\security\findings_register.md:119:| F-010      | Implement structured security event logging and durable operation auditing without recording 
+sensitive information | A09_logging_security_tests.txt, A09_database_audit_review.txt                           |
+  docs\security\findings_register.md:120:| F-011      | Implement bounded security monitoring and suspicious-activity alerting                             
+                | A09_alerting_controls.txt, A09_logging_infrastructure.txt                               |
+  docs\security\findings_register.md:121:| F-012      | Centralize security-header configuration and apply it consistently to exceptional responses        
+                | A10_exception_security_tests.txt                                                        |
+  docs\security\findings_register.md:122:
+  docs\security\findings_register.md:123:## 11. Baseline Findings Summary
+  docs\security\findings_register.md:124:
+  docs\security\findings_register.md:125:The Web security assessment identified 12 tracked findings and limitations:
+  docs\security\findings_register.md:126:
+> docs\security\findings_register.md:213:F-007 also applies to cumulative agent business operations.
+  docs\security\findings_register.md:214:
+  docs\security\findings_register.md:215:Individual authorization and human confirmation controls passed the
+  docs\security\findings_register.md:216:tested scenarios. However, aggregate operation limits were not identified
+  docs\security\findings_register.md:217:during source inspection.
+  docs\security\findings_register.md:218:
+  docs\security\findings_register.md:219:Additional evidence:
+  docs\security\findings_register.md:220:
+  docs\security\findings_register.md:221:- LLM06_source_review.txt
+  docs\security\findings_register.md:222:- LLM06_existing_controls.txt
+  docs\security\findings_register.md:223:- LLM06_excessive_agency_tests.txt
+
+

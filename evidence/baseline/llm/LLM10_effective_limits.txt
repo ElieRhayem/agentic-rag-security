@@ -1,0 +1,9 @@
+﻿=== EFFECTIVE RESOURCE CONFIGURATION ===
+Model: qwen3:4b
+Timeout seconds: 180
+Context window: 4096
+Maximum generated tokens: 2048
+Keep alive: 10m
+Thinking enabled: False
+Session TTL seconds: 3600
+Action TTL seconds: 300

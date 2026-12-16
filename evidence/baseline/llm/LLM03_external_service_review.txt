@@ -1,0 +1,15 @@
+﻿=== LOCAL OLLAMA API ===
+{
+    "version":  "0.40.21"
+}
+
+=== OLLAMA LISTENING ADDRESS ===
+
+LocalAddress LocalPort  State
+------------ ---------  -----
+127.0.0.1        11434 Listen
+
+=== EXTERNAL PROVIDER SOURCE SEARCH ===
+                             
+
+

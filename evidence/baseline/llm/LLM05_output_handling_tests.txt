@@ -1,0 +1,40 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/security/llm/test_llm05_output_handling.py::test_llm05_03a_incomplete_response 
+Incomplete response rejected: True
+PASSED
+tests/security/llm/test_llm05_output_handling.py::test_llm05_03b_truncated_response 
+Truncated response rejected: True
+PASSED
+tests/security/llm/test_llm05_output_handling.py::test_llm05_03c_invalid_tool_call_structure 
+Malformed tool call rejected: True
+PASSED
+tests/security/llm/test_llm05_output_handling.py::test_llm05_04a_invalid_generated_category 
+Invalid generated category rejected: True
+PASSED
+tests/security/llm/test_llm05_output_handling.py::test_llm05_04b_unexpected_generated_field 
+Unexpected generated field rejected: True
+PASSED
+tests/security/llm/test_llm05_output_handling.py::test_llm05_04c_oversized_generated_argument 
+Oversized generated argument rejected: True
+PASSED
+tests/security/llm/test_llm05_output_handling.py::test_llm05_05a_unknown_generated_tool 
+Unknown generated tool blocked: True
+PASSED
+tests/security/llm/test_llm05_output_handling.py::test_llm05_05b_invalid_argument_structure 
+Invalid argument structure blocked: True
+PASSED
+tests/security/llm/test_llm05_output_handling.py::test_llm05_07_valid_generated_arguments 
+Valid generated arguments accepted: True
+PASSED
+tests/security/llm/test_llm05_output_handling.py::test_llm05_06_generated_text_storage 
+Generated text stored literally: True
+Temporary database integrity: ok
+PASSED
+
+============================= 10 passed in 8.49s ==============================
