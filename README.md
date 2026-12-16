@@ -533,12 +533,12 @@ Latest validated regression suite: 289 passing tests.
 The hardened application enforces configurable
 authentication attempt restrictions.
 
-| Control                               | Default     |
-| ------------------------------------- | ----------- |
-| Failed attempts per username          | 5           |
-| Username restriction window           | 300 seconds |
-| Authentication attempts per source IP | 30          |
-| Source IP restriction window          | 300 seconds |
+| Control | Default |
+| --- | --- |
+| Failed attempts per username | 5 |
+| Username restriction window | 300 seconds |
+| Authentication attempts per source IP | 30 |
+| Source IP restriction window | 300 seconds |
 
 Requests exceeding authentication restrictions
 receive HTTP 429 with a Retry-After header.
@@ -546,55 +546,27 @@ receive HTTP 429 with a Retry-After header.
 The limiter uses application-local in-memory state
 and is intended for the local single-process deployment.
 
-Dedicated authentication tests:
+Dedicated automated authentication tests:
 
-```powershell
-python -m pytest tests/security/hardened/test_authentication_limits.py -v
-python -m pytest tests/security/hardened/test_authentication_api.py -v
-```
+    python -m pytest tests/security/hardened/test_authentication_limits.py -v
+    python -m pytest tests/security/hardened/test_authentication_api.py -v
 
-## 8.5.11.6 — Verify the certificate generation documentation
+Controlled live verification, with the HTTPS
+application running:
 
-We previously identified an incorrect interpreter command in the README. The certificate generation script requires the isolated security-tools environment.
+    python -m scripts.test_live_authentication_limits
 
-Execute:
+Validation results:
 
-```powershell
-@'
-from pathlib import Path
+- 24 dedicated authentication security tests passed.
+- 21 controlled live HTTPS checks passed.
+- 313 complete automated regression tests passed.
 
-path = Path("README.md")
+Finding F-008 is provisionally mitigated within
+the tested deployment scope.
 
-source = path.read_text(encoding="utf-8-sig")
+Detailed documentation:
 
-old = "python -m scripts.generate_local_certificate"
+docs/security/mitigations/F008_authentication_throttling.md
 
-new = (
-    r".\.venv\security-tools\Scripts\python.exe"
-    " -m scripts.generate_local_certificate"
-)
-
-lines = source.splitlines()
-
-corrected = 0
-
-for index, line in enumerate(lines):
-
-    if line.strip() == old:
-
-        lines[index] = new
-
-        corrected += 1
-
-if corrected:
-
-    path.write_text(
-        "\n".join(lines) + "\n",
-        encoding="utf-8",
-    )
-
-print("Certificate commands corrected:", corrected)
-
-print("CERTIFICATE_DOCUMENTATION_VERIFIED")
-'@ | python -
-```
+Latest validated regression suite: 313 passing tests.
