@@ -5,6 +5,9 @@ import chromadb
 
 from app.rag.chunker import Chunk
 from app.rag.embeddings import embed_texts
+from app.security.knowledge_integrity import (
+    verify_ingestion_chunks,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 VECTOR_STORE_DIR = PROJECT_ROOT / "data" / "vector_store"
@@ -44,6 +47,9 @@ def store_chunks(chunks: list[Chunk]) -> int:
 
     if not chunks:
         raise ValueError("No chunks to store.")
+
+    # TRUSTED_INGESTION_CHECK
+    verify_ingestion_chunks(chunks)
 
     collection = get_collection()
 

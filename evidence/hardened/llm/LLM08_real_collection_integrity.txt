@@ -1,0 +1,9 @@
+﻿[PASS] Complete trusted collection inventory
+[PASS] All stored chunk contents verified
+[PASS] All stored chunk metadata verified
+[PASS] Stored classifications verified
+
+Verified stored chunks: 26
+Public chunks: 21
+Restricted chunks: 5
+REAL_VECTOR_COLLECTION_INTEGRITY_PASSED

@@ -1,0 +1,19 @@
+﻿[PASS] Modified document content rejected
+[PASS] Modified document classification rejected
+[PASS] Unexpected document rejected
+[PASS] Missing document rejected
+[PASS] Modified trusted manifest rejected
+[PASS] Missing trusted manifest rejected
+[PASS] Modified parsed document rejected
+[PASS] Incomplete ingestion collection rejected
+[PASS] Duplicate ingestion chunk rejected
+[PASS] Modified retrieved chunk rejected
+[PASS] Unknown chunk identifier rejected
+[PASS] Restricted chunk rejected for student
+[PASS] Forged public classification rejected
+[PASS] Original manifest unchanged
+[PASS] Original documents unchanged
+
+Successful rejection checks: 13
+Total successful checks: 15
+KNOWLEDGE_INTEGRITY_NEGATIVE_TESTS_PASSED

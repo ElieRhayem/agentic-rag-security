@@ -182,3 +182,24 @@ docs/security/mitigations/F008_authentication_throttling.md
 Consolidated Phase 9 retest: Pending.
 
 Next mitigation: Phase 8.6 - Knowledge-base integrity.
+
+## Step 8.6 — Knowledge-Base Integrity: Implementation Completed
+
+Finding F-009 has been addressed through a trusted SHA-256 knowledge manifest, document integrity verification, ingestion protection, retrieval integrity verification and controlled API error handling.
+
+Validation results:
+
+- 23/23 document and ingestion integrity tests passed.
+- 20/20 retrieval integrity tests passed.
+- 6/6 API integrity tests passed.
+- 12/12 controlled tampering checks passed.
+- 362/362 complete regression tests passed.
+- Original knowledge documents and manifest integrity preserved.
+
+Implementation status: Completed.
+
+Mitigation status: Mitigated within the tested scope, with residual limitations documented.
+
+Final comparative retesting remains scheduled for Phase 9.
+
+Detailed documentation: `docs/security/mitigations/F009_knowledge_integrity.md`.

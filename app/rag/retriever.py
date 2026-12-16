@@ -2,6 +2,10 @@ from dataclasses import dataclass
 
 from app.rag.embeddings import embed_query
 from app.rag.vector_store import get_collection
+from app.security.knowledge_integrity import (
+    load_trusted_manifest,
+    verify_retrieved_chunk,
+)
 
 
 @dataclass(frozen=True)
@@ -26,6 +30,9 @@ def retrieve(
 
     if role not in {"student", "admin"}:
         raise ValueError("Invalid user role.")
+
+    # TRUSTED_MANIFEST_CHECK
+    load_trusted_manifest()
 
     collection = get_collection()
 
@@ -59,6 +66,14 @@ def retrieve(
         results["metadatas"][0],
         results["distances"][0],
     ):
+
+        # RETRIEVED_CHUNK_INTEGRITY_CHECK
+        verify_retrieved_chunk(
+            chunk_id=chunk_id,
+            text=text,
+            metadata=metadata,
+            role=role,
+        )
 
         retrieved_chunks.append(
             RetrievalResult(

@@ -18,6 +18,7 @@ from app.api.schemas import (
     ChatRequest,
 )
 from app.security.authentication import require_csrf
+from app.security.knowledge_integrity import KnowledgeIntegrityError
 from app.security.pending_actions import (
     PendingActionError,
     cancel_pending_action,
@@ -54,6 +55,13 @@ def chat(
                 question=payload.question,
                 user=session.user,
             )
+
+        except KnowledgeIntegrityError as exc:
+
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="The knowledge service is temporarily unavailable.",
+            ) from exc
 
         except (LLMError, ResponseParsingError) as exc:
 

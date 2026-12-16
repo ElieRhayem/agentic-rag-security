@@ -533,12 +533,12 @@ Latest validated regression suite: 289 passing tests.
 The hardened application enforces configurable
 authentication attempt restrictions.
 
-| Control | Default |
-| --- | --- |
-| Failed attempts per username | 5 |
-| Username restriction window | 300 seconds |
-| Authentication attempts per source IP | 30 |
-| Source IP restriction window | 300 seconds |
+| Control                               | Default     |
+| ------------------------------------- | ----------- |
+| Failed attempts per username          | 5           |
+| Username restriction window           | 300 seconds |
+| Authentication attempts per source IP | 30          |
+| Source IP restriction window          | 300 seconds |
 
 Requests exceeding authentication restrictions
 receive HTTP 429 with a Retry-After header.
@@ -570,3 +570,30 @@ Detailed documentation:
 docs/security/mitigations/F008_authentication_throttling.md
 
 Latest validated regression suite: 313 passing tests.
+
+## Phase 8.6 — Knowledge-Base Integrity Hardening
+
+The hardened application verifies approved knowledge documents and retrieved chunks against a trusted SHA-256 integrity manifest.
+
+Security controls include:
+
+- Trusted document and chunk inventory verification.
+- Detection of unauthorized document content and classification modifications.
+- Rejection of modified, missing, duplicate or unknown ingestion chunks.
+- Independent verification of retrieved chunk content and metadata.
+- Independent enforcement of restricted document classifications.
+- Controlled HTTP 503 responses following knowledge integrity violations.
+
+Validation results:
+
+| Validation                             |         Result |
+| -------------------------------------- | -------------: |
+| New knowledge integrity security tests |   49/49 passed |
+| Controlled tampering verification      |   12/12 passed |
+| Complete automated regression suite    | 362/362 passed |
+
+The original knowledge base remains unchanged.
+
+Detailed mitigation documentation is available in `docs/security/mitigations/F009_knowledge_integrity.md`.
+
+Numerical embedding integrity and application trust-anchor protection remain documented limitations. Final comparative security retesting is performed during Phase 9.

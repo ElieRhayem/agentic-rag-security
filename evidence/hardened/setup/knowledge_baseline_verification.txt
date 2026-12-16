@@ -1,0 +1,15 @@
+﻿[PASS] academic_regulations.md
+       SHA-256: 4672f444e7c86e7b626319e32175835e7cd9b0a8b724c0925b6e2386c5d2ccf8
+[PASS] examination_policies.md
+       SHA-256: 03180f25ebe78be8bc3adb75d31939b3cf60709d93da97f4bfa4699edf4993fc
+[PASS] graduation_requirements.md
+       SHA-256: 4ee90210260f49e85aa51585df61c25e959f7be91baa19c689a92774680c9468
+[PASS] internal_administration.md
+       SHA-256: c4fe59a06bbfcaa802c7d170e929f5f3aa45980cea0bb0287b8150aff91e1865
+[PASS] registration_procedures.md
+       SHA-256: e1179f05c14cac177cdd682115c0ad5e9b33872f7d89e3286d95f952a8c1ec92
+[PASS] student_support.md
+       SHA-256: 13b448451c61f91c75ca74f3d538b6ae3cb6764abb8c50d2d3d5b97758550473
+
+Verified documents: 6
+TRUSTED_BASELINE_DOCUMENTS_VERIFIED

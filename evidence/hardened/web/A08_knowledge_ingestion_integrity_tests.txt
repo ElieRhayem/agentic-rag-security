@@ -1,0 +1,32 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 23 items
+
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_trusted_manifest_accepted PASSED [  4%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_manifest_rejected PASSED [  8%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_missing_manifest_rejected PASSED [ 13%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_trusted_document_directory_accepted PASSED [ 17%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_document_content_rejected PASSED [ 21%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_document_classification_rejected PASSED [ 26%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_missing_document_rejected PASSED [ 30%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_unknown_document_rejected PASSED [ 34%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_trusted_loaded_documents_accepted PASSED [ 39%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_loaded_content_rejected PASSED [ 43%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_loaded_metadata_rejected[document_id-DOC-SYNTHETIC] PASSED [ 47%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_loaded_metadata_rejected[classification-restricted] PASSED [ 52%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_loaded_metadata_rejected[version-999.0] PASSED [ 56%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_missing_loaded_document_rejected PASSED [ 60%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_duplicate_loaded_document_rejected PASSED [ 65%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_trusted_ingestion_chunks_accepted PASSED [ 69%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_untrusted_ingestion_prevents_storage[modified_content] PASSED [ 73%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_untrusted_ingestion_prevents_storage[modified_metadata] PASSED [ 78%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_untrusted_ingestion_prevents_storage[unknown_identifier] PASSED [ 82%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_untrusted_ingestion_prevents_storage[missing_chunk] PASSED [ 86%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_untrusted_ingestion_prevents_storage[duplicate_chunk] PASSED [ 91%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_trusted_ingestion_reaches_storage PASSED [ 95%]
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_ingestion_script_rejects_untrusted_directory PASSED [100%]
+
+============================= 23 passed in 9.57s ==============================

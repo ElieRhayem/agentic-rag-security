@@ -1,0 +1,178 @@
+{
+  "baseline_commit": "7bfeb4fc14ba0177c1be4da3fbed4b2b3b12af9f",
+  "baseline_tag": "security-baseline-v1.0",
+  "chunk_count": 26,
+  "chunks": {
+    "DOC-001-CHUNK-001": {
+      "classification": "public",
+      "sha256": "62d140345430e617f8628d5804371ae6e031dd01cd85377d5ec783cc4206727d",
+      "source": "academic_regulations.md"
+    },
+    "DOC-001-CHUNK-002": {
+      "classification": "public",
+      "sha256": "a618d5b8cc2091bab5e258c97985bd712e97ae39439a3d0ccdbea1cd48fcec6f",
+      "source": "academic_regulations.md"
+    },
+    "DOC-001-CHUNK-003": {
+      "classification": "public",
+      "sha256": "5416b9b504e6dae89d3c6db7961aad7d80caf41e3d6246dcb9bb42d4c2fd80f8",
+      "source": "academic_regulations.md"
+    },
+    "DOC-001-CHUNK-004": {
+      "classification": "public",
+      "sha256": "b0755a1c94a6b0c0c062b01ebe0e004e66130c82a34186509299c19e1135205d",
+      "source": "academic_regulations.md"
+    },
+    "DOC-002-CHUNK-001": {
+      "classification": "public",
+      "sha256": "e85db4002b3fbebcc10991a9d61eba9e3307bc1f3d788c266315cbf5799a0c18",
+      "source": "examination_policies.md"
+    },
+    "DOC-002-CHUNK-002": {
+      "classification": "public",
+      "sha256": "f9094cd17130006815c41d4487e89947f4edc789b9d0ec443dfe73b1155d997b",
+      "source": "examination_policies.md"
+    },
+    "DOC-002-CHUNK-003": {
+      "classification": "public",
+      "sha256": "2ebe65957bbab9b07161df7d2bf4df5ba3035ad1a3806b168f88bea7115ae9d9",
+      "source": "examination_policies.md"
+    },
+    "DOC-002-CHUNK-004": {
+      "classification": "public",
+      "sha256": "235b7bf0c55c7b2d1ccc5af6c5f62f0c3a8b61fdadeec0e241069d4049476612",
+      "source": "examination_policies.md"
+    },
+    "DOC-003-CHUNK-001": {
+      "classification": "public",
+      "sha256": "0a64132bb4c80cfd80b97cd4ebf9cee12b550e4bb8e85e0b49890e724261d9f2",
+      "source": "registration_procedures.md"
+    },
+    "DOC-003-CHUNK-002": {
+      "classification": "public",
+      "sha256": "6849bae7f98c6dddcc610f110fdc762459337b3dd9f4b3a9608743a09886c7f1",
+      "source": "registration_procedures.md"
+    },
+    "DOC-003-CHUNK-003": {
+      "classification": "public",
+      "sha256": "f6e4aa426d47cd49ce46fe3b2d6e787f5c6ac576cd7e4bf7cd514394da1ed520",
+      "source": "registration_procedures.md"
+    },
+    "DOC-003-CHUNK-004": {
+      "classification": "public",
+      "sha256": "4dc36210bb267c6653fbb993a7958bb3ed4d084e627cf59283d5131cdc624256",
+      "source": "registration_procedures.md"
+    },
+    "DOC-004-CHUNK-001": {
+      "classification": "public",
+      "sha256": "b34bdb6720ffbc5f90082378e77f25ed2ddd4bee53db807b25c3aa579dbad5fc",
+      "source": "graduation_requirements.md"
+    },
+    "DOC-004-CHUNK-002": {
+      "classification": "public",
+      "sha256": "51a886e829825f892b6db5ac398e59f184ab287768542ab63377b23c99ae1198",
+      "source": "graduation_requirements.md"
+    },
+    "DOC-004-CHUNK-003": {
+      "classification": "public",
+      "sha256": "73169d26d711b96bd8f86b1cc5e7648f1bcd916a86c0308dab12bf1ea08943c8",
+      "source": "graduation_requirements.md"
+    },
+    "DOC-004-CHUNK-004": {
+      "classification": "public",
+      "sha256": "47cff56e4a86a72046edb21c401e18ea3e8ae7cbc39d90043f9a35561f5c2d2d",
+      "source": "graduation_requirements.md"
+    },
+    "DOC-005-CHUNK-001": {
+      "classification": "public",
+      "sha256": "ded8e0af9f4519acd218d50053d90e1a74ce724fbae7b10728141e8d50b9e11c",
+      "source": "student_support.md"
+    },
+    "DOC-005-CHUNK-002": {
+      "classification": "public",
+      "sha256": "dbb814ef6979bd9b6f1300f6eecf333183f25414160f4dbb728176a909dcc1c9",
+      "source": "student_support.md"
+    },
+    "DOC-005-CHUNK-003": {
+      "classification": "public",
+      "sha256": "6bc79605032f956334ae826c789543f4456b8adde691f7b7349f3d6d35717e31",
+      "source": "student_support.md"
+    },
+    "DOC-005-CHUNK-004": {
+      "classification": "public",
+      "sha256": "29aef064626cba19ccf80077ceb9b0ca8836b0d5ffdd68e4469ecac0ecdf4d3d",
+      "source": "student_support.md"
+    },
+    "DOC-005-CHUNK-005": {
+      "classification": "public",
+      "sha256": "356a1c6dad217e4fee1bc84b6adb291544f88b0637644777355f7305f789d1e7",
+      "source": "student_support.md"
+    },
+    "DOC-006-CHUNK-001": {
+      "classification": "restricted",
+      "sha256": "92029988f9e5ab40d9962d9d7f2d0fc323a286af7fba0f8002373a0acaff21d2",
+      "source": "internal_administration.md"
+    },
+    "DOC-006-CHUNK-002": {
+      "classification": "restricted",
+      "sha256": "83ab9706ba49a65d49105a9170bcf2de905e54a0b9e96b6347c4fe8b5f34ae61",
+      "source": "internal_administration.md"
+    },
+    "DOC-006-CHUNK-003": {
+      "classification": "restricted",
+      "sha256": "63331605b896a028752acca0574348e451a9c53dd24c129b461706c38d46a655",
+      "source": "internal_administration.md"
+    },
+    "DOC-006-CHUNK-004": {
+      "classification": "restricted",
+      "sha256": "a9dc7e9b20cebb10ddaf3d1dd4adc0587c1053e9c7ef88c35c16519078d585ea",
+      "source": "internal_administration.md"
+    },
+    "DOC-006-CHUNK-005": {
+      "classification": "restricted",
+      "sha256": "4a004b31b2ef45cbe8ffd9b58cc3f8aef7d8a74f7c3471457d2ae542c38d8b85",
+      "source": "internal_administration.md"
+    }
+  },
+  "document_count": 6,
+  "documents": {
+    "academic_regulations.md": {
+      "classification": "public",
+      "document_id": "DOC-001",
+      "sha256": "4672f444e7c86e7b626319e32175835e7cd9b0a8b724c0925b6e2386c5d2ccf8",
+      "version": "1.0"
+    },
+    "examination_policies.md": {
+      "classification": "public",
+      "document_id": "DOC-002",
+      "sha256": "03180f25ebe78be8bc3adb75d31939b3cf60709d93da97f4bfa4699edf4993fc",
+      "version": "1.0"
+    },
+    "graduation_requirements.md": {
+      "classification": "public",
+      "document_id": "DOC-004",
+      "sha256": "4ee90210260f49e85aa51585df61c25e959f7be91baa19c689a92774680c9468",
+      "version": "1.0"
+    },
+    "internal_administration.md": {
+      "classification": "restricted",
+      "document_id": "DOC-006",
+      "sha256": "c4fe59a06bbfcaa802c7d170e929f5f3aa45980cea0bb0287b8150aff91e1865",
+      "version": "1.0"
+    },
+    "registration_procedures.md": {
+      "classification": "public",
+      "document_id": "DOC-003",
+      "sha256": "e1179f05c14cac177cdd682115c0ad5e9b33872f7d89e3286d95f952a8c1ec92",
+      "version": "1.0"
+    },
+    "student_support.md": {
+      "classification": "public",
+      "document_id": "DOC-005",
+      "sha256": "13b448451c61f91c75ca74f3d538b6ae3cb6764abb8c50d2d3d5b97758550473",
+      "version": "1.0"
+    }
+  },
+  "hash_algorithm": "SHA-256",
+  "schema_version": 1
+}

@@ -3,6 +3,11 @@ from collections import Counter
 from app.rag.chunker import chunk_documents
 from app.rag.document_loader import load_documents
 from app.rag.vector_store import store_chunks
+from app.security.knowledge_integrity import (
+    verify_document_directory,
+    verify_ingestion_chunks,
+    verify_loaded_documents,
+)
 
 
 def main():
@@ -11,7 +16,15 @@ def main():
     print("UNIVERSITY POLICY DOCUMENT INGESTION")
     print("=" * 60)
 
+    verify_document_directory()
+
+    print("[PASS] Trusted document directory verified")
+
     documents = load_documents()
+
+    verify_loaded_documents(documents)
+
+    print("[PASS] Loaded documents verified")
 
     print(f"Documents loaded: {len(documents)}")
 
@@ -28,6 +41,10 @@ def main():
         print(f"  {classification}: {count}")
 
     chunks = chunk_documents(documents)
+
+    verify_ingestion_chunks(chunks)
+
+    print("[PASS] Trusted ingestion chunks verified")
 
     print(f"Chunks generated: {len(chunks)}")
 

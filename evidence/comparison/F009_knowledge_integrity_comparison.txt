@@ -1,0 +1,51 @@
+﻿F-009 KNOWLEDGE INTEGRITY COMPARISON
+===================================
+
+Related OWASP categories:
+Web A08
+LLM04
+LLM08
+
+Baseline:
+Trusted integrity manifest: Absent
+Document content verification: Absent
+Trusted classification verification: Absent
+Ingestion integrity verification: Absent
+Retrieved chunk integrity verification: Absent
+Integrity-specific API error handling: Absent
+
+Hardened:
+Trusted integrity manifest: Implemented
+Document content verification: Enforced
+Trusted classification verification: Enforced
+Ingestion integrity verification: Enforced
+Retrieved chunk integrity verification: Enforced
+Integrity-specific API error handling: HTTP 503
+
+Validation:
+Trusted documents: 6
+Trusted chunks: 26
+Public chunks: 21
+Restricted chunks: 5
+
+Document and ingestion tests: 23/23 PASS
+Retrieval integrity tests: 20/20 PASS
+API integrity tests: 6/6 PASS
+Total new automated tests: 49/49 PASS
+Controlled tampering checks: 12/12 PASS
+Complete regression suite: 362/362 PASS
+Regression execution time: 55.65 seconds
+
+Original documents: Unchanged
+Trusted manifest: Unchanged
+
+Residual limitations:
+Numerical embedding integrity is not independently verified.
+Ordinary retrieval does not verify complete collection inventory.
+The application trust anchor must remain protected.
+
+Mitigation status:
+Mitigated within the tested scope.
+
+Final comparative retest:
+Pending Phase 9.

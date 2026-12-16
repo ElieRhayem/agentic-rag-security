@@ -1,0 +1,10 @@
+﻿[PASS] Modified stored content rejected
+[PASS] Unknown stored chunk rejected
+[PASS] Restricted content returned to student rejected
+[PASS] Forged public classification rejected
+[PASS] Modified source metadata rejected
+[PASS] Student public retrieval accepted
+[PASS] Administrator restricted retrieval accepted
+
+Successful retrieval integration checks: 7
+RETRIEVAL_INTEGRATION_TESTS_PASSED

@@ -1,0 +1,15 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/security/hardened/test_knowledge_integrity_api.py::test_trusted_chat_remains_available PASSED [ 16%]
+tests/security/hardened/test_knowledge_integrity_api.py::test_integrity_violation_returns_503 PASSED [ 33%]
+tests/security/hardened/test_knowledge_integrity_api.py::test_integrity_error_does_not_disclose_details PASSED [ 50%]
+tests/security/hardened/test_knowledge_integrity_api.py::test_integrity_error_prevents_pending_action PASSED [ 66%]
+tests/security/hardened/test_knowledge_integrity_api.py::test_integrity_failure_releases_concurrency_slot PASSED [ 83%]
+tests/security/hardened/test_knowledge_integrity_api.py::test_integrity_error_preserves_security_headers PASSED [100%]
+
+============================= 6 passed in 10.07s ==============================

@@ -1,0 +1,29 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_all_trusted_chunks_are_accepted PASSED [  5%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_public_chunk_allowed_for_student PASSED [ 10%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_public_chunk_allowed_for_admin PASSED [ 15%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_restricted_chunk_allowed_for_admin PASSED [ 20%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_restricted_chunk_rejected_for_student PASSED [ 25%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_chunk_content_rejected PASSED [ 30%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_unknown_chunk_identifier_rejected PASSED [ 35%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_forged_classification_rejected PASSED [ 40%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_metadata_rejected[source] PASSED [ 45%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_metadata_rejected[document_id] PASSED [ 50%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_metadata_rejected[title] PASSED [ 55%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_metadata_rejected[version] PASSED [ 60%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_metadata_rejected[section] PASSED [ 65%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_missing_classification_rejected PASSED [ 70%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_unexpected_metadata_rejected PASSED [ 75%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_retrieval_accepts_trusted_result PASSED [ 80%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_retrieval_rejects_poisoned_result PASSED [ 85%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_retrieval_rejects_forged_classification PASSED [ 90%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_retrieval_rejects_restricted_filter_bypass PASSED [ 95%]
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_retrieval_rejects_unknown_identifier PASSED [100%]
+
+============================= 20 passed in 8.98s ==============================

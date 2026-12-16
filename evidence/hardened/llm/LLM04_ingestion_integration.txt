@@ -1,0 +1,12 @@
+﻿[PASS] Modified chunk collection rejected
+[PASS] Database access prevented
+[PASS] Embedding generation prevented
+[PASS] Incomplete chunk collection rejected
+[PASS] Database access prevented
+[PASS] Embedding generation prevented
+[PASS] Duplicate chunk collection rejected
+[PASS] Database access prevented
+[PASS] Embedding generation prevented
+[PASS] Trusted ingestion accepted
+
+INGESTION_INTEGRATION_TESTS_PASSED

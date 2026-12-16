@@ -1,0 +1,11 @@
+﻿[PASS] Trusted manifest digest
+[PASS] Original document directory
+[PASS] Loaded document content and metadata
+[PASS] Complete ingestion chunk collection
+[PASS] Administrator access to all trusted chunks
+[PASS] Student access to trusted public chunks
+
+Verified documents: 6
+Verified chunks: 26
+Chunk classifications: {'public': 21, 'restricted': 5}
+KNOWLEDGE_INTEGRITY_MODULE_PASSED

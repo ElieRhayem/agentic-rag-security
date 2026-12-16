@@ -1,0 +1,9 @@
+﻿Trusted baseline: security-baseline-v1.0
+Baseline commit: 7bfeb4fc14ba0177c1be4da3fbed4b2b3b12af9f
+Hash algorithm: SHA-256
+Verified documents: 6
+Verified chunks: 26
+Public chunks: 21
+Restricted chunks: 5
+Manifest: data\integrity\knowledge_manifest.json
+TRUSTED_KNOWLEDGE_MANIFEST_CREATED

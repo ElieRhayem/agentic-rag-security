@@ -258,12 +258,12 @@ No duplicate finding was created.
 Mitigation reference:
 docs/security/mitigations/M001_dependency_hardening.md
 
-| Finding | Implemented action | Current mitigation status |
-|---|---|---|
-| F-001 | Retained ChromaDB 1.5.9 and documented residual risk | Open |
-| F-002 | Upgraded filelock from 4.2.4 to 4.6.1 | Mitigated in current scans |
-| F-003 | Retained orjson 3.13.0 and documented residual risk | Open |
-| F-004 | Upgraded Starlette to 1.10.0 and FastAPI to 0.168.1 | Mitigated in current scans |
+| Finding | Implemented action                                   | Current mitigation status  |
+| ------- | ---------------------------------------------------- | -------------------------- |
+| F-001   | Retained ChromaDB 1.5.9 and documented residual risk | Open                       |
+| F-002   | Upgraded filelock from 4.2.4 to 4.6.1                | Mitigated in current scans |
+| F-003   | Retained orjson 3.13.0 and documented residual risk  | Open                       |
+| F-004   | Upgraded Starlette to 1.10.0 and FastAPI to 0.168.1  | Mitigated in current scans |
 
 The PyPI vulnerability assessment reported a reduction
 from 45 to 8 unique package-advisory combinations.
@@ -284,10 +284,10 @@ reclassification will be performed during Phase 9.
 
 ## Phase 8.3 - Transport and Storage Mitigation Progress
 
-| Finding | Mitigation status | Verification | Residual risk |
-|---|---|---|---|
-| F-005 | Mitigated within HTTPS profile | 17 live checks and 16 automated tests passed | HTTP development profile remains available |
-| F-006 | Partially mitigated | Database integrity, Argon2id and filesystem permissions verified | Database-level encryption absent; disk encryption unverified |
+| Finding | Mitigation status              | Verification                                                     | Residual risk                                                |
+| ------- | ------------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------ |
+| F-005   | Mitigated within HTTPS profile | 17 live checks and 16 automated tests passed                     | HTTP development profile remains available                   |
+| F-006   | Partially mitigated            | Database integrity, Argon2id and filesystem permissions verified | Database-level encryption absent; disk encryption unverified |
 
 The original baseline classifications remain unchanged.
 
@@ -377,3 +377,17 @@ Detailed documentation:
 docs/security/mitigations/F008_authentication_throttling.md
 
 Formal Phase 9 retest: Pending.
+
+## Phase 8.6 Mitigation Update — F-009
+
+- Finding: Missing trusted knowledge-base integrity verification.
+- Related categories: Web A08, LLM04 and LLM08.
+- Mitigation: SHA-256 trusted manifest, document inventory verification, ingestion integrity checks, retrieval content and metadata verification, independent role-based classification enforcement and controlled HTTP 503 error handling.
+- New automated security tests: 49/49 passed.
+- Controlled tampering verification: 12/12 passed.
+- Complete regression suite: 362/362 passed.
+- Original knowledge documents and trusted manifest: Preserved.
+- Current mitigation status: Mitigated within the tested scope.
+- Final retest status: Pending Phase 9.
+- Residual limitations: Numerical embedding integrity, collection completeness during ordinary retrieval and protection of the application-level trust anchor.
+- Mitigation documentation: `docs/security/mitigations/F009_knowledge_integrity.md`.

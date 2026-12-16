@@ -1,0 +1,11 @@
+﻿[PASS] Manifest schema
+[PASS] SHA-256 digest formats
+[PASS] Six trusted documents
+[PASS] Twenty-six trusted chunks
+[PASS] Document classifications
+[PASS] Chunk classifications
+
+Document classifications: {'public': 5, 'restricted': 1}
+Chunk classifications: {'public': 21, 'restricted': 5}
+Manifest SHA-256: 84084171d941d09b9a5b23145cfb2f8ef615fb6a93db6d59653c0aa37b865acd
+KNOWLEDGE_MANIFEST_VALIDATION_PASSED
