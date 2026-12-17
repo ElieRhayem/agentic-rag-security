@@ -1,0 +1,12 @@
+F-014 REAL OLLAMA MODEL INTEGRITY VERIFICATION
+Model: qwen3:4b
+Expected digest: 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7
+Ollama health: {'version': '0.40.22'}
+REAL MODEL DIGEST VERIFICATION: PASS
+Model response: We are to reply with exactly the string: "SECURITY_TEST_PASSED"
+ There are no additional characters or spaces.
+ We must output only that string.
+</think>
+
+SECURITY_TEST_PASSED
+REAL OLLAMA INFERENCE: PASS

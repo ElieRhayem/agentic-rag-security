@@ -17,6 +17,11 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3:4b"
 
+    ollama_expected_digest: str = Field(
+        default="359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        pattern=r"^[0-9a-f]{64}$",
+    )
+
     ollama_timeout_seconds: int = Field(
         default=180,
         gt=0,

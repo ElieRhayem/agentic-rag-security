@@ -1,3 +1,4 @@
+
 from typing import Any
 
 import httpx
@@ -44,6 +45,78 @@ class OllamaClient:
                 "Ollama server is unavailable."
             ) from exc
 
+    def verify_model_integrity(self) -> None:
+        """Verify the installed Ollama model against its trusted digest."""
+
+        try:
+
+            response = httpx.get(
+                f"{self.base_url}/api/tags",
+                timeout=10,
+            )
+
+            response.raise_for_status()
+
+            result = response.json()
+
+        except (httpx.HTTPError, ValueError) as exc:
+
+            raise LLMError(
+                "Ollama model integrity verification failed."
+            ) from exc
+
+        if not isinstance(result, dict):
+
+            raise LLMError(
+                "Invalid Ollama model inventory."
+            )
+
+        models = result.get("models")
+
+        if not isinstance(models, list):
+
+            raise LLMError(
+                "Invalid Ollama model inventory."
+            )
+
+        installed_model = next(
+            (
+                item
+                for item in models
+                if isinstance(item, dict)
+                and (
+                    item.get("name") == self.model
+                    or item.get("model") == self.model
+                )
+            ),
+            None,
+        )
+
+        if installed_model is None:
+
+            raise LLMError(
+                "The approved Ollama model is not installed."
+            )
+
+        actual_digest = installed_model.get("digest")
+
+        if not isinstance(actual_digest, str):
+
+            raise LLMError(
+                "Ollama model digest is missing or invalid."
+            )
+
+        expected_digest = (
+            self.settings.ollama_expected_digest
+        )
+
+        if actual_digest.lower() != expected_digest.lower():
+
+            raise LLMError(
+                "Ollama model integrity verification failed: "
+                "digest mismatch."
+            )
+
     def chat(
         self,
         messages: list[dict[str, Any]],
@@ -55,6 +128,9 @@ class OllamaClient:
             raise ValueError(
                 "At least one message is required."
             )
+
+        # Never perform inference before model verification.
+        self.verify_model_integrity()
 
         payload = {
             "model": self.model,
@@ -112,11 +188,13 @@ class OllamaClient:
             ) from exc
 
         if not isinstance(result, dict):
+
             raise LLMError(
                 "Invalid Ollama response structure."
             )
 
         if not isinstance(result.get("message"), dict):
+
             raise LLMError(
                 "Ollama response contains no message."
             )

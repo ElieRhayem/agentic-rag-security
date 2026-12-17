@@ -9,6 +9,31 @@ MESSAGES = [
 ]
 
 
+@pytest.fixture(autouse=True)
+def mock_ollama_model_inventory(monkeypatch):
+
+    settings = OllamaClient().settings
+
+    def fake_get(url, **kwargs):
+
+        assert url.endswith("/api/tags")
+
+        return httpx.Response(
+            200,
+            json={
+                "models": [
+                    {
+                        "name": settings.ollama_model,
+                        "model": settings.ollama_model,
+                        "digest": settings.ollama_expected_digest,
+                    }
+                ]
+            },
+            request=httpx.Request("GET", url),
+        )
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+
 def test_health_check_success(monkeypatch):
     def fake_get(url, **kwargs):
         assert url.endswith("/api/version")
