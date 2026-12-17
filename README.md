@@ -359,7 +359,7 @@ python -m ruff check app scripts tests
 - Phase 5 — Security assessment preparation: Completed.
 - Phase 6 — OWASP Web security baseline assessment: Completed.
 - Phase 7 — OWASP LLM security baseline assessment: Completed.
-- Phase 8 — Security hardening: In progress.
+- Phase 8 — Security hardening: Implementation completed.
 - Phase 9 — Hardened security retesting: Pending.
 - Phase 10 — Final report and submission: Pending.
 
@@ -526,8 +526,6 @@ Detailed procedure, evidence and limitations:
 
 docs/security/mitigations/F007_resource_protection.md
 
-Latest validated regression suite: 289 passing tests.
-
 ### Authentication throttling
 
 The hardened application enforces configurable
@@ -569,7 +567,7 @@ Detailed documentation:
 
 docs/security/mitigations/F008_authentication_throttling.md
 
-Latest validated regression suite: 313 passing tests.
+Latest validated regression suite: 401 passing tests.
 
 ## Phase 8.6 — Knowledge-Base Integrity Hardening
 
@@ -596,4 +594,50 @@ The original knowledge base remains unchanged.
 
 Detailed mitigation documentation is available in `docs/security/mitigations/F009_knowledge_integrity.md`.
 
-Numerical embedding integrity and application trust-anchor protection remain documented limitations. Final comparative security retesting is performed during Phase 9.
+Embedding model artifact integrity is now verified through F-014.
+Numerical integrity of stored embedding vectors and application
+trust-anchor protection remain documented limitations.
+Final comparative security retesting is performed during Phase 9.
+
+## Phase 8.7 — Security Logging, Exception Handling and Model Supply-Chain Integrity
+
+The final Phase 8 implementation addressed findings F-010 through F-014.
+
+Implemented security controls include:
+
+- Structured security event logging and persistent audit protection.
+- Application-level security alert generation and duplicate-alert suppression.
+- Consistent exceptional-response security handling.
+- Prompt injection defenses and answer-grounding verification.
+- Hugging Face embedding model revision pinning and SHA-256 artifact verification.
+- Ollama model digest verification and fail-closed inference protection.
+
+Verification results:
+
+| Verification                                  |    Result |
+| --------------------------------------------- | --------: |
+| F-010/F-011 logging and auditing              | 5/5 + 5/5 |
+| F-011 authentication alert integration        |     11/11 |
+| F-011 alert deduplication                     |       3/3 |
+| F-012 exception handling                      |       6/6 |
+| F-013 prompt injection                        |       5/5 |
+| F-013 combined grounding and functional tests |     18/18 |
+| F-013 real-model grounding                    |       3/3 |
+| F-014 embedding integrity                     |       8/8 |
+| F-014 Ollama integrity                        |       7/7 |
+
+Latest complete regression suite: 401 tests passed.
+
+Ruff and Python compilation checks also passed.
+
+Detailed mitigation documentation is available under:
+
+`docs/security/mitigations/`
+
+All mitigation results remain subject to formal comparative Phase 9 security retesting.
+
+## Next Phase
+
+Phase 9 — Hardened Security Retesting.
+
+The original baseline security scenarios will be repeated against the hardened application to measure improvements and determine final finding classifications.

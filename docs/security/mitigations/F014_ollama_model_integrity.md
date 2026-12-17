@@ -1,14 +1,87 @@
-# F-014 — Local LLM Model Integrity Verification
+# F-014 — AI Model Supply-Chain and Artifact Integrity
 
 ## 1. Overview
 
-This document records the security mitigation implemented to protect the application against unauthorized modification, replacement, or absence of its configured local Ollama model.
+This document records the security hardening implemented for finding F-014, identified during the OWASP LLM Top 10 2025 baseline assessment.
 
-The mitigation introduces SHA-256 model digest verification against a trusted expected digest configured by the application.
+The finding concerns insufficient model revision pinning and independent artifact integrity verification across the application's AI model supply chain.
 
-All testing was conducted locally using the project's authorized Ollama installation and synthetic test scenarios.
+Two model components are covered:
 
-## 2. Implemented Security Controls
+- Local Ollama language model: qwen3:4b.
+- Hugging Face embedding model: sentence-transformers/all-MiniLM-L6-v2.
+
+All verification was performed locally using the authorized development environment and controlled synthetic test scenarios.
+
+## 2. Hugging Face Embedding Model Integrity
+
+### 2.1 Implemented Controls
+
+The embedding model now uses an explicitly pinned immutable Hugging Face revision.
+
+The trusted manifest records:
+
+- Model identifier.
+- Immutable repository revision.
+- SHA-256 hashes of approved model artifacts.
+- Expected artifact file sizes.
+- Verification method.
+
+The manifest covers five files:
+
+- model.safetensors
+- config.json
+- modules.json
+- tokenizer.json
+- 1_Pooling/config.json
+
+The application verifies model artifacts against the trusted manifest before using the embedding model.
+
+The implementation also rejects:
+
+- Modified model files.
+- Missing model files.
+- Incorrect file sizes.
+- Incorrect SHA-256 hashes.
+- Invalid manifests.
+- Path traversal attempts.
+- Missing manifests.
+
+### 2.2 Automated Verification
+
+Eight dedicated security tests were executed.
+
+| Verification                  | Result |
+| ----------------------------- | ------ |
+| Valid model integrity         | PASS   |
+| Modified model file detection | PASS   |
+| Missing model file detection  | PASS   |
+| Incorrect file size detection | PASS   |
+| Incorrect SHA-256 detection   | PASS   |
+| Invalid manifest rejection    | PASS   |
+| Path traversal rejection      | PASS   |
+| Missing manifest rejection    | PASS   |
+
+**Result: 8/8 tests passed.**
+
+### 2.3 Real Embedding Model Verification
+
+The actual Hugging Face embedding model was loaded and verified.
+
+Results:
+
+- Trusted model revision verification: PASS.
+- Model artifact integrity verification: PASS.
+- Embedding model loading: PASS.
+- Expected embedding dimension: 384.
+- Actual embedding vector dimension: 384.
+- Real embedding generation: PASS.
+
+The real model successfully generated an embedding for the synthetic query "University attendance requirements".
+
+## 3. Ollama Language Model Integrity
+
+### 3.1 Implemented Controls
 
 The application implements:
 
@@ -22,7 +95,7 @@ The application implements:
 
 The configured model is `qwen3:4b`.
 
-## 3. Automated Security Verification
+### 3.2 Automated Security Verification
 
 Seven dedicated tests were executed.
 
@@ -38,14 +111,14 @@ Seven dedicated tests were executed.
 
 **Result: 7/7 tests passed.**
 
-## 4. Real Ollama Verification
+### 3.3 Real Ollama Verification
 
 The mitigation was additionally verified against the actual local Ollama installation.
 
 Environment:
 
-- Model: qwen3:4b
-- Ollama version: 0.40.22
+- Model: qwen3:4b.
+- Ollama version: 0.40.22.
 
 Results:
 
@@ -55,9 +128,9 @@ Results:
 
 The installed model was successfully verified against the configured expected SHA-256 digest before inference.
 
-## 5. Regression Testing
+## 4. Consolidated Regression Testing
 
-The complete project test suite was executed after implementation.
+The complete project test suite was executed after the implementation.
 
 | Validation                | Result            |
 | ------------------------- | ----------------- |
@@ -66,27 +139,38 @@ The complete project test suite was executed after implementation.
 | Python compilation        | Successful        |
 | Git whitespace validation | Passed            |
 
-## 6. Evidence Inventory
+The dedicated model-integrity tests account for 15 successful automated security tests across both model components.
 
-The following evidence files support this mitigation:
+## 5. Evidence Inventory
+
+### Hugging Face Embedding Model
+
+- `evidence/hardened/llm/F014_embedding_integrity_tests.txt`
+- `evidence/hardened/llm/F014_embedding_integrity_verification.txt`
+
+### Ollama Language Model
 
 - `evidence/hardened/llm/F014_ollama_model_integrity_tests.txt`
 - `evidence/hardened/llm/F014_ollama_integrity_verification.txt`
 
-## 7. Residual Limitations
+## 6. Residual Limitations
 
-The digest verification improves protection against unauthorized model replacement.
+The implemented controls improve model supply-chain integrity and reproducibility.
 
-However, the protection depends on the integrity of the trusted expected digest configuration and the environment in which the application executes.
+However, several limitations remain:
 
-An attacker capable of modifying both the installed model and its trusted configuration could potentially bypass this control.
+- The trusted manifest and expected digest configuration depend on the integrity of the application environment.
+- An attacker capable of modifying both model artifacts and their trusted reference configuration could potentially bypass verification.
+- Operating-system-level access controls and protected configuration management remain important.
+- The assessment does not establish protection against every possible model supply-chain attack.
+- The integrity of the embedding model does not independently establish the integrity of numerical embeddings stored in the vector database.
 
-Additional operating-system-level access controls and protected configuration management remain important.
+These limitations remain documented for the final assessment.
 
-## 8. Mitigation Status
+## 7. Mitigation Status
 
-| Finding | Implementation status                                     | Formal retesting |
-| ------- | --------------------------------------------------------- | ---------------- |
-| F-014   | Implemented; automated and real-model verification passed | Pending Phase 9  |
+| Finding | Implementation status                                                            | Formal retesting |
+| ------- | -------------------------------------------------------------------------------- | ---------------- |
+| F-014   | Both embedding and language model integrity protections implemented and verified | Pending Phase 9  |
 
-The finding should not be declared fully resolved until comparative security retesting is completed during Phase 9.
+The finding should not be declared fully resolved until comparative OWASP security retesting is completed during Phase 9.

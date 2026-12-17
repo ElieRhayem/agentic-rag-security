@@ -1,0 +1,5 @@
+F-014 REAL EMBEDDING MODEL VERIFICATION
+Model path: C:\Users\j\.cache\huggingface\hub\models--sentence-transformers--all-MiniLM-L6-v2\snapshots\1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Embedding dimension: 384
+Embedding vector length: 384
+REAL EMBEDDING MODEL VERIFICATION: PASS

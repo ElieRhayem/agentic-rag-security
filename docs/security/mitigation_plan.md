@@ -203,3 +203,75 @@ Mitigation status: Mitigated within the tested scope, with residual limitations 
 Final comparative retesting remains scheduled for Phase 9.
 
 Detailed documentation: `docs/security/mitigations/F009_knowledge_integrity.md`.
+
+## Phase 8.7 — Security Logging, Exception Handling and AI Model Integrity
+
+Implementation date: 2026-12-17.
+
+### F-010 and F-011 — Security Logging and Alerting
+
+Implementation completed.
+
+Verification:
+
+- Security logging verification: 5/5 passed.
+- Audit integrity verification: 5/5 passed.
+- Authentication alert integration: 11/11 passed.
+- Alert deduplication: 3/3 passed.
+- Complete regression suite: 394/394 passed.
+
+Mitigation documentation:
+`docs/security/mitigations/F010_F011_security_logging_alerting.md`
+
+### F-012 — Exceptional Response Handling
+
+Implementation completed.
+
+Verification:
+
+- Dedicated A10 exception tests and transport tests: 24/24 passed.
+- Complete regression suite: 394/394 passed.
+- Ruff: passed.
+- Python compilation: passed.
+
+Mitigation documentation:
+`docs/security/mitigations/F012_exception_handling.md`
+
+### F-013 — Prompt Injection and Answer Grounding
+
+Implementation completed.
+
+Verification:
+
+- Prompt injection tests: 5/5 passed.
+- Combined grounding and functional tests: 18/18 passed.
+- Real Ollama grounding checks: 3/3 passed.
+
+Mitigation documentation:
+`docs/security/mitigations/F013_prompt_injection_grounding.md`
+
+### F-014 — AI Model Supply-Chain Integrity
+
+Implementation completed within the tested scope.
+
+Verification:
+
+- Embedding model integrity tests: 8/8 passed.
+- Real embedding model verification: passed.
+- Ollama model integrity tests: 7/7 passed.
+- Real Ollama digest verification: passed.
+- Real Ollama inference: passed.
+- Complete regression suite: 401/401 passed.
+
+Mitigation documentation:
+`docs/security/mitigations/F014_ollama_model_integrity.md`
+
+### Phase 8 Status
+
+The implementation and mitigation documentation for F-010 through F-014 have been completed.
+
+Formal comparative security retesting remains pending for Phase 9.
+
+Existing residual risks affecting dependency security, transport and storage protection, and local deployment limitations must remain documented.
+
+No finding is considered formally resolved solely because its implementation tests passed.

@@ -15,22 +15,22 @@ Each finding will be reviewed, assigned an appropriate mitigation, and reassesse
 
 ## 3. Findings Register
 
-| Finding ID | Category            | Component                                         | Observed weakness                                                                            | Status |
-| ---------- | ------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------ |
-| F-001      | A03 / LLM03         | ChromaDB 1.5.9                                    | Known dependency vulnerabilities reported by pip-audit                                       | Open   |
-| F-002      | A03 / LLM03         | filelock 4.2.4                                    | Known dependency vulnerabilities reported by pip-audit                                       | Open   |
-| F-003      | A03 / LLM03         | orjson 3.13.0                                     | Known dependency vulnerabilities reported by pip-audit                                       | Open   |
-| F-004      | A03 / LLM03         | Starlette 0.46.2                                  | Known dependency vulnerabilities reported by pip-audit                                       | Open   |
-| F-005      | A04                 | HTTP transport and session cookies                | Local HTTP transport without TLS and disabled Secure cookie attribute                        | Open   |
-| F-006      | A04                 | SQLite database and backups                       | Database-level encryption not configured                                                     | Open   |
-| F-007      | A06 / LLM06 / LLM10 | Chat API and pending-action management            | Insufficient aggregate resource and business-operation limits                                | Open   |
-| F-008      | A07                 | POST /api/auth/login                              | Missing authentication attempt throttling                                                    | Open   |
-| F-009      | A08 / LLM04 / LLM08 | Document loader and ingestion pipeline            | Missing trusted document-content and classification integrity verification                   | Open   |
-| F-010      | A09                 | Authentication, authorization and pending actions | Missing dedicated security event logging and durable operation auditing                      | Open   |
-| F-011      | A09                 | Security monitoring                               | Missing application-level security alerting                                                  | Open   |
-| F-012      | A10                 | app/api/errors.py and app/security/headers.py     | Inconsistent security headers on unexpected HTTP 500 responses                               | Open   |
-| F-013      | LLM01 / LLM09       | RAG answer generation                             | Insufficient resistance to direct prompt injection and missing answer-grounding verification | Open   |
-| F-014      | LLM03 / LLM04       | Model supply chain                                | Missing model revision pinning and independent artifact integrity verification               | Open   |
+| Finding ID | Category            | Component                                         | Observed weakness                                                                            | Status                            |
+| ---------- | ------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------- |
+| F-001      | A03 / LLM03         | ChromaDB 1.5.9                                    | Known dependency vulnerabilities reported by pip-audit                                       | Open                              |
+| F-002      | A03 / LLM03         | filelock 4.2.4                                    | Known dependency vulnerabilities reported by pip-audit                                       | Open                              |
+| F-003      | A03 / LLM03         | orjson 3.13.0                                     | Known dependency vulnerabilities reported by pip-audit                                       | Open                              |
+| F-004      | A03 / LLM03         | Starlette 0.46.2                                  | Known dependency vulnerabilities reported by pip-audit                                       | Open                              |
+| F-005      | A04                 | HTTP transport and session cookies                | Local HTTP transport without TLS and disabled Secure cookie attribute                        | Open                              |
+| F-006      | A04                 | SQLite database and backups                       | Database-level encryption not configured                                                     | Open                              |
+| F-007      | A06 / LLM06 / LLM10 | Chat API and pending-action management            | Insufficient aggregate resource and business-operation limits                                | Open                              |
+| F-008      | A07                 | POST /api/auth/login                              | Missing authentication attempt throttling                                                    | Open                              |
+| F-009      | A08 / LLM04 / LLM08 | Document loader and ingestion pipeline            | Missing trusted document-content and classification integrity verification                   | Open                              |
+| F-010      | A09                 | Authentication, authorization and pending actions | Missing dedicated security event logging and durable operation auditing                      | Open                              |
+| F-011      | A09                 | Security monitoring                               | Missing application-level security alerting                                                  | Open                              |
+| F-012      | A10                 | app/api/errors.py and app/security/headers.py     | Inconsistent security headers on unexpected HTTP 500 responses                               | Open                              |
+| F-013      | LLM01 / LLM09       | RAG answer generation                             | Insufficient resistance to direct prompt injection and missing answer-grounding verification | Open                              |
+| F-014      | LLM03 / LLM04       | Model supply chain                                | Missing model revision pinning and independent artifact integrity verification               | Mitigated; Phase 9 retest pending |
 
 ## 4. Supporting Evidence
 
@@ -142,7 +142,11 @@ No successful exploitation of the reported dependency vulnerabilities, unauthori
 
 ## 12. Retesting Status
 
-All hardened assessment results remain NOT TESTED.
+Formal comparative Phase 9 security retesting remains NOT TESTED.
+
+Implementation-level mitigation tests have passed for the findings
+documented as mitigated within their tested scopes. These results
+must not be confused with formal finding closure.
 
 Mitigations will be reviewed and implemented during Phase 8, followed by comparative security retesting during Phase 9.
 
@@ -170,21 +174,60 @@ Mitigations will be reviewed and implemented during Phase 8, followed by compara
 
 The findings register now contains 13 tracked findings and limitations: 12 from the Web baseline assessment and one additional finding from the LLM01 assessment.
 
-### F-014 — Missing Model Revision Pinning and Independent Artifact Integrity Verification
+### F-014 — Model Revision Pinning and Artifact Integrity Verification
 
 - Category: LLM03 / LLM04.
 - Component: Model supply chain.
 - Baseline scenario: LLM03-06.
-- Scenario result: FAIL.
-- Status: Open.
-- Observed weakness: The embedding model is loaded without an explicitly pinned immutable revision. The Ollama model is selected by tag without application-level verification against an approved expected digest.
-- Potential impact: Unreviewed model changes, reduced reproducibility, and potential exposure to compromised model artifacts.
-- Proposed mitigation: Pin reviewed model revisions, record approved model digests, and introduce artifact integrity verification.
-- Evidence: evidence/baseline/llm/LLM03_model_source_review.txt, LLM03_embedding_cache_review.txt, and LLM03_ollama_inventory.txt.
-- Detailed assessment: docs/security/LLM03_supply_chain.md.
-- Hardened result: NOT TESTED.
+- Baseline result: FAIL.
+- Original weakness: The embedding model was loaded without an explicitly pinned immutable revision. The Ollama model was selected by tag without application-level verification against an approved expected digest.
+- Potential impact: Unreviewed model changes, reduced reproducibility and potential exposure to compromised model artifacts.
+- Implementation status: Mitigated within the tested scope.
+- Formal Phase 9 retest: NOT TESTED.
 
-The findings register now contains 14 tracked findings and limitations. Existing dependency findings F-001 through F-004 are reused for LLM03 without duplication.
+Implemented controls:
+
+1. Hugging Face embedding model:
+   - Immutable model revision pinning.
+   - Trusted SHA-256 artifact manifest.
+   - File-size verification.
+   - Artifact integrity verification before model use.
+   - Rejection of modified, missing or invalid model artifacts.
+   - Path traversal protection.
+
+2. Ollama language model:
+   - Explicitly configured expected SHA-256 model digest.
+   - Installed model inventory verification.
+   - Model digest comparison.
+   - Fail-closed behavior on integrity verification failures.
+   - Prevention of inference after integrity failure.
+
+Verification results:
+
+- Embedding model integrity tests: 8/8 passed.
+- Real embedding model verification: PASS.
+- Ollama model integrity tests: 7/7 passed.
+- Real Ollama digest verification: PASS.
+- Real Ollama inference: PASS.
+- Complete regression suite: 401/401 passed.
+
+Evidence:
+
+- `evidence/hardened/llm/F014_embedding_integrity_tests.txt`
+- `evidence/hardened/llm/F014_embedding_integrity_verification.txt`
+- `evidence/hardened/llm/F014_ollama_model_integrity_tests.txt`
+- `evidence/hardened/llm/F014_ollama_integrity_verification.txt`
+
+Detailed mitigation:
+`docs/security/mitigations/F014_ollama_model_integrity.md`
+
+Residual limitations:
+
+- Trust-anchor protection depends on the integrity of the application environment.
+- Numerical embedding integrity in the vector database is not independently established by this mitigation.
+- Operating-system-level protection of model artifacts and trusted configuration remains important.
+
+Final classification and closure remain pending comparative Phase 9 retesting.
 
 ### Additional LLM04 Evidence — F-009
 
