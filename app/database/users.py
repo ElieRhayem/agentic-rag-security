@@ -7,6 +7,7 @@ from app.database.connection import (
     DATABASE_PATH,
     get_connection,
 )
+from app.security.audit import record_security_event
 from app.security.passwords import (
     hash_password,
     password_needs_rehash,
@@ -111,6 +112,12 @@ def get_user_by_id(
     finally:
         connection.close()
 
+def _record_failed_login(database_path: Path) -> None:
+    record_security_event(
+        event_type="authentication.login",
+        outcome="failure",
+        database_path=database_path,
+    )
 
 def authenticate_user(
     username: str,
@@ -126,6 +133,8 @@ def authenticate_user(
             password,
             _DUMMY_PASSWORD_HASH,
         )
+
+        _record_failed_login(database_path)
         return None
 
     connection = get_connection(database_path)
@@ -149,15 +158,22 @@ def authenticate_user(
                 password,
                 _DUMMY_PASSWORD_HASH,
             )
+
+            connection.close()
+            _record_failed_login(database_path)
             return None
 
         if not verify_password(
             password,
             row["password_hash"],
         ):
+            connection.close()
+            _record_failed_login(database_path)
             return None
 
         if not row["is_active"]:
+            connection.close()
+            _record_failed_login(database_path)
             return None
 
         if password_needs_rehash(

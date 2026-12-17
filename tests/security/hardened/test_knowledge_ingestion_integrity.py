@@ -421,6 +421,7 @@ def test_trusted_ingestion_reaches_storage(
     collection.return_value.upsert.assert_called_once()
 
 
+
 def test_ingestion_script_rejects_untrusted_directory(
     monkeypatch,
 ):
@@ -433,6 +434,7 @@ def test_ingestion_script_rejects_untrusted_directory(
 
     loader = Mock()
     storage = Mock()
+    alert_recorder = Mock()
 
     monkeypatch.setattr(
         ingest_documents,
@@ -452,11 +454,31 @@ def test_ingestion_script_rejects_untrusted_directory(
         storage,
     )
 
-    with pytest.raises(
-        integrity.KnowledgeIntegrityError
-    ):
+    monkeypatch.setattr(
+        ingest_documents,
+        "record_security_alert",
+        alert_recorder,
+    )
 
+    with pytest.raises(
+        integrity.KnowledgeIntegrityError,
+        match="Synthetic integrity violation",
+    ):
         ingest_documents.main()
 
     loader.assert_not_called()
     storage.assert_not_called()
+
+    alert_recorder.assert_called_once_with(
+        alert_type="knowledge.integrity_failure",
+        severity="critical",
+        source_event="knowledge.integrity_verification",
+        resource_type="knowledge_base",
+        resource_id="ingestion",
+    )
+
+    print("[PASS] Untrusted ingestion rejected")
+    print("[PASS] Document loading prevented")
+    print("[PASS] Vector storage prevented")
+    print("[PASS] Persistent critical alert requested")
+    print("INGESTION_INTEGRITY_ALERT_TEST_PASSED")

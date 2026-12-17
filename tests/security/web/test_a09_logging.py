@@ -3,6 +3,7 @@
 
 import logging
 import sqlite3
+from contextlib import closing
 
 import pytest
 
@@ -300,3 +301,86 @@ def test_web_a09_06_sensitive_log_information(
     print("WEB-A09-06:", classification)
 
     assert not secrets_present
+
+def test_web_a09_07_persistent_audit_events(audit_environment):
+
+    database, user = audit_environment
+
+    # Failed login
+    assert authenticate_user(
+        username="auditstudent",
+        password=INVALID_PASSWORD,
+        database_path=database,
+    ) is None
+
+    # Session creation
+    session = create_session(
+        user,
+        database_path=database,
+    )
+
+    # Authorization denial
+    with pytest.raises(PermissionError):
+        create_pending_action(
+            session=session.context,
+            tool_name="update_ticket_priority",
+            arguments={
+                "ticket_id": 1,
+                "priority": "urgent",
+            },
+            database_path=database,
+        )
+
+    # Authorized action proposal and confirmation
+    arguments = CreateTicketArguments(
+        category="technical",
+        subject="Automated audit verification",
+        description="Synthetic persistent audit test.",
+    )
+
+    action = create_pending_action(
+        session=session.context,
+        tool_name="create_support_ticket",
+        arguments=arguments.model_dump(),
+        database_path=database,
+    )
+
+    result = confirm_pending_action(
+        session=session.context,
+        action_id=action["action_id"],
+        database_path=database,
+    )
+
+    assert result["status"] == "executed"
+
+    # Session deletion
+    assert delete_session(
+        session.token,
+        database_path=database,
+    )
+
+    # Read persistent audit events safely
+    with closing(sqlite3.connect(database)) as connection:
+        events = set(
+            connection.execute(
+                """
+                SELECT event_type, outcome
+                FROM security_audit_events
+                """
+            ).fetchall()
+        )
+
+    required = {
+        ("authentication.login", "failure"),
+        ("session.created", "success"),
+        ("authorization.denied", "denied"),
+        ("action.proposed", "success"),
+        ("action.confirmed", "success"),
+        ("session.deleted", "success"),
+    }
+
+    missing = required - events
+
+    assert not missing, (
+        f"Missing persistent audit events: {sorted(missing)}"
+    )

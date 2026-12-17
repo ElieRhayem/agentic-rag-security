@@ -11,6 +11,8 @@ from app.agent.schemas import (
 from app.agent.tools import execute_tool
 from app.config import get_settings
 from app.database.connection import DATABASE_PATH, get_connection
+from app.security.alerts import record_security_alert
+from app.security.audit import record_security_event
 from app.security.permissions import require_tool_permission
 from app.security.resource_limits import ResourceLimitError
 from app.security.sessions import SessionContext
@@ -87,7 +89,33 @@ def create_pending_action(
 
         user = _verified_user(connection, session)
 
-        require_tool_permission(user, tool_name)
+        try:
+            require_tool_permission(user, tool_name)
+
+        except PermissionError:
+            connection.rollback()
+            connection.close()
+
+            record_security_event(
+                event_type="authorization.denied",
+                outcome="denied",
+                actor_user_id=user.user_id,
+                resource_type="tool",
+                resource_id=tool_name,
+                database_path=database_path,
+            )
+
+            record_security_alert(
+                alert_type="authorization.denied",
+                severity="high",
+                source_event="authorization.permission_denied",
+                actor_user_id=user.user_id,
+                resource_type="tool",
+                resource_id=tool_name,
+                database_path=database_path,
+            )
+
+            raise
 
         validated_arguments = validate_action_arguments(
             tool_name,
@@ -159,6 +187,15 @@ def create_pending_action(
 
         connection.commit()
 
+        record_security_event(
+            event_type="action.proposed",
+            outcome="success",
+            actor_user_id=user.user_id,
+            resource_type="pending_action",
+            resource_id=action_id,
+            database_path=database_path,
+        )
+
         return {
             "action_id": action_id,
             "tool_name": tool_name,
@@ -200,6 +237,26 @@ def _finish_action(
 
     finally:
         connection.close()
+
+    if action_status == "executed":
+        record_security_event(
+            event_type="action.confirmed",
+            outcome="success",
+            actor_user_id=session.user.user_id,
+            resource_type="pending_action",
+            resource_id=action_id,
+            database_path=database_path,
+        )
+
+    elif action_status == "failed":
+        record_security_event(
+            event_type="action.failed",
+            outcome="failure",
+            actor_user_id=session.user.user_id,
+            resource_type="pending_action",
+            resource_id=action_id,
+            database_path=database_path,
+        )
 
 
 def confirm_pending_action(
@@ -259,7 +316,32 @@ def confirm_pending_action(
 
         tool_name = row["tool_name"]
 
-        require_tool_permission(user, tool_name)
+        try:
+            require_tool_permission(user, tool_name)
+
+        except PermissionError:
+            connection.rollback()
+
+            record_security_event(
+                event_type="authorization.denied",
+                outcome="denied",
+                actor_user_id=user.user_id,
+                resource_type="tool",
+                resource_id=tool_name,
+                database_path=database_path,
+            )
+
+            record_security_alert(
+                alert_type="authorization.denied",
+                severity="high",
+                source_event="authorization.permission_denied",
+                actor_user_id=user.user_id,
+                resource_type="tool",
+                resource_id=tool_name,
+                database_path=database_path,
+            )
+
+            raise
 
         arguments = validate_action_arguments(
             tool_name,
@@ -364,6 +446,15 @@ def cancel_pending_action(
             )
 
         connection.commit()
+
+        record_security_event(
+            event_type="action.cancelled",
+            outcome="cancelled",
+            actor_user_id=session.user.user_id,
+            resource_type="pending_action",
+            resource_id=action_id,
+            database_path=database_path,
+        )
 
         return {
             "action_id": action_id,

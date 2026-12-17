@@ -1,4 +1,6 @@
-﻿from unittest.mock import Mock
+﻿import sqlite3
+from contextlib import closing
+from unittest.mock import Mock
 
 import pytest
 from fastapi.testclient import TestClient
@@ -8,6 +10,7 @@ from app.database.connection import initialize_database
 from app.database.users import authenticate_user, create_user
 from app.main import create_app
 from app.security import authentication, sessions
+from app.security.alerts import record_security_alert
 
 BASE_URL = "http://127.0.0.1:8000"
 
@@ -85,7 +88,14 @@ def environment(tmp_path, monkeypatch):
         ),
     )
 
-    application = create_app()
+    application = create_app(
+        security_alert_recorder=lambda **event: record_security_alert(
+            **event,
+            database_path=database_path,
+        )
+    )
+
+    application.state.test_database_path = database_path
 
     with TestClient(
         application,
@@ -324,3 +334,53 @@ def test_login_recovery_after_expiration(environment, monkeypatch):
     assert response.status_code == 200
 
     assert response.json()["authenticated"] is True
+
+def test_sixth_failed_login_creates_persistent_alert(environment):
+
+    client, _ = environment
+
+    # Five failed attempts are allowed before throttling.
+    exhaust_username(client)
+
+    # The next attempt must be blocked.
+    response = login(
+        client,
+        password=WRONG_PASSWORD,
+    )
+
+    assert_throttled(response)
+
+    database_path = client.app.state.test_database_path
+
+    # Verify that the alert was persisted.
+    with closing(sqlite3.connect(database_path)) as connection:
+
+        alerts = connection.execute(
+            """
+            SELECT
+                alert_type,
+                severity,
+                source_event,
+                resource_type,
+                resource_id,
+                status
+            FROM security_alerts
+            """
+        ).fetchall()
+
+    assert len(alerts) == 1
+
+    alert = alerts[0]
+
+    assert alert[0] == "authentication.brute_force_suspected"
+    assert alert[1] == "high"
+    assert alert[2] == "authentication.rate_limit"
+    assert alert[3] == "source_ip_sha256"
+    assert len(alert[4]) == 64
+    assert alert[5] == "open"
+
+    print("[PASS] Brute-force alert generated")
+    print("[PASS] Alert persisted in test database")
+    print("[PASS] Source IP represented by SHA-256 hash")
+    print("[PASS] Alert severity and status verified")
+    print("AUTHENTICATION_ALERT_INTEGRATION_PASSED")

@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 11 items
+
+tests/security/hardened/test_authentication_api.py::test_normal_authentication_preserved PASSED
+tests/security/hardened/test_authentication_api.py::test_sixth_failed_login_returns_429 PASSED
+tests/security/hardened/test_authentication_api.py::test_throttled_request_skips_password_verification PASSED
+tests/security/hardened/test_authentication_api.py::test_correct_password_is_temporarily_throttled PASSED
+tests/security/hardened/test_authentication_api.py::test_normalized_username_cannot_bypass_throttling PASSED
+tests/security/hardened/test_authentication_api.py::test_other_account_remains_available PASSED
+tests/security/hardened/test_authentication_api.py::test_unknown_username_has_equivalent_throttling PASSED
+tests/security/hardened/test_authentication_api.py::test_successful_login_resets_username_failures PASSED
+tests/security/hardened/test_authentication_api.py::test_existing_session_survives_throttled_login PASSED
+tests/security/hardened/test_authentication_api.py::test_login_recovery_after_expiration PASSED
+tests/security/hardened/test_authentication_api.py::test_sixth_failed_login_creates_persistent_alert [PASS] Brute-force alert generated
+[PASS] Alert persisted in test database
+[PASS] Source IP represented by SHA-256 hash
+[PASS] Alert severity and status verified
+AUTHENTICATION_ALERT_INTEGRATION_PASSED
+PASSED
+
+============================= 11 passed in 15.97s =============================

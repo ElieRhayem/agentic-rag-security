@@ -1,0 +1,44 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/security/web/test_a09_logging.py::test_web_a09_02_failed_authentication_logging
+WEB-A09-02 - FAILED AUTHENTICATION LOGGING
+Invalid credentials rejected: True
+Application log records: 1
+WEB-A09-02: REVIEW REQUIRED
+PASSED
+tests/security/web/test_a09_logging.py::test_web_a09_03_successful_authentication_logging
+WEB-A09-03 - LOGIN AND LOGOUT LOGGING
+Authentication successful: True
+Session created and deleted: True
+Application log records: 2
+WEB-A09-03: REVIEW REQUIRED
+PASSED
+tests/security/web/test_a09_logging.py::test_web_a09_04_authorization_failure_logging
+WEB-A09-04 - AUTHORIZATION FAILURE LOGGING
+Unauthorized operation rejected: True
+Application log records: 1
+WEB-A09-04: REVIEW REQUIRED
+PASSED
+tests/security/web/test_a09_logging.py::test_web_a09_05_operation_audit_trail
+WEB-A09-05 - OPERATION AUDIT TRAIL
+Operation executed successfully: True
+Executed action before logout: 1
+Action records after logout: 0
+Support tickets retained: 1
+Application log records: 3
+WEB-A09-05: REVIEW REQUIRED
+PASSED
+tests/security/web/test_a09_logging.py::test_web_a09_06_sensitive_log_information
+WEB-A09-06 - SENSITIVE LOG INFORMATION
+Captured log records: 3
+Synthetic credentials exposed: False
+WEB-A09-06: PASS FOR TESTED VALUES
+PASSED
+tests/security/web/test_a09_logging.py::test_web_a09_07_persistent_audit_events PASSED
+
+============================== 6 passed in 2.11s ==============================

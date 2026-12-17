@@ -1,13 +1,46 @@
+
+import logging
 from collections import Counter
 
 from app.rag.chunker import chunk_documents
 from app.rag.document_loader import load_documents
 from app.rag.vector_store import store_chunks
+from app.security.alerts import record_security_alert
 from app.security.knowledge_integrity import (
+    KnowledgeIntegrityError,
     verify_document_directory,
     verify_ingestion_chunks,
     verify_loaded_documents,
 )
+
+logger = logging.getLogger(__name__)
+
+
+def verify_ingestion_integrity(verifier, *args):
+    """
+    Verify ingestion data and persist a critical alert
+    whenever trusted knowledge integrity fails.
+    """
+
+    try:
+        return verifier(*args)
+
+    except KnowledgeIntegrityError:
+        try:
+            record_security_alert(
+                alert_type="knowledge.integrity_failure",
+                severity="critical",
+                source_event="knowledge.integrity_verification",
+                resource_type="knowledge_base",
+                resource_id="ingestion",
+            )
+
+        except Exception:
+            logger.exception(
+                "Failed to persist ingestion integrity alert."
+            )
+
+        raise
 
 
 def main():
@@ -16,13 +49,18 @@ def main():
     print("UNIVERSITY POLICY DOCUMENT INGESTION")
     print("=" * 60)
 
-    verify_document_directory()
+    verify_ingestion_integrity(
+        verify_document_directory
+    )
 
     print("[PASS] Trusted document directory verified")
 
     documents = load_documents()
 
-    verify_loaded_documents(documents)
+    verify_ingestion_integrity(
+        verify_loaded_documents,
+        documents,
+    )
 
     print("[PASS] Loaded documents verified")
 
@@ -42,7 +80,10 @@ def main():
 
     chunks = chunk_documents(documents)
 
-    verify_ingestion_chunks(chunks)
+    verify_ingestion_integrity(
+        verify_ingestion_chunks,
+        chunks,
+    )
 
     print("[PASS] Trusted ingestion chunks verified")
 

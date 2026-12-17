@@ -88,6 +88,90 @@ def initialize_database(
             CREATE INDEX IF NOT EXISTS idx_tickets_created_by
                 ON support_tickets(created_by);
 
+            CREATE TABLE IF NOT EXISTS security_audit_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                occurred_at TEXT NOT NULL,
+
+                event_type TEXT NOT NULL,
+
+                outcome TEXT NOT NULL CHECK (
+                    outcome IN (
+                        'success',
+                        'failure',
+                        'denied',
+                        'cancelled'
+                    )
+                ),
+
+                actor_user_id TEXT,
+
+                resource_type TEXT,
+
+                resource_id TEXT
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_audit_occurred_at
+                ON security_audit_events(occurred_at);
+
+            CREATE INDEX IF NOT EXISTS idx_audit_actor
+                ON security_audit_events(actor_user_id);
+
+            CREATE INDEX IF NOT EXISTS idx_audit_event_type
+                ON security_audit_events(event_type);
+
+            CREATE TRIGGER IF NOT EXISTS prevent_audit_update
+            BEFORE UPDATE ON security_audit_events
+            BEGIN
+                SELECT RAISE(ABORT, 'Audit records are immutable.');
+            END;
+
+            CREATE TRIGGER IF NOT EXISTS prevent_audit_delete
+            BEFORE DELETE ON security_audit_events
+            BEGIN
+                SELECT RAISE(ABORT, 'Audit records are immutable.');
+            END;
+
+            CREATE TABLE IF NOT EXISTS security_alerts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                occurred_at TEXT NOT NULL,
+
+                alert_type TEXT NOT NULL,
+
+                severity TEXT NOT NULL CHECK (
+                    severity IN ('medium', 'high', 'critical')
+                ),
+
+                source_event TEXT NOT NULL,
+
+                actor_user_id TEXT,
+
+                resource_type TEXT,
+
+                resource_id TEXT,
+
+                status TEXT NOT NULL DEFAULT 'open'
+                    CHECK (
+                        status IN (
+                            'open',
+                            'acknowledged',
+                            'resolved'
+                        )
+                    )
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_alerts_occurred_at
+                ON security_alerts(occurred_at);
+
+            CREATE INDEX IF NOT EXISTS idx_alerts_severity
+                ON security_alerts(severity);
+
+            CREATE INDEX IF NOT EXISTS idx_alerts_status
+                ON security_alerts(status);
+
+            CREATE INDEX IF NOT EXISTS idx_alerts_type
+                ON security_alerts(alert_type);
 
             CREATE TABLE IF NOT EXISTS users (
                 user_id TEXT PRIMARY KEY,

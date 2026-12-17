@@ -7,6 +7,7 @@ from app.database.connection import initialize_database
 from app.database.tickets import get_ticket, list_tickets
 from app.database.users import authenticate_user, create_user
 from app.main import create_app
+from app.security.audit import record_security_event
 from app.security.pending_actions import (
     cancel_pending_action,
     confirm_pending_action,
@@ -65,7 +66,38 @@ def web_client(web_database):
     with (
         patch("app.main.initialize_database"),
         patch("app.main.cleanup_expired_sessions"),
-
+        patch(
+            "app.api.auth.record_security_event",
+            side_effect=lambda event_type,
+            outcome,
+            actor_user_id=None,
+            resource_type=None,
+            resource_id=None:
+                record_security_event(
+                    event_type=event_type,
+                    outcome=outcome,
+                    actor_user_id=actor_user_id,
+                    resource_type=resource_type,
+                    resource_id=resource_id,
+                    database_path=db,
+                ),
+        ),
+        patch(
+            "app.security.authentication.record_security_event",
+            side_effect=lambda event_type,
+            outcome,
+            actor_user_id=None,
+            resource_type=None,
+            resource_id=None:
+                record_security_event(
+                    event_type=event_type,
+                    outcome=outcome,
+                    actor_user_id=actor_user_id,
+                    resource_type=resource_type,
+                    resource_id=resource_id,
+                    database_path=db,
+                ),
+        ),
         patch(
             "app.api.auth.authenticate_user",
             side_effect=lambda username, password:

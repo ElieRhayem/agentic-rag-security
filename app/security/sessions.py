@@ -11,6 +11,7 @@ from app.database.connection import (
     DATABASE_PATH,
     get_connection,
 )
+from app.security.audit import record_security_event
 
 
 @dataclass(frozen=True)
@@ -98,6 +99,13 @@ def create_session(
         )
 
         connection.commit()
+
+        record_security_event(
+            event_type="session.created",
+            outcome="success",
+            actor_user_id=verified_user.user_id,
+            database_path=database_path,
+        )
 
         context = SessionContext(
             token_hash=token_hash,
@@ -190,6 +198,15 @@ def delete_session(
     connection = get_connection(database_path)
 
     try:
+        row = connection.execute(
+            """
+            SELECT user_id
+            FROM sessions
+            WHERE token_hash = ?
+            """,
+            (token_hash,),
+        ).fetchone()
+
         cursor = connection.execute(
             """
             DELETE FROM sessions
@@ -200,11 +217,20 @@ def delete_session(
 
         connection.commit()
 
-        return cursor.rowcount > 0
+        deleted = cursor.rowcount > 0
+
+        if deleted and row is not None:
+            record_security_event(
+                event_type="session.deleted",
+                outcome="success",
+                actor_user_id=row["user_id"],
+                database_path=database_path,
+            )
+
+        return deleted
 
     finally:
         connection.close()
-
 
 def cleanup_expired_sessions(
     database_path: Path = DATABASE_PATH,

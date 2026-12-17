@@ -17,6 +17,7 @@ from app.api.schemas import (
     ActionDecisionRequest,
     ChatRequest,
 )
+from app.security.alerts import record_security_alert
 from app.security.authentication import require_csrf
 from app.security.knowledge_integrity import KnowledgeIntegrityError
 from app.security.pending_actions import (
@@ -57,6 +58,15 @@ def chat(
             )
 
         except KnowledgeIntegrityError as exc:
+
+            record_security_alert(
+                alert_type="knowledge.integrity_failure",
+                severity="critical",
+                source_event="knowledge.integrity_verification",
+                actor_user_id=session.user.user_id,
+                resource_type="knowledge_base",
+                resource_id="chat",
+            )
 
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

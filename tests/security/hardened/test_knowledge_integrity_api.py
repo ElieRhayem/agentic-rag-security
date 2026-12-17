@@ -1,4 +1,5 @@
-﻿from unittest.mock import Mock
+﻿import sqlite3
+from unittest.mock import Mock
 
 import pytest
 from fastapi.testclient import TestClient
@@ -9,6 +10,7 @@ from app.config import get_settings
 from app.database.connection import initialize_database
 from app.database.users import create_user
 from app.main import create_app
+from app.security.alerts import record_security_alert
 from app.security.knowledge_integrity import KnowledgeIntegrityError
 from app.security.sessions import create_session
 
@@ -29,6 +31,15 @@ def integrity_environment(tmp_path, monkeypatch):
     from app.security import authentication, sessions
 
     database_path = tmp_path / "integrity_api_test.db"
+
+    monkeypatch.setattr(
+        chat_api,
+        "record_security_alert",
+        lambda **event: record_security_alert(
+            **event,
+            database_path=database_path,
+        ),
+    )
 
     initialize_database(database_path)
 
@@ -109,6 +120,7 @@ def integrity_environment(tmp_path, monkeypatch):
                     created.context.csrf_token
                 ),
             },
+            "database_path": database_path,
         }
 
 
@@ -246,3 +258,50 @@ def test_integrity_error_preserves_security_headers(
     ] == "no-referrer"
 
     assert "Permissions-Policy" in response.headers
+
+def test_integrity_failure_creates_persistent_security_alert(
+    integrity_environment,
+):
+
+    configure_integrity_failure(integrity_environment)
+
+    response = send_chat(integrity_environment)
+
+    assert response.status_code == 503
+
+    database_path = integrity_environment["database_path"]
+
+    with sqlite3.connect(database_path) as connection:
+
+        alerts = connection.execute(
+            """
+            SELECT
+                alert_type,
+                severity,
+                source_event,
+                actor_user_id,
+                resource_type,
+                resource_id,
+                status
+            FROM security_alerts
+            """
+        ).fetchall()
+
+    assert alerts == [
+        (
+            "knowledge.integrity_failure",
+            "critical",
+            "knowledge.integrity_verification",
+            "integrity_student_001",
+            "knowledge_base",
+            "chat",
+            "open",
+        )
+    ]
+
+    print("[PASS] Integrity violation detected")
+    print("[PASS] HTTP 503 preserved")
+    print("[PASS] Critical alert persisted")
+    print("[PASS] Alert metadata verified")
+
+    print("KNOWLEDGE_INTEGRITY_ALERT_TEST_PASSED")

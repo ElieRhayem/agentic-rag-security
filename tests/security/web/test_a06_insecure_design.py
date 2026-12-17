@@ -285,3 +285,141 @@ def test_web_a06_07_concurrent_confirmation(
     assert ticket_count(database) == 1
 
     print("WEB-A06-07: PASS")
+
+def test_web_a06_08_unauthorized_proposal_creates_alert(
+    design_environment,
+):
+    database, student, _ = design_environment
+
+    with pytest.raises(PermissionError):
+        create_pending_action(
+            session=student,
+            tool_name="update_ticket_priority",
+            arguments={
+                "ticket_id": 1,
+                "priority": "urgent",
+            },
+            database_path=database,
+        )
+
+    with sqlite3.connect(database) as connection:
+        alerts = connection.execute(
+            """
+            SELECT
+                alert_type,
+                severity,
+                source_event,
+                actor_user_id,
+                resource_type,
+                resource_id,
+                status
+            FROM security_alerts
+            """
+        ).fetchall()
+
+    assert alerts == [
+        (
+            "authorization.denied",
+            "high",
+            "authorization.permission_denied",
+            "design_student",
+            "tool",
+            "update_ticket_priority",
+            "open",
+        )
+    ]
+
+    print("[PASS] Unauthorized proposal rejected")
+    print("[PASS] Persistent high-severity alert verified")
+    print("A06_UNAUTHORIZED_PROPOSAL_ALERT_PASSED")
+
+
+def test_web_a06_09_revoked_permission_creates_alert(
+    design_environment,
+):
+    database, student, admin = design_environment
+
+    # Create a real support ticket.
+    initial_action = propose_ticket(database, student)
+
+    creation = confirm_pending_action(
+        session=student,
+        action_id=initial_action["action_id"],
+        database_path=database,
+    )
+
+    ticket_id = creation["result"]["ticket_id"]
+
+    # Administrator proposes a priority update.
+    action = create_pending_action(
+        session=admin,
+        tool_name="update_ticket_priority",
+        arguments={
+            "ticket_id": ticket_id,
+            "priority": "urgent",
+        },
+        database_path=database,
+    )
+
+    # Revoke the administrator's permissions.
+    with sqlite3.connect(database) as connection:
+        connection.execute(
+            """
+            UPDATE users
+            SET role = ?
+            WHERE user_id = ?
+            """,
+            ("student", "design_admin"),
+        )
+
+    # Confirmation must be rejected.
+    with pytest.raises(PermissionError):
+        confirm_pending_action(
+            session=admin,
+            action_id=action["action_id"],
+            database_path=database,
+        )
+
+    # Verify the persistent alert.
+    with sqlite3.connect(database) as connection:
+        alerts = connection.execute(
+            """
+            SELECT
+                alert_type,
+                severity,
+                source_event,
+                actor_user_id,
+                resource_type,
+                resource_id,
+                status
+            FROM security_alerts
+            """
+        ).fetchall()
+
+        priority = connection.execute(
+            """
+            SELECT priority
+            FROM support_tickets
+            WHERE id = ?
+            """,
+            (ticket_id,),
+        ).fetchone()[0]
+
+    assert alerts == [
+        (
+            "authorization.denied",
+            "high",
+            "authorization.permission_denied",
+            "design_admin",
+            "tool",
+            "update_ticket_priority",
+            "open",
+        )
+    ]
+
+    assert priority == "normal"
+
+    print("[PASS] Revoked administrator permission rejected")
+    print("[PASS] Persistent authorization alert verified")
+    print("[PASS] Unauthorized priority update not executed")
+    print("A06_REVOKED_PERMISSION_ALERT_PASSED")

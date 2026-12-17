@@ -12,6 +12,7 @@ from app.api.health import router as health_router
 from app.api.tickets import router as tickets_router
 from app.config import PROJECT_ROOT, get_settings
 from app.database.connection import initialize_database
+from app.security.alerts import record_security_alert
 from app.security.authentication_limits import AuthenticationLimiter
 from app.security.headers import SecurityHeadersMiddleware
 from app.security.resource_limits import ChatResourceLimiter
@@ -29,7 +30,10 @@ async def lifespan(app: FastAPI):
     yield
 
 
-def create_app() -> FastAPI:
+def create_app(
+    *,
+    security_alert_recorder=None,
+) -> FastAPI:
 
     settings = get_settings()
 
@@ -95,7 +99,13 @@ def create_app() -> FastAPI:
 
     application.state.authentication_limiter = AuthenticationLimiter()
 
+    application.state.security_alert_recorder = (
+        security_alert_recorder
+    )
+
     return application
 
 
-app = create_app()
+app = create_app(
+    security_alert_recorder=record_security_alert
+)

@@ -11,6 +11,7 @@ from fastapi import (
 )
 
 from app.config import get_settings
+from app.security.audit import record_security_event
 from app.security.sessions import (
     SessionContext,
     get_session,
@@ -30,6 +31,13 @@ def get_current_session(
     session = get_session(token)
 
     if session is None:
+        record_security_event(
+            event_type="authorization.denied",
+            outcome="denied",
+            resource_type="endpoint",
+            resource_id=request.url.path,
+        )
+
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authentication required.",
@@ -46,6 +54,12 @@ def require_admin(
 ) -> SessionContext:
 
     if session.user.role != "admin":
+        record_security_event(
+            event_type="authorization.denied",
+            outcome="denied",
+            actor_user_id=session.user.user_id,
+            resource_type="endpoint",
+        )
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Administrator access required.",
@@ -71,6 +85,13 @@ def require_csrf(
         or len(supplied_token) > 128
         or not supplied_token.isascii()
     ):
+        record_security_event(
+            event_type="csrf.denied",
+            outcome="denied",
+            actor_user_id=session.user.user_id,
+            resource_type="endpoint",
+            resource_id=request.url.path,
+        )
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Invalid CSRF token.",
@@ -80,6 +101,13 @@ def require_csrf(
         supplied_token,
         session.csrf_token,
     ):
+        record_security_event(
+            event_type="csrf.denied",
+            outcome="denied",
+            actor_user_id=session.user.user_id,
+            resource_type="endpoint",
+            resource_id=request.url.path,
+        )
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Invalid CSRF token.",

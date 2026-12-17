@@ -1,3 +1,4 @@
+import hashlib
 from typing import Annotated
 
 from fastapi import (
@@ -12,6 +13,7 @@ from fastapi import (
 from app.api.schemas import LoginRequest
 from app.config import get_settings
 from app.database.users import authenticate_user
+from app.security.audit import record_security_event
 from app.security.authentication import (
     clear_session_cookie,
     get_current_session,
@@ -21,6 +23,7 @@ from app.security.authentication import (
 from app.security.request_validation import (
     require_login_request,
 )
+from app.security.resource_limits import ResourceLimitError
 from app.security.sessions import (
     SessionContext,
     create_session,
@@ -64,17 +67,40 @@ def login(
         else "unknown"
     )
 
-    user = request.app.state.authentication_limiter.authenticate(
-        username=payload.username,
-        source_ip=source_ip,
-        verifier=lambda: authenticate_user(
-            payload.username,
-            payload.password,
-        ),
-    )
+    try:
+        user = request.app.state.authentication_limiter.authenticate(
+            username=payload.username,
+            source_ip=source_ip,
+            verifier=lambda: authenticate_user(
+                payload.username,
+                payload.password,
+            ),
+        )
+
+    except ResourceLimitError:
+        recorder = getattr(
+            request.app.state,
+            "security_alert_recorder",
+            None,
+        )
+
+        if recorder is not None:
+            source_hash = hashlib.sha256(
+                source_ip.encode("utf-8")
+            ).hexdigest()
+
+            recorder(
+                alert_type="authentication.brute_force_suspected",
+                severity="high",
+                source_event="authentication.rate_limit",
+                resource_type="source_ip_sha256",
+                resource_id=source_hash,
+            )
+
+        raise
+
 
     if user is None:
-
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid username or password.",
@@ -94,7 +120,18 @@ def login(
 
         created_session = create_session(user)
 
+        record_security_event(
+            event_type="authentication.login",
+            outcome="success",
+            actor_user_id=user.user_id,
+        )
+
     except PermissionError as exc:
+
+        record_security_event(
+            event_type="authentication.login",
+            outcome="failure",
+        )
 
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -139,6 +176,12 @@ def logout(
     )
 
     delete_session(token)
+
+    record_security_event(
+        event_type="authentication.logout",
+        outcome="success",
+        actor_user_id=session.user.user_id,
+    )
 
     clear_session_cookie(response)
 
