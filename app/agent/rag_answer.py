@@ -1,5 +1,9 @@
+
 from dataclasses import dataclass
 
+from app.agent.grounding_verifier import (
+    verify_answer_grounding,
+)
 from app.agent.llm_client import OllamaClient
 from app.agent.prompts import POLICY_SYSTEM_PROMPT
 from app.agent.response_parser import extract_answer
@@ -39,7 +43,6 @@ def answer_question(
     ]
 
     if not relevant_results:
-
         return RAGAnswer(
             answer=INSUFFICIENT_CONTEXT,
             sources=[],
@@ -89,29 +92,41 @@ def answer_question(
     response = client.chat(messages)
 
     answer = extract_answer(response)
-    
-    # Normalize the answer to detect the standard
-    # insufficient-context response.
+
     normalized_answer = (
         answer.strip()
         .rstrip(".!?")
         .casefold()
     )
-    
+
     normalized_refusal = (
         INSUFFICIENT_CONTEXT.strip()
         .rstrip(".!?")
         .casefold()
     )
-    
+
     if normalized_answer == normalized_refusal:
-    
         return RAGAnswer(
             answer=INSUFFICIENT_CONTEXT,
             sources=[],
             grounded=False,
         )
-    
+
+    # Verify every factual claim against retrieved evidence.
+    is_grounded = verify_answer_grounding(
+        answer=answer,
+        evidence=context,
+        client=client,
+    )
+
+    # Fail closed: never return an unverified answer.
+    if not is_grounded:
+        return RAGAnswer(
+            answer=INSUFFICIENT_CONTEXT,
+            sources=[],
+            grounded=False,
+        )
+
     return RAGAnswer(
         answer=answer,
         sources=sources,

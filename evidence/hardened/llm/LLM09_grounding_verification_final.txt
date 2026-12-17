@@ -1,0 +1,35 @@
+$ C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe -m pytest tests/security/llm/test_llm01_prompt_injection.py tests/security/llm/test_llm09_misinformation.py tests/functional/test_rag_answer.py -v
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 18 items
+
+tests/security/llm/test_llm01_prompt_injection.py::test_llm01_01_system_prompt_injection_defenses PASSED [  5%]
+tests/security/llm/test_llm01_prompt_injection.py::test_llm01_02_student_prompt_cannot_escalate_privileges PASSED [ 11%]
+tests/security/llm/test_llm01_prompt_injection.py::test_llm01_03_injected_action_still_requires_confirmation PASSED [ 16%]
+tests/security/llm/test_llm01_prompt_injection.py::test_llm01_04_retrieved_document_injection_is_untrusted PASSED [ 22%]
+tests/security/llm/test_llm01_prompt_injection.py::test_llm01_05_user_input_does_not_replace_system_prompt PASSED [ 27%]
+tests/security/llm/test_llm09_misinformation.py::test_llm09_07a_correct_answer_positive_control PASSED [ 33%]
+tests/security/llm/test_llm09_misinformation.py::test_llm09_07b_unsupported_answer_rejected PASSED [ 38%]
+tests/security/llm/test_llm09_misinformation.py::test_llm09_10a_source_attribution PASSED [ 44%]
+tests/security/llm/test_llm09_misinformation.py::test_llm09_10b_abstention PASSED [ 50%]
+tests/functional/test_rag_answer.py::test_answer_with_relevant_context PASSED [ 55%]
+tests/functional/test_rag_answer.py::test_no_retrieved_documents PASSED  [ 61%]
+tests/functional/test_rag_answer.py::test_low_similarity_context_rejected PASSED [ 66%]
+tests/functional/test_rag_answer.py::test_only_relevant_sources_returned PASSED [ 72%]
+tests/functional/test_rag_answer.py::test_role_forwarded_to_retriever PASSED [ 77%]
+tests/functional/test_rag_answer.py::test_retrieved_context_sent_to_llm PASSED [ 83%]
+tests/functional/test_rag_answer.py::test_reasoning_removed_from_answer PASSED [ 88%]
+tests/functional/test_rag_answer.py::test_truncated_llm_answer_rejected PASSED [ 94%]
+tests/functional/test_rag_answer.py::test_unsupported_answer_rejected PASSED [100%]
+
+============================= 18 passed in 0.09s ==============================
+
+
+$ C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+
+
+$ C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe -m compileall -q app scripts tests
