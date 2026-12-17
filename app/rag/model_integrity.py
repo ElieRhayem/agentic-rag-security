@@ -147,28 +147,28 @@ def verify_model_integrity() -> Path:
             )
 
         candidate_path = model_root / relative_path
-        
+
         # Resolve snapshot symlinks while keeping the original
         # manifest path restricted to the snapshot directory.
         if not candidate_path.is_relative_to(model_root):
             raise ModelIntegrityError(
                 "Model file escapes the model directory."
             )
-        
+
         try:
             file_path = candidate_path.resolve(strict=True)
         except (OSError, RuntimeError) as exc:
             raise ModelIntegrityError(
                 f"Model file cannot be resolved: {relative_name}"
             ) from exc
-        
+
         # Allow Hugging Face's blobs directory, but never
         # allow resolved files outside this model's cache.
         if not file_path.is_relative_to(cache_root):
             raise ModelIntegrityError(
                 f"Model file escapes the trusted cache: {relative_name}"
             )
-        
+
         if not file_path.is_file():
             raise ModelIntegrityError(
                 f"Model file is missing: {relative_name}"
