@@ -230,6 +230,11 @@ def test_web_a10_05_exception_security_headers(
 
     print("WEB-A10-05:", classification)
 
+    assert all(results), (
+        "One or more exception security headers "
+        "are missing or incorrect."
+    )
+
 
 def test_web_a10_06_failed_operation(
     exception_environment,

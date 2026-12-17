@@ -66,5 +66,21 @@ def register_error_handlers(app: FastAPI) -> None:
                 "Cache-Control": "no-store",
                 "X-Content-Type-Options": "nosniff",
                 "X-Frame-Options": "DENY",
+                "Referrer-Policy": "no-referrer",
+                "Permissions-Policy": (
+                    "camera=(), microphone=(), geolocation=()"
+                ),
+                "Content-Security-Policy": (
+                    "default-src 'self'; "
+                    "script-src 'self'; "
+                    "style-src 'self'; "
+                    "img-src 'self' data:; "
+                    "connect-src 'self'; "
+                    "font-src 'self'; "
+                    "object-src 'none'; "
+                    "base-uri 'self'; "
+                    "frame-ancestors 'none'; "
+                    "form-action 'self'"
+                ),
             },
         )

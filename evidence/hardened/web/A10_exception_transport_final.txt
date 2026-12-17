@@ -1,0 +1,87 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 24 items
+
+tests/security/web/test_a10_exceptions.py::test_web_a10_01_invalid_request 
+WEB-A10-01 - INVALID REQUEST HANDLING
+HTTP status: 422
+Response: {'detail': 'Invalid request data.'}
+WEB-A10-01: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_ai_failure_handling[LLMError-WEB-A10-02] 
+WEB-A10-02 - AI FAILURE HANDLING
+Simulated exception: LLMError
+HTTP status: 503
+Response: {'detail': 'The AI assistant is temporarily unavailable.'}
+Internal exception details exposed: False
+WEB-A10-02: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_ai_failure_handling[ResponseParsingError-WEB-A10-03] 
+WEB-A10-03 - AI FAILURE HANDLING
+Simulated exception: ResponseParsingError
+HTTP status: 503
+Response: {'detail': 'The AI assistant is temporarily unavailable.'}
+Internal exception details exposed: False
+WEB-A10-03: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_web_a10_04_unexpected_exception 
+WEB-A10-04 - UNEXPECTED EXCEPTION
+HTTP status: 500
+Response: {'detail': 'An internal server error occurred.'}
+Internal exception details exposed: False
+WEB-A10-04: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_web_a10_05_exception_security_headers 
+WEB-A10-05 - EXCEPTION SECURITY HEADERS
+Cache-Control: PASS
+X-Content-Type-Options: PASS
+X-Frame-Options: PASS
+Referrer-Policy: PASS
+Content-Security-Policy: PRESENT
+Permissions-Policy: PRESENT
+Header checks passed: 6
+Total header checks: 6
+WEB-A10-05: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_web_a10_06_failed_operation 
+WEB-A10-06 - FAILED OPERATION HANDLING
+Final action status: failed
+Support tickets created: 0
+Database integrity: ok
+Failed action replay rejected: True
+WEB-A10-06: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_web_a10_07_application_recovery 
+WEB-A10-07 - APPLICATION RECOVERY
+Exceptional request: 500
+Subsequent health request: 200
+WEB-A10-07: PASS
+PASSED
+tests/security/web/test_a10_exceptions.py::test_web_a10_08_expired_action 
+WEB-A10-08 - EXPIRED ACTION HANDLING
+Expired action rejected: True
+Final action status: expired
+Support tickets created: 0
+WEB-A10-08: PASS
+PASSED
+tests/security/hardened/test_transport_security.py::test_secure_cookie_enforcement[False-False-False] PASSED
+tests/security/hardened/test_transport_security.py::test_secure_cookie_enforcement[False-True-True] PASSED
+tests/security/hardened/test_transport_security.py::test_secure_cookie_enforcement[True-False-True] PASSED
+tests/security/hardened/test_transport_security.py::test_secure_cookie_enforcement[True-True-True] PASSED
+tests/security/hardened/test_transport_security.py::test_secure_cookie_deletion PASSED
+tests/security/hardened/test_transport_security.py::test_profile_specific_origins[False-http] PASSED
+tests/security/hardened/test_transport_security.py::test_profile_specific_origins[True-https] PASSED
+tests/security/hardened/test_transport_security.py::test_https_middleware[False-http-200] PASSED
+tests/security/hardened/test_transport_security.py::test_https_middleware[True-http-403] PASSED
+tests/security/hardened/test_transport_security.py::test_https_middleware[True-https-200] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[https://127.0.0.1:8000-200] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[https://localhost:8000-200] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[http://127.0.0.1:8000-403] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[https://example.invalid-403] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[null-403] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[None-403] PASSED
+
+============================= 24 passed in 11.22s =============================
