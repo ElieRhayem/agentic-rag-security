@@ -1,6 +1,11 @@
+
 from functools import lru_cache
 
 from sentence_transformers import SentenceTransformer
+
+from app.rag.model_integrity import (
+    verify_model_integrity,
+)
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 EMBEDDING_DIMENSION = 384
@@ -9,9 +14,13 @@ EMBEDDING_DIMENSION = 384
 @lru_cache(maxsize=1)
 def get_embedding_model() -> SentenceTransformer:
 
+    # Verify every pinned model file before loading.
+    model_path = verify_model_integrity()
+
     model = SentenceTransformer(
-        MODEL_NAME,
+        str(model_path),
         device="cpu",
+        local_files_only=True,
     )
 
     dimension = model.get_embedding_dimension()

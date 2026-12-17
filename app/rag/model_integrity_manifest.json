@@ -1,0 +1,33 @@
+{
+    "format_version": 1,
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "verification_method": "sha256",
+    "files": {
+        "model.safetensors": {
+            "size": 90868376,
+            "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+            "git_blob_id": "d49eff1e4a6f0e3ba5069f21c6d20aad156dd2c9"
+        },
+        "config.json": {
+            "size": 612,
+            "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+            "git_blob_id": "72b987fd805cfa2b58c4c8c952b274a11bfd5a00"
+        },
+        "modules.json": {
+            "size": 349,
+            "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+            "git_blob_id": "952a9b81c0bfd99800fabf352f69c7ccd46c5e43"
+        },
+        "tokenizer.json": {
+            "size": 466247,
+            "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+            "git_blob_id": "cb202bfe2e3c98645018a6d12f182a434c9d3e02"
+        },
+        "1_Pooling/config.json": {
+            "size": 190,
+            "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+            "git_blob_id": "d1514c3162bbe87b343f565fadc62e6c06f04f03"
+        }
+    }
+}
