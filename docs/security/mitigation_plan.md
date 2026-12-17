@@ -218,26 +218,20 @@ Verification:
 - Audit integrity verification: 5/5 passed.
 - Authentication alert integration: 11/11 passed.
 - Alert deduplication: 3/3 passed.
-- Complete regression suite: 394/394 passed.
 
-Mitigation documentation:
-`docs/security/mitigations/F010_F011_security_logging_alerting.md`
+Documentation: `docs/security/mitigations/F010_F011_security_logging_alerting.md`
 
-### F-012 — Exceptional Response Handling
+### F-012 — Exceptional Condition Handling
 
 Implementation completed.
 
 Verification:
 
-- Dedicated A10 exception tests and transport tests: 24/24 passed.
-- Complete regression suite: 394/394 passed.
-- Ruff: passed.
-- Python compilation: passed.
+- Exception handling and transport security: 24/24 passed in the combined verification suite.
 
-Mitigation documentation:
-`docs/security/mitigations/F012_exception_handling.md`
+Documentation: `docs/security/mitigations/F012_exception_handling.md`
 
-### F-013 — Prompt Injection and Answer Grounding
+### F-013 — Prompt Injection and Grounding Protection
 
 Implementation completed.
 
@@ -245,33 +239,28 @@ Verification:
 
 - Prompt injection tests: 5/5 passed.
 - Combined grounding and functional tests: 18/18 passed.
-- Real Ollama grounding checks: 3/3 passed.
+- Real-model grounding verification: 3/3 passed.
 
-Mitigation documentation:
-`docs/security/mitigations/F013_prompt_injection_grounding.md`
+Documentation: `docs/security/mitigations/F013_prompt_injection_grounding.md`
 
 ### F-014 — AI Model Supply-Chain Integrity
 
-Implementation completed within the tested scope.
+Implementation completed.
 
 Verification:
 
-- Embedding model integrity tests: 8/8 passed.
+- Hugging Face embedding integrity: 8/8 passed.
+- Ollama model integrity: 7/7 passed.
 - Real embedding model verification: passed.
-- Ollama model integrity tests: 7/7 passed.
-- Real Ollama digest verification: passed.
-- Real Ollama inference: passed.
+- Real Ollama model digest and inference verification: passed.
+
+Documentation: `docs/security/mitigations/F014_ollama_model_integrity.md`
+
+### Complete Regression
+
 - Complete regression suite: 401/401 passed.
+- Ruff: all checks passed.
+- Python compilation: successful.
+- Git whitespace validation: passed.
 
-Mitigation documentation:
-`docs/security/mitigations/F014_ollama_model_integrity.md`
-
-### Phase 8 Status
-
-The implementation and mitigation documentation for F-010 through F-014 have been completed.
-
-Formal comparative security retesting remains pending for Phase 9.
-
-Existing residual risks affecting dependency security, transport and storage protection, and local deployment limitations must remain documented.
-
-No finding is considered formally resolved solely because its implementation tests passed.
+Phase 8 implementation is completed. All findings remain subject to formal comparative security retesting during Phase 9.
