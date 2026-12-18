@@ -1,0 +1,101 @@
+PHASE 9.6 - FINAL SECURITY FINDINGS DISPOSITION
+================================================
+
+F-001 | ChromaDB dependency vulnerabilities
+Status: OPEN
+Reason: Four reported advisories remain.
+Evidence: A03_dependency_comparison.json
+
+F-002 | Filelock dependency vulnerabilities
+Status: MITIGATED
+Reason: Updated from 4.2.4 to 4.6.1; no remaining reported advisories.
+Evidence: A03_dependency_comparison.txt
+
+F-003 | Orjson dependency vulnerabilities
+Status: OPEN
+Reason: Four reported advisories remain. MeteorJSON was evaluated
+but not adopted in the production environment.
+Evidence: meteorjson_full_regression_summary.txt
+
+F-004 | Starlette dependency vulnerabilities
+Status: MITIGATED
+Reason: Updated from 0.46.2 to 1.10.0; no remaining reported advisories.
+Evidence: A03_dependency_comparison.txt
+
+F-005 | Transport security
+Status: PARTIALLY VERIFIED
+Reason: Automated security tests passed 16/16.
+Live authenticated HTTPS verification remains separate.
+Evidence: phase9_F005_retest_summary.txt
+
+F-006 | Database and backup encryption
+Status: OPEN
+Reason: Database-level encryption remains unimplemented.
+
+F-007 | Resource and business-operation protection
+Status: MITIGATED WITHIN TESTED SCOPE
+Reason: Live quota enforcement and HTTP 429 behavior verified.
+Evidence: LLM10_live_resource_tests.txt
+
+F-008 | Authentication throttling
+Status: MITIGATED WITHIN TESTED SCOPE
+Reason: Live brute-force throttling and legitimate login recovery verified.
+Evidence: A07_live_authentication_tests.txt
+
+F-009 | Knowledge and document integrity
+Status: MITIGATED WITHIN TESTED SCOPE
+Reason: Document, classification, ingestion and retrieval integrity
+controls implemented and tested.
+Residual limitations remain documented.
+Evidence: F009_knowledge_integrity_comparison.txt
+
+F-010 | Security logging and audit integrity
+Status: PARTIALLY VERIFIED
+Reason: Audit integrity tests passed 5/5.
+Some logging scenarios require additional review.
+Evidence: A09_security_logging_final.txt
+A09_audit_integrity_tests.txt
+
+F-011 | Security monitoring and alerting
+Status: PARTIALLY MITIGATED
+Reason: Authentication alert generation, persistence and
+deduplication verified. Broader alert coverage is not established.
+Evidence: A09_authentication_alerts.txt
+A09_alert_deduplication_tests.txt
+
+F-012 | Exception handling and security headers
+Status: MITIGATED WITHIN TESTED SCOPE
+Reason: All 24 A10 verification tests passed.
+Evidence: A10_final_verification.txt
+
+F-013 | Prompt injection and answer grounding
+Status: MITIGATED WITHIN TESTED SCOPE
+Reason: Prompt injection and grounding tests passed.
+Real-model grounding verification passed.
+Evidence: LLM01_prompt_injection_final.txt
+LLM09_grounding_verification_final.txt
+LLM09_real_model_grounding_smoke.txt
+
+F-014 | AI model supply-chain integrity
+Status: MITIGATED WITHIN TESTED SCOPE
+Reason: Automated model integrity tests passed 15/15.
+Real embedding and Ollama model verification passed.
+Evidence: hardened_model_integrity_retest.txt
+real_model_integrity_retest.txt
+
+================================================
+PHASE 9.6 CONCLUSION
+
+The hardened application demonstrates substantial
+security improvements over its original baseline.
+
+Several findings have been mitigated within the tested
+scope. Some findings remain open or partially verified.
+
+No claim of complete security remediation is made.
+
+Dependency assessment work intentionally excluded
+from the remaining Phase 9.5 scope.
+
+Formal final comparative assessment remains part
+of Phase 9.8.

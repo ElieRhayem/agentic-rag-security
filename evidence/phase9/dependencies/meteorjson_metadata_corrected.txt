@@ -1,0 +1,24 @@
+ISOLATED DIRECTORY: C:\Users\j\AppData\Local\Temp\agentic-rag-meteorjson-test
+
+PACKAGE: meteorjson
+VERSION: 3.13.0
+SUMMARY: A fast Python JSON library
+LICENSE: None
+AUTHOR: None
+REQUIRES PYTHON: >=3.10
+PROJECT URL: changelog, https://github.com/trailofbits/meteorjson/blob/main/CHANGELOG.md
+PROJECT URL: documentation, https://github.com/trailofbits/meteorjson/blob/main/README.md
+PROJECT URL: source, https://github.com/trailofbits/meteorjson
+INSTALLER: pip
+
+
+PACKAGE: meteorjson-orjson
+VERSION: 0.1.0
+SUMMARY: Opt-in orjson import compatibility for meteorjson
+LICENSE: None
+AUTHOR: None
+REQUIRES PYTHON: >=3.10
+INSTALLER: pip
+
+
+PACKAGE METADATA INSPECTION COMPLETE

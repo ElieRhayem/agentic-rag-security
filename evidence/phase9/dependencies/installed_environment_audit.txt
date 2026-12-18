@@ -1,0 +1,27 @@
+pip-audit.exe : WARNING:pip_audit._dependency_source.pip:pip-audit will run pip against 
+C:\Users\j\AppData\Local\Temp\agentic-rag-audit-venv\Scripts\python.exe, but you have a virtual environment loaded at 
+C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv. This may result in 
+unintuitive audits, since your local environment will not be audited. You can forcefully override this behavior by 
+setting PIPAPI_PYTHON_LOCATION to the location of your virtual environment's Python interpreter.
+At line:1 char:1
++ & "$AuditVenv\Scripts\pip-audit.exe" `
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING:pip_aud...on interpreter.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Found 9 known vulnerabilities in 2 packages
+Name     Version ID              Fix Versions
+-------- ------- --------------- ------------
+chromadb 1.5.9   PYSEC-2026-311
+chromadb 1.5.9   PYSEC-2026-311
+chromadb 1.5.9   PYSEC-2026-3814
+chromadb 1.5.9   PYSEC-2026-3815
+chromadb 1.5.9   PYSEC-2026-3813
+orjson   3.13.0  PYSEC-2026-4404
+orjson   3.13.0  PYSEC-2026-4405
+orjson   3.13.0  PYSEC-2026-4403
+orjson   3.13.0  PYSEC-2026-4406
+
+Name  Skip Reason
+----- -------------------------------------------------------------------------
+torch Dependency not found on PyPI and could not be audited: torch (2.15.0+cpu)

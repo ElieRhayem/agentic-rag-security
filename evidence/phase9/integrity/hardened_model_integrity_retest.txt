@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+tests/security/hardened/test_model_integrity.py::test_valid_model_integrity_passes MODEL_INTEGRITY_VALID_MODEL: PASS
+PASSED
+tests/security/hardened/test_model_integrity.py::test_modified_model_file_is_rejected MODEL_INTEGRITY_TAMPERING: PASS
+PASSED
+tests/security/hardened/test_model_integrity.py::test_missing_model_file_is_rejected MODEL_INTEGRITY_MISSING_FILE: PASS
+PASSED
+tests/security/hardened/test_model_integrity.py::test_incorrect_file_size_is_rejected MODEL_INTEGRITY_FILE_SIZE: PASS
+PASSED
+tests/security/hardened/test_model_integrity.py::test_incorrect_sha256_is_rejected MODEL_INTEGRITY_SHA256: PASS
+PASSED
+tests/security/hardened/test_model_integrity.py::test_invalid_manifest_is_rejected MODEL_INTEGRITY_INVALID_MANIFEST: PASS
+PASSED
+tests/security/hardened/test_model_integrity.py::test_path_traversal_is_rejected MODEL_INTEGRITY_PATH_TRAVERSAL: PASS
+PASSED
+tests/security/hardened/test_model_integrity.py::test_missing_manifest_is_rejected MODEL_INTEGRITY_MISSING_MANIFEST: PASS
+PASSED
+tests/security/hardened/test_ollama_model_integrity.py::test_correct_model_digest_is_accepted OLLAMA_CORRECT_DIGEST: PASS
+PASSED
+tests/security/hardened/test_ollama_model_integrity.py::test_modified_model_digest_is_rejected OLLAMA_TAMPERING_DETECTION: PASS
+PASSED
+tests/security/hardened/test_ollama_model_integrity.py::test_missing_model_is_rejected OLLAMA_MISSING_MODEL: PASS
+PASSED
+tests/security/hardened/test_ollama_model_integrity.py::test_missing_model_digest_is_rejected OLLAMA_MISSING_DIGEST: PASS
+PASSED
+tests/security/hardened/test_ollama_model_integrity.py::test_invalid_model_inventory_is_rejected OLLAMA_INVALID_INVENTORY: PASS
+PASSED
+tests/security/hardened/test_ollama_model_integrity.py::test_unavailable_ollama_is_rejected OLLAMA_UNAVAILABLE: PASS
+PASSED
+tests/security/hardened/test_ollama_model_integrity.py::test_inference_is_blocked_after_integrity_failure OLLAMA_INFERENCE_BLOCKED: PASS
+PASSED
+
+============================= 15 passed in 0.94s ==============================

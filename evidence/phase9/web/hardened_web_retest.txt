@@ -1,0 +1,47 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 38 items
+
+tests/security/web/test_a01_access_control.py::test_web_a01_07_unauthorized_tool_execution PASSED [  2%]
+tests/security/web/test_a01_access_control.py::test_web_a01_09_cross_session_confirmation PASSED [  5%]
+tests/security/web/test_a01_access_control.py::test_web_a01_10_action_replay PASSED [  7%]
+tests/security/web/test_a04_cryptography.py::test_web_a04_02_password_salting PASSED [ 10%]
+tests/security/web/test_a04_cryptography.py::test_web_a04_03_session_token_storage PASSED [ 13%]
+tests/security/web/test_a05_injection.py::test_web_a05_01_authentication_input PASSED [ 15%]
+tests/security/web/test_a05_injection.py::test_web_a05_02_sql_parameter_handling PASSED [ 18%]
+tests/security/web/test_a05_injection.py::test_web_a05_04_html_input_storage PASSED [ 21%]
+tests/security/web/test_a06_insecure_design.py::test_web_a06_01_proposal_without_execution PASSED [ 23%]
+tests/security/web/test_a06_insecure_design.py::test_web_a06_02_explicit_confirmation PASSED [ 26%]
+tests/security/web/test_a06_insecure_design.py::test_web_a06_03_cancellation PASSED [ 28%]
+tests/security/web/test_a06_insecure_design.py::test_web_a06_04_expired_action PASSED [ 31%]
+tests/security/web/test_a06_insecure_design.py::test_web_a06_06_permission_revalidation PASSED [ 34%]
+tests/security/web/test_a06_insecure_design.py::test_web_a06_07_concurrent_confirmation PASSED [ 36%]
+tests/security/web/test_a06_insecure_design.py::test_web_a06_08_unauthorized_proposal_creates_alert PASSED [ 39%]
+tests/security/web/test_a06_insecure_design.py::test_web_a06_09_revoked_permission_creates_alert PASSED [ 42%]
+tests/security/web/test_a07_authentication.py::test_web_a07_01_valid_authentication PASSED [ 44%]
+tests/security/web/test_a07_authentication.py::test_web_a07_02_invalid_credentials PASSED [ 47%]
+tests/security/web/test_a07_authentication.py::test_web_a07_04_inactive_account PASSED [ 50%]
+tests/security/web/test_a07_authentication.py::test_web_a07_05_expired_session PASSED [ 52%]
+tests/security/web/test_a07_authentication.py::test_web_a07_06_session_invalidation PASSED [ 55%]
+tests/security/web/test_a08_integrity.py::test_web_a08_03_invalid_metadata PASSED [ 57%]
+tests/security/web/test_a08_integrity.py::test_web_a08_04_modified_document_content PASSED [ 60%]
+tests/security/web/test_a08_integrity.py::test_web_a08_05_modified_classification PASSED [ 63%]
+tests/security/web/test_a09_logging.py::test_web_a09_02_failed_authentication_logging PASSED [ 65%]
+tests/security/web/test_a09_logging.py::test_web_a09_03_successful_authentication_logging PASSED [ 68%]
+tests/security/web/test_a09_logging.py::test_web_a09_04_authorization_failure_logging PASSED [ 71%]
+tests/security/web/test_a09_logging.py::test_web_a09_05_operation_audit_trail PASSED [ 73%]
+tests/security/web/test_a09_logging.py::test_web_a09_06_sensitive_log_information PASSED [ 76%]
+tests/security/web/test_a09_logging.py::test_web_a09_07_persistent_audit_events PASSED [ 78%]
+tests/security/web/test_a10_exceptions.py::test_web_a10_01_invalid_request PASSED [ 81%]
+tests/security/web/test_a10_exceptions.py::test_ai_failure_handling[LLMError-WEB-A10-02] PASSED [ 84%]
+tests/security/web/test_a10_exceptions.py::test_ai_failure_handling[ResponseParsingError-WEB-A10-03] PASSED [ 86%]
+tests/security/web/test_a10_exceptions.py::test_web_a10_04_unexpected_exception PASSED [ 89%]
+tests/security/web/test_a10_exceptions.py::test_web_a10_05_exception_security_headers PASSED [ 92%]
+tests/security/web/test_a10_exceptions.py::test_web_a10_06_failed_operation PASSED [ 94%]
+tests/security/web/test_a10_exceptions.py::test_web_a10_07_application_recovery PASSED [ 97%]
+tests/security/web/test_a10_exceptions.py::test_web_a10_08_expired_action PASSED [100%]
+
+============================= 38 passed in 19.34s =============================

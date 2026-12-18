@@ -1,0 +1,24 @@
+
+
+File        : chroma.sqlite3
+Owner       : USER\j
+Permissions : NT AUTHORITY\SYSTEM: FullControl | BUILTIN\Administrators: FullControl | USER\j: FullControl
+
+File        : data_level0.bin
+Owner       : USER\j
+Permissions : NT AUTHORITY\SYSTEM: FullControl | BUILTIN\Administrators: FullControl | USER\j: FullControl
+
+File        : header.bin
+Owner       : USER\j
+Permissions : NT AUTHORITY\SYSTEM: FullControl | BUILTIN\Administrators: FullControl | USER\j: FullControl
+
+File        : length.bin
+Owner       : USER\j
+Permissions : NT AUTHORITY\SYSTEM: FullControl | BUILTIN\Administrators: FullControl | USER\j: FullControl
+
+File        : link_lists.bin
+Owner       : USER\j
+Permissions : NT AUTHORITY\SYSTEM: FullControl | BUILTIN\Administrators: FullControl | USER\j: FullControl
+
+
+

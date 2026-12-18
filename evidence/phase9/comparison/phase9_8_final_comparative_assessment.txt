@@ -1,0 +1,145 @@
+PHASE 9.8 - FINAL COMPARATIVE SECURITY ASSESSMENT
+=================================================
+
+1. OBJECTIVE
+
+Compare the original baseline application against the
+hardened application using the original security findings,
+OWASP assessments, automated regression tests and
+controlled live verification evidence.
+
+2. BASELINE SECURITY ASSESSMENT
+
+OWASP Web 2025:
+- PASS: 3
+- PARTIAL: 5
+- FAIL: 2
+
+OWASP LLM 2025:
+- PASS: 2
+- PARTIAL: 6
+- FAIL: 2
+
+Total:
+- Categories assessed: 20
+- Original security findings: 14
+- All 14 original findings initially classified as Open.
+
+3. HARDENED APPLICATION VERIFICATION
+
+Environment and hardened verification:
+- Automated security tests: 159/159 passed.
+
+OWASP Web:
+- Original selected Web scenarios: 38/38 passed.
+
+OWASP LLM:
+- Original selected LLM scenarios: 50/50 passed.
+
+Security logging and audit:
+- Final regression: 394/394 passed.
+- Audit integrity: 5/5 passed.
+- Authentication alerts: 11/11 passed.
+- Alert deduplication: 3/3 passed.
+
+Exception handling:
+- A10 verification: 24/24 passed.
+
+Model integrity:
+- Automated verification: 15/15 passed.
+- Real embedding model verification: passed.
+- Real Ollama model verification: passed.
+
+Knowledge integrity:
+- New automated tests: 49/49 passed.
+- Controlled tampering checks: 12/12 passed.
+- Complete regression at the time of F009 assessment: 362/362 passed.
+
+Live security verification:
+- Resource protection: 18 successful checks.
+- Authentication throttling: 21 successful checks.
+- Real-model grounding: 3 controlled scenarios passed.
+
+4. DEPENDENCY SECURITY COMPARISON
+
+Baseline:
+- Raw advisory records: 53.
+- Unique advisories: 45.
+
+Hardened:
+- Raw advisory records: 9.
+- Unique advisories: 8.
+
+Comparison:
+- No longer reported: 37.
+- Remaining: 8.
+- Newly reported: 0.
+- Reported advisory reduction: 82.22%.
+
+Important:
+ChromaDB and orjson vulnerabilities remain unresolved.
+MeteorJSON was evaluated but was not adopted.
+
+5. FINAL FINDINGS DISPOSITION
+
+The 14 findings are documented in:
+
+evidence/phase9/comparison/phase9_6_findings_disposition.txt
+
+The following findings remain open:
+- F-001: ChromaDB vulnerabilities.
+- F-003: orjson vulnerabilities.
+- F-006: Database-level encryption.
+
+The following findings retain partial verification
+or mitigation status:
+- F-005: Transport security.
+- F-010: Security logging.
+- F-011: Security alerting.
+
+Other findings have documented mitigations within
+their respective tested scopes.
+
+6. RESIDUAL SECURITY LIMITATIONS
+
+- Remaining ChromaDB and orjson advisories.
+- Database-level encryption not implemented.
+- Broader security alert coverage not established.
+- Some logging scenarios require additional review.
+- Live authenticated HTTPS verification remains outstanding.
+- Numerical embedding integrity and complete collection
+  inventory verification retain documented limitations.
+
+7. OVERALL CONCLUSION
+
+The hardened application demonstrates substantial
+improvements compared with the original baseline.
+
+The original selected Web and LLM security regression
+scenarios passed against the hardened application.
+
+Additional security controls were implemented and
+verified through automated tests and controlled
+live application tests.
+
+Dependency security improved significantly, although
+some known vulnerabilities remain.
+
+The project does not claim complete security remediation.
+Residual risks and limitations are explicitly documented.
+
+The final assessment demonstrates measurable security
+improvement while preserving transparency regarding
+unresolved findings.
+
+8. PHASE 9 DISPOSITION
+
+Phase 9.1 through Phase 9.8 evidence has been reviewed
+and consolidated, subject to the intentionally skipped
+remaining Phase 9.5 dependency investigation.
+
+The project is ready for final documentation and
+submission preparation, subject to final evidence
+and repository checks.
+
+PHASE_9_COMPARATIVE_ASSESSMENT_COMPLETED

@@ -1,0 +1,52 @@
+PHASE 9.5 - CHROMADB AND ORJSON EXPOSURE ASSESSMENT
+
+ChromaDB:
+- Installed version: 1.5.9
+- Application usage: PersistentClient
+- Storage: Local persistent vector database
+- HTTP client: Not used
+- Separate ChromaDB server: No configuration identified
+
+orjson:
+- Installed version: 3.13.0
+- Dependency relationship: Required by ChromaDB
+- Direct application imports: None identified
+
+Network exposure:
+- No listener found on ports 8000, 8001 or 8002
+  during the inspection.
+
+Security assessment:
+The embedded local ChromaDB configuration reduces
+the application's exposure to remotely accessible
+ChromaDB API vulnerabilities.
+
+However, the identified dependency vulnerabilities
+remain unresolved and require further assessment.
+
+No dependency upgrades or downgrades were performed.
+
+Advisory review:
+
+ChromaDB:
+- CVE-2026-45829
+- CVE-2026-45830
+- CVE-2026-45831
+- CVE-2026-45833
+- No fixed version identified in the reviewed advisories.
+
+orjson:
+- CVE-2026-111182
+- CVE-2026-111186
+- CVE-2026-111189
+- CVE-2026-120506
+- No fixed version identified in the reviewed advisories.
+
+Remediation decision:
+- No downgrade performed.
+- No package upgrade performed.
+- Existing local-only ChromaDB configuration retained.
+- Residual dependency risks documented.
+- Future remediation depends on upstream security fixes.
+
+Status: Assessed; residual risks remain.

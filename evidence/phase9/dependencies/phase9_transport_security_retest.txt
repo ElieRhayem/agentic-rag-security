@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 16 items
+
+tests/security/hardened/test_transport_security.py::test_secure_cookie_enforcement[False-False-False] PASSED
+tests/security/hardened/test_transport_security.py::test_secure_cookie_enforcement[False-True-True] PASSED
+tests/security/hardened/test_transport_security.py::test_secure_cookie_enforcement[True-False-True] PASSED
+tests/security/hardened/test_transport_security.py::test_secure_cookie_enforcement[True-True-True] PASSED
+tests/security/hardened/test_transport_security.py::test_secure_cookie_deletion PASSED
+tests/security/hardened/test_transport_security.py::test_profile_specific_origins[False-http] PASSED
+tests/security/hardened/test_transport_security.py::test_profile_specific_origins[True-https] PASSED
+tests/security/hardened/test_transport_security.py::test_https_middleware[False-http-200] PASSED
+tests/security/hardened/test_transport_security.py::test_https_middleware[True-http-403] PASSED
+tests/security/hardened/test_transport_security.py::test_https_middleware[True-https-200] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[https://127.0.0.1:8000-200] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[https://localhost:8000-200] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[http://127.0.0.1:8000-403] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[https://example.invalid-403] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[null-403] PASSED
+tests/security/hardened/test_transport_security.py::test_https_login_origin_validation[None-403] PASSED
+
+============================= 16 passed in 0.56s ==============================

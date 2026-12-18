@@ -1,0 +1,152 @@
+agentic-rag-dependency-validation v0.1.0
+ظ¤£ظ¤ظ¤ chromadb v1.5.9
+ظ¤é   ظ¤£ظ¤ظ¤ bcrypt v5.1.0
+ظ¤é   ظ¤£ظ¤ظ¤ build v1.6.1
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ colorama v0.4.6
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ packaging v26.4
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ pyproject-hooks v1.3.3
+ظ¤é   ظ¤£ظ¤ظ¤ grpcio v1.86.1
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤£ظ¤ظ¤ httpx v0.29.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ anyio v4.16.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ idna v3.22
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ certifi v2026.11.20
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ httpcore v1.0.9
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ certifi v2026.11.20
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ h11 v0.16.0
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ idna v3.22
+ظ¤é   ظ¤£ظ¤ظ¤ importlib-resources v7.1.0
+ظ¤é   ظ¤£ظ¤ظ¤ jsonschema v4.26.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ attrs v26.1.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ jsonschema-specifications v2025.9.1
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ referencing v0.37.0
+ظ¤é   ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ attrs v26.1.0
+ظ¤é   ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ rpds-py v2026.9.1
+ظ¤é   ظ¤é   ظ¤é       ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ referencing v0.37.0 (*)
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ rpds-py v2026.9.1
+ظ¤é   ظ¤£ظ¤ظ¤ kubernetes v37.0.3
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ aiohttp v3.14.5
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ aiohappyeyeballs v2.7.1
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ aiosignal v1.4.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ frozenlist v1.8.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ attrs v26.1.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ frozenlist v1.8.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ multidict v7.3.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ propcache v0.5.4
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ yarl v1.25.1
+ظ¤é   ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ idna v3.22
+ظ¤é   ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ multidict v7.3.0
+ظ¤é   ظ¤é   ظ¤é       ظ¤¤ظ¤ظ¤ propcache v0.5.4
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ aiohttp-retry v2.9.1
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ aiohttp v3.14.5 (*)
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ certifi v2026.11.20
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ durationpy v0.12
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ oauthlib v4.0.1
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ pydantic v2.14.4
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ annotated-types v0.8.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ pydantic-core v2.50.5
+ظ¤é   ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ typing-inspection v0.4.5
+ظ¤é   ظ¤é   ظ¤é       ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ python-dateutil v4.0.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ tzdata v2026.6
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ pyyaml v6.0.5
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ requests v2.34.2
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ certifi v2026.11.20
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ charset-normalizer v3.5.3
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ idna v3.22
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ urllib3 v2.8.1
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ requests-oauthlib v2.0.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ oauthlib v4.0.1
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ requests v2.34.2 (*)
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ urllib3 v2.8.1
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ websocket-client v1.9.2
+ظ¤é   ظ¤£ظ¤ظ¤ mmh3 v5.3.2
+ظ¤é   ظ¤£ظ¤ظ¤ numpy v2.4.6
+ظ¤é   ظ¤£ظ¤ظ¤ onnxruntime v1.32.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ flatbuffers v26.12.11
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ numpy v2.4.6
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ packaging v26.4
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ protobuf v7.37.0
+ظ¤é   ظ¤£ظ¤ظ¤ opentelemetry-api v1.46.2
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤£ظ¤ظ¤ opentelemetry-exporter-otlp-proto-grpc v1.46.2
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ googleapis-common-protos v1.76.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ protobuf v7.37.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ grpcio v1.86.1 (*)
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ opentelemetry-api v1.46.2 (*)
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ opentelemetry-exporter-otlp-common v0.67b2
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ opentelemetry-sdk v1.46.2
+ظ¤é   ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ opentelemetry-api v1.46.2 (*)
+ظ¤é   ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ opentelemetry-semantic-conventions v0.67b2
+ظ¤é   ظ¤é   ظ¤é       ظ¤é   ظ¤£ظ¤ظ¤ opentelemetry-api v1.46.2 (*)
+ظ¤é   ظ¤é   ظ¤é       ظ¤é   ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é   ظ¤é       ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ opentelemetry-exporter-otlp-proto-common v1.46.2
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ opentelemetry-proto v1.46.2
+ظ¤é   ظ¤é   ظ¤é       ظ¤¤ظ¤ظ¤ protobuf v7.37.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ opentelemetry-proto v1.46.2 (*)
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ opentelemetry-sdk v1.46.2 (*)
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤£ظ¤ظ¤ opentelemetry-sdk v1.46.2 (*)
+ظ¤é   ظ¤£ظ¤ظ¤ overrides v7.7.0
+ظ¤é   ظ¤£ظ¤ظ¤ pybase64 v1.5.3
+ظ¤é   ظ¤£ظ¤ظ¤ pydantic v2.14.4 (*)
+ظ¤é   ظ¤£ظ¤ظ¤ pydantic-settings v2.16.4
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ pydantic v2.14.4 (*)
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ python-dotenv v1.2.4
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ typing-inspection v0.4.5 (*)
+ظ¤é   ظ¤£ظ¤ظ¤ pypika v0.51.1
+ظ¤é   ظ¤£ظ¤ظ¤ pyyaml v6.0.5
+ظ¤é   ظ¤£ظ¤ظ¤ rich v15.0.0
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ markdown-it-py v4.4.0
+ظ¤é   ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ mdurl v0.1.2
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ pygments v2.21.0
+ظ¤é   ظ¤£ظ¤ظ¤ tenacity v9.2.1
+ظ¤é   ظ¤£ظ¤ظ¤ tokenizers v1.0.0
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ huggingface-hub v2.8.0
+ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ click v8.5.1
+ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ filelock v4.6.1
+ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ fsspec v2026.9.0
+ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ hf-xet v1.8.2
+ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ httpx2 v2.18.1
+ظ¤é   ظ¤é       ظ¤é   ظ¤£ظ¤ظ¤ anyio v4.16.0 (*)
+ظ¤é   ظ¤é       ظ¤é   ظ¤£ظ¤ظ¤ httpcore2 v2.18.1
+ظ¤é   ظ¤é       ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ h11 v0.16.0
+ظ¤é   ظ¤é       ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ truststore v0.10.5
+ظ¤é   ظ¤é       ظ¤é   ظ¤£ظ¤ظ¤ idna v3.22
+ظ¤é   ظ¤é       ظ¤é   ظ¤£ظ¤ظ¤ truststore v0.10.5
+ظ¤é   ظ¤é       ظ¤é   ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ packaging v26.4
+ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ pyyaml v6.0.5
+ظ¤é   ظ¤é       ظ¤£ظ¤ظ¤ tqdm v4.70.2
+ظ¤é   ظ¤é       ظ¤é   ظ¤¤ظ¤ظ¤ colorama v0.4.6
+ظ¤é   ظ¤é       ظ¤¤ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤£ظ¤ظ¤ tqdm v4.70.2 (*)
+ظ¤é   ظ¤£ظ¤ظ¤ typer v0.29.4
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ annotated-doc v0.0.7
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ colorama v0.4.6
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ pydantic v2.14.4 (*)
+ظ¤é   ظ¤é   ظ¤£ظ¤ظ¤ rich v15.0.0 (*)
+ظ¤é   ظ¤é   ظ¤¤ظ¤ظ¤ shellingham v1.5.4
+ظ¤é   ظ¤£ظ¤ظ¤ typing-extensions v4.16.0
+ظ¤é   ظ¤¤ظ¤ظ¤ uvicorn[standard] v0.58.0
+ظ¤é       ظ¤£ظ¤ظ¤ click v8.5.1
+ظ¤é       ظ¤£ظ¤ظ¤ h11 v0.16.0
+ظ¤é       ظ¤£ظ¤ظ¤ httptools v0.9.0 (extra: standard)
+ظ¤é       ظ¤£ظ¤ظ¤ python-dotenv v1.2.4 (extra: standard)
+ظ¤é       ظ¤£ظ¤ظ¤ pyyaml v6.0.5 (extra: standard)
+ظ¤é       ظ¤£ظ¤ظ¤ watchfiles v1.3.0 (extra: standard)
+ظ¤é       ظ¤é   ظ¤¤ظ¤ظ¤ anyio v4.16.0 (*)
+ظ¤é       ظ¤¤ظ¤ظ¤ websockets v17.4 (extra: standard)
+ظ¤¤ظ¤ظ¤ meteorjson[orjson] v3.13.0
+    ظ¤¤ظ¤ظ¤ meteorjson-orjson v0.1.0 (extra: orjson)
+        ظ¤¤ظ¤ظ¤ meteorjson v3.13.0
+(*) Package tree already displayed

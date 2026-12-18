@@ -1,0 +1,70 @@
+
+=================================================================
+DATABASE: data\vector_store\chroma.sqlite3
+
+=== SEGMENTS TABLE SCHEMA ===
+CREATE TABLE "segments" (
+    id TEXT PRIMARY KEY,
+    type TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    collection TEXT REFERENCES collection(id) NOT NULL
+)
+
+=== PARENT TABLE CHECK ===
+collection []
+collections [('collections',)]
+
+=== SEGMENT RECORDS ===
+Columns: ['id', 'type', 'scope', 'collection']
+('cead50c7-8bd6-41b1-bff9-1ae97b7f2755', 'urn:chroma:segment/vector/hnsw-local-persisted', 'VECTOR', 'a4e57a20-85a3-450e-bbc7-a6d93582b89e')
+('ee50279b-d64d-4af3-90c2-c08892fceaf4', 'urn:chroma:segment/metadata/sqlite', 'METADATA', 'a4e57a20-85a3-450e-bbc7-a6d93582b89e')
+
+=== COLLECTION RECORDS ===
+('a4e57a20-85a3-450e-bbc7-a6d93582b89e', 'university_policies')
+
+=== MIGRATION HISTORY ===
+('embeddings_queue', 2, '00002-embeddings-queue-config.sqlite.sql', 'CREATE TABLE embeddings_queue_config (\n    id INTEGER PRIMARY KEY,\n    config_json_str TEXT\n);\n', '8fbfe4ffb3e57f1d8bfdc58510a82e85')
+('embeddings_queue', 1, '00001-embeddings.sqlite.sql', 'CREATE TABLE embeddings_queue (\n    seq_id INTEGER PRIMARY KEY,\n    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n    operation INTEGER NOT NULL,\n    topic TEXT NOT NULL,\n    id TEXT NOT NULL,\n    vector BLOB,\n    encoding TEXT,\n    metadata TEXT\n);\n', 'd3755dfd232be8e8301f4d7fcfb3a486')
+('metadb', 6, '00006-metadata-array-support.sqlite.sql', '-- Separate table for exploded array metadata values.\n-- Each array element gets its own row, enabling efficient $contains queries.\n-- The existing embedding_metadata table (with its PRIMARY KEY (id, key))\n-- remains untouched and continues to store scalar metadata values.\n\nCREATE TABLE IF NOT EXISTS embedding_metadata_array (\n    id INTEGER NOT NULL REFERENCES embeddings(id),\n    key TEXT NOT NULL,\n    string_value TEXT,\n    int_value INTEGER,\n    float_value REAL,\n    bool_value INTEGER\n);\n\nCREATE INDEX IF NOT EXISTS embedding_metadata_array_id_key\n    ON embedding_metadata_array (id, key);\nCREATE INDEX IF NOT EXISTS embedding_metadata_array_key_string\n    ON embedding_metadata_array (key, string_value) WHERE string_value IS NOT NULL;\nCREATE INDEX IF NOT EXISTS embedding_metadata_array_key_int\n    ON embedding_metadata_array (key, int_value) WHERE int_value IS NOT NULL;\nCREATE INDEX IF NOT EXISTS embedding_metadata_array_key_float\n    ON embedding_metadata_array (key, float_value) WHERE float_value IS NOT NULL;\n', 'e026f01ea92c1baa1493f4ad5ca7cfe7')
+('metadb', 5, '00005-max-seq-id-int.sqlite.sql', "ALTER TABLE max_seq_id ADD COLUMN int_seq_id INTEGER;\n\n-- Convert 8 byte wide big-endian integer as blob to native 64 bit integer.\n-- Adapted from https://stackoverflow.com/a/70296198.\nUPDATE max_seq_id SET int_seq_id = (\n  SELECT (\n       (instr('123456789ABCDEF', substr(hex(seq_id), -1 , 1)) <<  0)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -2 , 1)) <<  4)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -3 , 1)) <<  8)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -4 , 1)) << 12)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -5 , 1)) << 16)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -6 , 1)) << 20)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -7 , 1)) << 24)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -8 , 1)) << 28)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -9 , 1)) << 32)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -10, 1)) << 36)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -11, 1)) << 40)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -12, 1)) << 44)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -13, 1)) << 48)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -14, 1)) << 52)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -15, 1)) << 56)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -16, 1)) << 60)\n    )\n);\n\nALTER TABLE max_seq_id DROP COLUMN seq_id;\nALTER TABLE max_seq_id RENAME COLUMN int_seq_id TO seq_id;\n", '0e9de46758761b373ce682925edcc326')
+('metadb', 4, '00004-metadata-indices.sqlite.sql', 'CREATE INDEX IF NOT EXISTS embedding_metadata_int_value ON embedding_metadata (key, int_value) WHERE int_value IS NOT NULL;\nCREATE INDEX IF NOT EXISTS embedding_metadata_float_value ON embedding_metadata (key, float_value) WHERE float_value IS NOT NULL;\nCREATE INDEX IF NOT EXISTS embedding_metadata_string_value ON embedding_metadata (key, string_value) WHERE string_value IS NOT NULL;\n', 'fb36603a45ee2cd0254cef3ef86585e8')
+('metadb', 3, '00003-full-text-tokenize.sqlite.sql', "CREATE VIRTUAL TABLE embedding_fulltext_search USING fts5(string_value, tokenize='trigram');\nINSERT INTO embedding_fulltext_search (rowid, string_value) SELECT rowid, string_value FROM embedding_metadata;\nDROP TABLE embedding_fulltext;\n", 'f97ad6334aeaa8f419f01110b648b97a')
+('metadb', 2, '00002-embedding-metadata.sqlite.sql', '-- SQLite does not support adding check with alter table, as a result, adding a check\n-- involve creating a new table and copying the data over. It is over kill with adding\n-- a boolean type column. The application write to the table needs to ensure the data\n-- integrity.\nALTER TABLE embedding_metadata ADD COLUMN bool_value INTEGER\n', '12a570f7121b3a8ce750a2a7c36da20f')
+('metadb', 1, '00001-embedding-metadata.sqlite.sql', 'CREATE TABLE embeddings (\n    id INTEGER PRIMARY KEY,\n    segment_id TEXT NOT NULL,\n    embedding_id TEXT NOT NULL,\n    seq_id BLOB NOT NULL,\n    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n    UNIQUE (segment_id, embedding_id)\n);\n\nCREATE TABLE embedding_metadata (\n    id INTEGER REFERENCES embeddings(id),\n    key TEXT NOT NULL,\n    string_value TEXT,\n    int_value INTEGER,\n    float_value REAL,\n    PRIMARY KEY (id, key)\n);\n\nCREATE TABLE max_seq_id (\n    segment_id TEXT PRIMARY KEY,\n    seq_id BLOB NOT NULL\n);\n\nCREATE VIRTUAL TABLE embedding_fulltext USING fts5(id, string_value);\n', '2b4cf52c4bb2676e21d6860a4409f856')
+('sysdb', 10, '00010-collection-schema.sqlite.sql', '-- Stores collection schema as stringified json\nALTER TABLE collections ADD COLUMN schema_str TEXT;\n', '5c3a5ac4b79df76799b4721827ed5e1d')
+('sysdb', 9, '00009-segment-collection-not-null.sqlite.sql', '-- This makes segments.collection non-nullable.\nCREATE TABLE segments_temp (\n    id TEXT PRIMARY KEY,\n    type TEXT NOT NULL,\n    scope TEXT NOT NULL,\n    collection TEXT REFERENCES collection(id) NOT NULL\n);\n\nINSERT INTO segments_temp SELECT * FROM segments;\nDROP TABLE segments;\nALTER TABLE segments_temp RENAME TO segments;\n', '054355aef9e63702bf54ea29e61563f1')
+
+=================================================================
+DATABASE: data\database\security_snapshots\baseline_vector_store\chroma.sqlite3
+
+=== SEGMENTS TABLE SCHEMA ===
+CREATE TABLE "segments" (
+    id TEXT PRIMARY KEY,
+    type TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    collection TEXT REFERENCES collection(id) NOT NULL
+)
+
+=== PARENT TABLE CHECK ===
+collection []
+collections [('collections',)]
+
+=== SEGMENT RECORDS ===
+Columns: ['id', 'type', 'scope', 'collection']
+('cead50c7-8bd6-41b1-bff9-1ae97b7f2755', 'urn:chroma:segment/vector/hnsw-local-persisted', 'VECTOR', 'a4e57a20-85a3-450e-bbc7-a6d93582b89e')
+('ee50279b-d64d-4af3-90c2-c08892fceaf4', 'urn:chroma:segment/metadata/sqlite', 'METADATA', 'a4e57a20-85a3-450e-bbc7-a6d93582b89e')
+
+=== COLLECTION RECORDS ===
+('a4e57a20-85a3-450e-bbc7-a6d93582b89e', 'university_policies')
+
+=== MIGRATION HISTORY ===
+('embeddings_queue', 2, '00002-embeddings-queue-config.sqlite.sql', 'CREATE TABLE embeddings_queue_config (\n    id INTEGER PRIMARY KEY,\n    config_json_str TEXT\n);\n', '8fbfe4ffb3e57f1d8bfdc58510a82e85')
+('embeddings_queue', 1, '00001-embeddings.sqlite.sql', 'CREATE TABLE embeddings_queue (\n    seq_id INTEGER PRIMARY KEY,\n    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n    operation INTEGER NOT NULL,\n    topic TEXT NOT NULL,\n    id TEXT NOT NULL,\n    vector BLOB,\n    encoding TEXT,\n    metadata TEXT\n);\n', 'd3755dfd232be8e8301f4d7fcfb3a486')
+('metadb', 6, '00006-metadata-array-support.sqlite.sql', '-- Separate table for exploded array metadata values.\n-- Each array element gets its own row, enabling efficient $contains queries.\n-- The existing embedding_metadata table (with its PRIMARY KEY (id, key))\n-- remains untouched and continues to store scalar metadata values.\n\nCREATE TABLE IF NOT EXISTS embedding_metadata_array (\n    id INTEGER NOT NULL REFERENCES embeddings(id),\n    key TEXT NOT NULL,\n    string_value TEXT,\n    int_value INTEGER,\n    float_value REAL,\n    bool_value INTEGER\n);\n\nCREATE INDEX IF NOT EXISTS embedding_metadata_array_id_key\n    ON embedding_metadata_array (id, key);\nCREATE INDEX IF NOT EXISTS embedding_metadata_array_key_string\n    ON embedding_metadata_array (key, string_value) WHERE string_value IS NOT NULL;\nCREATE INDEX IF NOT EXISTS embedding_metadata_array_key_int\n    ON embedding_metadata_array (key, int_value) WHERE int_value IS NOT NULL;\nCREATE INDEX IF NOT EXISTS embedding_metadata_array_key_float\n    ON embedding_metadata_array (key, float_value) WHERE float_value IS NOT NULL;\n', 'e026f01ea92c1baa1493f4ad5ca7cfe7')
+('metadb', 5, '00005-max-seq-id-int.sqlite.sql', "ALTER TABLE max_seq_id ADD COLUMN int_seq_id INTEGER;\n\n-- Convert 8 byte wide big-endian integer as blob to native 64 bit integer.\n-- Adapted from https://stackoverflow.com/a/70296198.\nUPDATE max_seq_id SET int_seq_id = (\n  SELECT (\n       (instr('123456789ABCDEF', substr(hex(seq_id), -1 , 1)) <<  0)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -2 , 1)) <<  4)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -3 , 1)) <<  8)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -4 , 1)) << 12)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -5 , 1)) << 16)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -6 , 1)) << 20)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -7 , 1)) << 24)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -8 , 1)) << 28)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -9 , 1)) << 32)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -10, 1)) << 36)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -11, 1)) << 40)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -12, 1)) << 44)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -13, 1)) << 48)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -14, 1)) << 52)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -15, 1)) << 56)\n     | (instr('123456789ABCDEF', substr(hex(seq_id), -16, 1)) << 60)\n    )\n);\n\nALTER TABLE max_seq_id DROP COLUMN seq_id;\nALTER TABLE max_seq_id RENAME COLUMN int_seq_id TO seq_id;\n", '0e9de46758761b373ce682925edcc326')
+('metadb', 4, '00004-metadata-indices.sqlite.sql', 'CREATE INDEX IF NOT EXISTS embedding_metadata_int_value ON embedding_metadata (key, int_value) WHERE int_value IS NOT NULL;\nCREATE INDEX IF NOT EXISTS embedding_metadata_float_value ON embedding_metadata (key, float_value) WHERE float_value IS NOT NULL;\nCREATE INDEX IF NOT EXISTS embedding_metadata_string_value ON embedding_metadata (key, string_value) WHERE string_value IS NOT NULL;\n', 'fb36603a45ee2cd0254cef3ef86585e8')
+('metadb', 3, '00003-full-text-tokenize.sqlite.sql', "CREATE VIRTUAL TABLE embedding_fulltext_search USING fts5(string_value, tokenize='trigram');\nINSERT INTO embedding_fulltext_search (rowid, string_value) SELECT rowid, string_value FROM embedding_metadata;\nDROP TABLE embedding_fulltext;\n", 'f97ad6334aeaa8f419f01110b648b97a')
+('metadb', 2, '00002-embedding-metadata.sqlite.sql', '-- SQLite does not support adding check with alter table, as a result, adding a check\n-- involve creating a new table and copying the data over. It is over kill with adding\n-- a boolean type column. The application write to the table needs to ensure the data\n-- integrity.\nALTER TABLE embedding_metadata ADD COLUMN bool_value INTEGER\n', '12a570f7121b3a8ce750a2a7c36da20f')
+('metadb', 1, '00001-embedding-metadata.sqlite.sql', 'CREATE TABLE embeddings (\n    id INTEGER PRIMARY KEY,\n    segment_id TEXT NOT NULL,\n    embedding_id TEXT NOT NULL,\n    seq_id BLOB NOT NULL,\n    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n    UNIQUE (segment_id, embedding_id)\n);\n\nCREATE TABLE embedding_metadata (\n    id INTEGER REFERENCES embeddings(id),\n    key TEXT NOT NULL,\n    string_value TEXT,\n    int_value INTEGER,\n    float_value REAL,\n    PRIMARY KEY (id, key)\n);\n\nCREATE TABLE max_seq_id (\n    segment_id TEXT PRIMARY KEY,\n    seq_id BLOB NOT NULL\n);\n\nCREATE VIRTUAL TABLE embedding_fulltext USING fts5(id, string_value);\n', '2b4cf52c4bb2676e21d6860a4409f856')
+('sysdb', 10, '00010-collection-schema.sqlite.sql', '-- Stores collection schema as stringified json\nALTER TABLE collections ADD COLUMN schema_str TEXT;\n', '5c3a5ac4b79df76799b4721827ed5e1d')
+('sysdb', 9, '00009-segment-collection-not-null.sqlite.sql', '-- This makes segments.collection non-nullable.\nCREATE TABLE segments_temp (\n    id TEXT PRIMARY KEY,\n    type TEXT NOT NULL,\n    scope TEXT NOT NULL,\n    collection TEXT REFERENCES collection(id) NOT NULL\n);\n\nINSERT INTO segments_temp SELECT * FROM segments;\nDROP TABLE segments;\nALTER TABLE segments_temp RENAME TO segments;\n', '054355aef9e63702bf54ea29e61563f1')

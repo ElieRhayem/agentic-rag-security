@@ -1,0 +1,44 @@
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\config.py
+LINE: 57
+CODE: session_cookie_secure: bool = False
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\authentication.py
+LINE: 126
+CODE: response.set_cookie(
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\authentication.py
+LINE: 130
+CODE: httponly=True,
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\authentication.py
+LINE: 131
+CODE: secure=(
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\authentication.py
+LINE: 133
+CODE: or settings.session_cookie_secure
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\authentication.py
+LINE: 135
+CODE: samesite="strict",
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\authentication.py
+LINE: 146
+CODE: response.delete_cookie(
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\authentication.py
+LINE: 149
+CODE: httponly=True,
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\authentication.py
+LINE: 150
+CODE: secure=(
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\authentication.py
+LINE: 152
+CODE: or settings.session_cookie_secure
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\authentication.py
+LINE: 154
+CODE: samesite="strict",

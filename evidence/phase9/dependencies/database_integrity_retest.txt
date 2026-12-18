@@ -1,0 +1,4 @@
+DATABASE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\data\database\university_support.db
+INTEGRITY: [('ok',)]
+FOREIGN KEY VIOLATIONS: []
+DATABASE_INTEGRITY_VERIFICATION: PASS

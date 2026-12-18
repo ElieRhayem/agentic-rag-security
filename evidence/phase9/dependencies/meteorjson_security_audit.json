@@ -1,0 +1,8 @@
+pip-audit.exe : No known vulnerabilities found
+At line:1 char:1
++ & "$AuditVenv\Scripts\pip-audit.exe" `
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No known vulnerabilities found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{"dependencies": [{"name": "meteorjson", "version": "3.13.0", "vulns": []}, {"name": "meteorjson-orjson", "version": "0.1.0", "vulns": []}], "fixes": []}

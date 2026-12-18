@@ -1,0 +1,24 @@
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\agent\prompts.py
+LINE: 54
+CODE: 12. Preserve the original terminology used by the documents.
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\rag\model_integrity.py
+LINE: 151
+CODE: # Resolve snapshot symlinks while keeping the original
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\request_validation.py
+LINE: 6
+CODE: def get_allowed_origins() -> set[str]:
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\request_validation.py
+LINE: 37
+CODE: origin = request.headers.get("Origin")
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\request_validation.py
+LINE: 39
+CODE: if origin not in get_allowed_origins():
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\app\security\request_validation.py
+LINE: 42
+CODE: detail="Invalid request origin.",

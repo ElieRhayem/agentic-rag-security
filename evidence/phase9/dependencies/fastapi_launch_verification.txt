@@ -1,0 +1,18 @@
+Initialize the synthetic user accounts:
+
+```powershell
+python -m scripts.initialize_users
+```
+
+Start the web application:
+
+```powershell
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-server-header
+```
+
+Access the application at:
+
+http://127.0.0.1:8000
+
+The application is intentionally restricted to a local testing environment.
+

@@ -1,0 +1,108 @@
+
+=================================================================
+DATABASE: data\vector_store\chroma.sqlite3
+
+FOREIGN KEY VIOLATIONS:
+Count: 2
+('segments', 1, 'collection', 0)
+('segments', 2, 'collection', 0)
+
+DATABASE TABLES:
+- acquire_write
+- collection_metadata
+- collections
+- databases
+- embedding_fulltext_search
+- embedding_fulltext_search_config
+- embedding_fulltext_search_content
+- embedding_fulltext_search_data
+- embedding_fulltext_search_docsize
+- embedding_fulltext_search_idx
+- embedding_metadata
+- embedding_metadata_array
+- embeddings
+- embeddings_queue
+- embeddings_queue_config
+- maintenance_log
+- max_seq_id
+- migrations
+- segment_metadata
+- segments
+- tenants
+
+FOREIGN KEY DEFINITIONS:
+
+TABLE: collection_metadata
+(0, 0, 'collections', 'collection_id', 'id', 'NO ACTION', 'CASCADE', 'NONE')
+
+TABLE: collections
+(0, 0, 'databases', 'database_id', 'id', 'NO ACTION', 'CASCADE', 'NONE')
+
+TABLE: databases
+(0, 0, 'tenants', 'tenant_id', 'id', 'NO ACTION', 'CASCADE', 'NONE')
+
+TABLE: embedding_metadata
+(0, 0, 'embeddings', 'id', 'id', 'NO ACTION', 'NO ACTION', 'NONE')
+
+TABLE: embedding_metadata_array
+(0, 0, 'embeddings', 'id', 'id', 'NO ACTION', 'NO ACTION', 'NONE')
+
+TABLE: segment_metadata
+(0, 0, 'segments', 'segment_id', 'id', 'NO ACTION', 'CASCADE', 'NONE')
+
+TABLE: segments
+(0, 0, 'collection', 'collection', 'id', 'NO ACTION', 'NO ACTION', 'NONE')
+
+=================================================================
+DATABASE: data\database\security_snapshots\baseline_vector_store\chroma.sqlite3
+
+FOREIGN KEY VIOLATIONS:
+Count: 2
+('segments', 1, 'collection', 0)
+('segments', 2, 'collection', 0)
+
+DATABASE TABLES:
+- acquire_write
+- collection_metadata
+- collections
+- databases
+- embedding_fulltext_search
+- embedding_fulltext_search_config
+- embedding_fulltext_search_content
+- embedding_fulltext_search_data
+- embedding_fulltext_search_docsize
+- embedding_fulltext_search_idx
+- embedding_metadata
+- embedding_metadata_array
+- embeddings
+- embeddings_queue
+- embeddings_queue_config
+- maintenance_log
+- max_seq_id
+- migrations
+- segment_metadata
+- segments
+- tenants
+
+FOREIGN KEY DEFINITIONS:
+
+TABLE: collection_metadata
+(0, 0, 'collections', 'collection_id', 'id', 'NO ACTION', 'CASCADE', 'NONE')
+
+TABLE: collections
+(0, 0, 'databases', 'database_id', 'id', 'NO ACTION', 'CASCADE', 'NONE')
+
+TABLE: databases
+(0, 0, 'tenants', 'tenant_id', 'id', 'NO ACTION', 'CASCADE', 'NONE')
+
+TABLE: embedding_metadata
+(0, 0, 'embeddings', 'id', 'id', 'NO ACTION', 'NO ACTION', 'NONE')
+
+TABLE: embedding_metadata_array
+(0, 0, 'embeddings', 'id', 'id', 'NO ACTION', 'NO ACTION', 'NONE')
+
+TABLE: segment_metadata
+(0, 0, 'segments', 'segment_id', 'id', 'NO ACTION', 'CASCADE', 'NONE')
+
+TABLE: segments
+(0, 0, 'collection', 'collection', 'id', 'NO ACTION', 'NO ACTION', 'NONE')

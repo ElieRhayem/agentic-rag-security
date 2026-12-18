@@ -1,0 +1,28 @@
+PHASE 9 - F-005 TRANSPORT SECURITY RETEST
+
+Test file:
+tests/security/hardened/test_transport_security.py
+
+Results:
+- Total tests: 16
+- Passed: 16
+- Failed: 0
+- Execution time: 0.56 seconds
+- Exit code: 0
+
+Verified controls:
+- Secure session cookie enforcement.
+- Secure cookie deletion.
+- HttpOnly and SameSite Strict.
+- HTTP/HTTPS profile-specific origins.
+- HTTPS enforcement.
+- Rejection of HTTP requests under HTTPS mode.
+- Rejection of unauthorized, null and missing origins.
+- Security response headers.
+
+Disposition:
+F-005 transport security controls passed
+the Phase 9 automated retest.
+
+Live authenticated HTTPS verification remains
+a separate verification item.

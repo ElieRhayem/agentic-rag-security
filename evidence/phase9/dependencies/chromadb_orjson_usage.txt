@@ -1,0 +1,120 @@
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\api\async_fastapi.py
+LINE: 4
+CODE: import orjson
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\api\async_fastapi.py
+LINE: 160
+CODE: data = orjson.dumps(kwargs.pop("json"), option=orjson.OPT_SERIALIZE_NUMPY)
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\api\async_fastapi.py
+LINE: 169
+CODE: return orjson.loads(response.text)
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\api\base_http_client.py
+LINE: 4
+CODE: import orjson as json
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\api\fastapi.py
+LINE: 1
+CODE: import orjson
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\api\fastapi.py
+LINE: 124
+CODE: data = orjson.dumps(kwargs.pop("json"), option=orjson.OPT_SERIALIZE_NUMPY)
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\api\fastapi.py
+LINE: 133
+CODE: return orjson.loads(response.text)
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 13
+CODE: import orjson
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 21
+CODE: from fastapi.responses import ORJSONResponse
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 582
+CODE: db = validate_model(CreateDatabase, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 660
+CODE: tenant = validate_model(CreateTenant, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 812
+CODE: create = validate_model(CreateCollection, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 935
+CODE: update = validate_model(UpdateCollection, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 1010
+CODE: body = orjson.loads(raw_body)
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 1107
+CODE: add = validate_model(AddEmbedding, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 1156
+CODE: update = validate_model(UpdateEmbedding, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 1199
+CODE: upsert = validate_model(AddEmbedding, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 1245
+CODE: get = validate_model(GetEmbedding, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 1296
+CODE: delete = validate_model(DeleteEmbedding, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 1390
+CODE: query = validate_model(QueryEmbedding, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 1679
+CODE: db = validate_model(CreateDatabase, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 1747
+CODE: tenant = validate_model(CreateTenant, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 1878
+CODE: create = validate_model(CreateCollection, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 1974
+CODE: update = validate_model(UpdateCollection, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 2047
+CODE: add = validate_model(AddEmbedding, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 2089
+CODE: update = validate_model(UpdateEmbedding, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 2126
+CODE: upsert = validate_model(AddEmbedding, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 2166
+CODE: get = validate_model(GetEmbedding, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 2211
+CODE: delete = validate_model(DeleteEmbedding, orjson.loads(raw_body))
+
+FILE: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Lib\site-packages\chromadb\server\fastapi\__init__.py
+LINE: 2291
+CODE: query = validate_model(QueryEmbedding, orjson.loads(raw_body))

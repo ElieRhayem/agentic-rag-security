@@ -1,0 +1,27 @@
+=== REAL EMBEDDING MODEL ===
+Verified model path: C:\Users\j\.cache\huggingface\hub\models--sentence-transformers--all-MiniLM-L6-v2\snapshots\1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+python :
+At line:41 char:6
++ '@ | python - 2>&1 |
++      ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 2191.66it/s]
+Embedding dimension: 384
+Embedding vector length: 384
+EMBEDDING MODEL INTEGRITY: PASS
+
+=== REAL OLLAMA MODEL ===
+Ollama health: {'version': '0.40.22'}
+OLLAMA MODEL INTEGRITY: PASS
+Model response: We are to reply with exactly the string: "PHASE9_MODEL_TEST_PASSED"
+ The instruction says: "Reply with exactly: PHASE9_MODEL_TEST_PASSED"
+ So we output that string without any additional text or newlines.
+</think>
+
+PHASE9_MODEL_TEST_PASSED
+REAL OLLAMA INFERENCE: PASS
+
+PHASE_9_F014_REAL_MODEL_VERIFICATION_COMPLETE

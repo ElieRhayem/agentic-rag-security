@@ -1,0 +1,9 @@
+
+
+Path       : C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in 
+             CyberSecurity\agentic-rag-security\app\rag\vector_store.py
+LineNumber : 26
+Line       :     return chromadb.PersistentClient(
+
+
+

@@ -1,0 +1,28 @@
+PHASE 9.7 - AI MODEL INTEGRITY RETESTING
+
+Automated verification:
+- Embedding model integrity: 8/8 passed.
+- Ollama model integrity: 7/7 passed.
+- Total: 15/15 passed.
+
+Real model verification:
+- Hugging Face model revision verification: PASS.
+- Embedding dimension: 384.
+- Embedding generation: PASS.
+- Ollama health check: PASS.
+- Ollama model digest verification: PASS.
+- Real Ollama inference: PASS.
+- Expected response marker observed.
+
+Note:
+Exact-output compliance was not independently tested.
+
+Conclusion:
+F-014 automated integrity verification and real-model
+verification completed successfully.
+
+Evidence:
+- hardened_model_integrity_retest.txt
+- real_model_integrity_retest.txt
+
+Formal comparative analysis remains part of Phase 9.8.

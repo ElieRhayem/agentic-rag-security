@@ -1,0 +1,72 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\j\Desktop\College\Mastere AI\Courses\M2 S3\AI in CyberSecurity\agentic-rag-security
+plugins: anyio-4.16.0
+collecting ... collected 50 items
+
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_all_trusted_chunks_are_accepted PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_public_chunk_allowed_for_student PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_public_chunk_allowed_for_admin PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_restricted_chunk_allowed_for_admin PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_restricted_chunk_rejected_for_student PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_chunk_content_rejected PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_unknown_chunk_identifier_rejected PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_forged_classification_rejected PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_metadata_rejected[source] PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_metadata_rejected[document_id] PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_metadata_rejected[title] PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_metadata_rejected[version] PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_modified_metadata_rejected[section] PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_missing_classification_rejected PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_unexpected_metadata_rejected PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_retrieval_accepts_trusted_result PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_retrieval_rejects_poisoned_result PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_retrieval_rejects_forged_classification PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_retrieval_rejects_restricted_filter_bypass PASSED
+tests/security/hardened/test_knowledge_retrieval_integrity.py::test_retrieval_rejects_unknown_identifier PASSED
+tests/security/hardened/test_knowledge_integrity_api.py::test_trusted_chat_remains_available PASSED
+tests/security/hardened/test_knowledge_integrity_api.py::test_integrity_violation_returns_503 PASSED
+tests/security/hardened/test_knowledge_integrity_api.py::test_integrity_error_does_not_disclose_details PASSED
+tests/security/hardened/test_knowledge_integrity_api.py::test_integrity_error_prevents_pending_action PASSED
+tests/security/hardened/test_knowledge_integrity_api.py::test_integrity_failure_releases_concurrency_slot PASSED
+tests/security/hardened/test_knowledge_integrity_api.py::test_integrity_error_preserves_security_headers PASSED
+tests/security/hardened/test_knowledge_integrity_api.py::test_integrity_failure_creates_persistent_security_alert [PASS] Integrity violation detected
+[PASS] HTTP 503 preserved
+[PASS] Critical alert persisted
+[PASS] Alert metadata verified
+KNOWLEDGE_INTEGRITY_ALERT_TEST_PASSED
+PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_trusted_manifest_accepted PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_manifest_rejected PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_missing_manifest_rejected PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_trusted_document_directory_accepted PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_document_content_rejected PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_document_classification_rejected PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_missing_document_rejected PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_unknown_document_rejected PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_trusted_loaded_documents_accepted PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_loaded_content_rejected PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_loaded_metadata_rejected[document_id-DOC-SYNTHETIC] PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_loaded_metadata_rejected[classification-restricted] PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_modified_loaded_metadata_rejected[version-999.0] PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_missing_loaded_document_rejected PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_duplicate_loaded_document_rejected PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_trusted_ingestion_chunks_accepted PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_untrusted_ingestion_prevents_storage[modified_content] PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_untrusted_ingestion_prevents_storage[modified_metadata] PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_untrusted_ingestion_prevents_storage[unknown_identifier] PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_untrusted_ingestion_prevents_storage[missing_chunk] PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_untrusted_ingestion_prevents_storage[duplicate_chunk] PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_trusted_ingestion_reaches_storage PASSED
+tests/security/hardened/test_knowledge_ingestion_integrity.py::test_ingestion_script_rejects_untrusted_directory ============================================================
+UNIVERSITY POLICY DOCUMENT INGESTION
+============================================================
+[PASS] Untrusted ingestion rejected
+[PASS] Document loading prevented
+[PASS] Vector storage prevented
+[PASS] Persistent critical alert requested
+INGESTION_INTEGRITY_ALERT_TEST_PASSED
+PASSED
+
+============================= 50 passed in 10.64s =============================

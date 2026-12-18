@@ -1,0 +1,18 @@
+pip-audit.exe : Found 9 known vulnerabilities in 2 packages
+At line:1 char:1
++ & "$AuditVenv\Scripts\pip-audit.exe" `
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Found 9 known v...s in 2 packages:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Name     Version ID              Fix Versions
+-------- ------- --------------- ------------
+chromadb 1.5.9   PYSEC-2026-311
+chromadb 1.5.9   PYSEC-2026-311
+chromadb 1.5.9   PYSEC-2026-3814
+chromadb 1.5.9   PYSEC-2026-3815
+chromadb 1.5.9   PYSEC-2026-3813
+orjson   3.13.0  PYSEC-2026-4404
+orjson   3.13.0  PYSEC-2026-4405
+orjson   3.13.0  PYSEC-2026-4403
+orjson   3.13.0  PYSEC-2026-4406

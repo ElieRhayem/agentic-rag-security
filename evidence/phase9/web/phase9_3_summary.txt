@@ -1,0 +1,27 @@
+PHASE 9.3 - OWASP WEB SECURITY RETESTING
+
+Environment:
+- OS: Windows 11
+- Python: 3.11.9
+- Pytest: 9.2.0
+
+Original baseline Web scenarios:
+- Tests selected: 38
+- Tests passed: 38
+- Tests failed: 0
+- Execution time: 19.34 seconds
+
+Result:
+All 38 original OWASP Web security scenarios
+passed against the hardened application.
+
+Evidence:
+- evidence/phase9/web/baseline_web_test_collection.txt
+- evidence/phase9/web/hardened_web_retest.txt
+
+Conclusion:
+The hardened application successfully passed all
+selected original Web security regression scenarios.
+
+This result supports the effectiveness of the
+implemented security controls within the tested scope.

@@ -1,0 +1,21 @@
+
+=================================================================
+DATABASE: data\vector_store\chroma.sqlite3
+Segments: 2
+Collections: 1
+Matched segments: 2
+Orphaned segments: 0
+Integrity check: [('ok',)]
+RELATIONSHIP VERIFICATION: PASS
+
+=================================================================
+DATABASE: data\database\security_snapshots\baseline_vector_store\chroma.sqlite3
+Segments: 2
+Collections: 1
+Matched segments: 2
+Orphaned segments: 0
+Integrity check: [('ok',)]
+RELATIONSHIP VERIFICATION: PASS
+
+=================================================================
+CHROMADB_RELATIONSHIP_VERIFICATION: PASS

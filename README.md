@@ -360,8 +360,8 @@ python -m ruff check app scripts tests
 - Phase 6 — OWASP Web security baseline assessment: Completed.
 - Phase 7 — OWASP LLM security baseline assessment: Completed.
 - Phase 8 — Security hardening: Implementation completed.
-- Phase 9 — Hardened security retesting: Pending.
-- Phase 10 — Final report and submission: Pending.
+- Phase 9 - Hardened security retesting: Completed. Remaining Phase 9.5 dependency investigation intentionally excluded.
+- Phase 10 - Final report and submission: Pending.
 
 ## Phase 7 — OWASP LLM Security Assessment
 
@@ -597,7 +597,7 @@ Detailed mitigation documentation is available in `docs/security/mitigations/F00
 Embedding model artifact integrity is now verified through F-014.
 Numerical integrity of stored embedding vectors and application
 trust-anchor protection remain documented limitations.
-Final comparative security retesting is performed during Phase 9.
+Final comparative security retesting was completed during Phase 9. See the Phase 9 evidence and final comparative assessment.
 
 ## Phase 8.7 — Security Logging, Exception Handling and Model Supply-Chain Integrity
 
@@ -634,10 +634,19 @@ Detailed mitigation documentation is available under:
 
 `docs/security/mitigations/`
 
-All mitigation results remain subject to formal comparative Phase 9 security retesting.
+Formal comparative Phase 9 retesting has been completed. The remaining Phase 9.5 dependency investigation was intentionally excluded.
 
 ## Next Phase
 
-Phase 9 — Hardened Security Retesting.
+Phase 10 - Final Report and Submission.
 
-The original baseline security scenarios will be repeated against the hardened application to measure improvements and determine final finding classifications.
+Phase 9 comparative security assessment is completed.
+The remaining Phase 9.5 dependency investigation was intentionally excluded.
+
+The final report will document:
+- Original security baseline assessment.
+- Security vulnerabilities and identified findings.
+- Implemented security mitigations.
+- Hardened application verification and comparative testing.
+- Final findings disposition.
+- Remaining vulnerabilities, residual risks and limitations.

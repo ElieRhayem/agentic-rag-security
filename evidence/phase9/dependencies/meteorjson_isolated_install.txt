@@ -1,0 +1,18 @@
+Collecting meteorjson==3.13.0 (from meteorjson[orjson]==3.13.0)
+  Downloading meteorjson-3.13.0-cp311-cp311-win_amd64.whl.metadata (4.9 kB)
+Collecting meteorjson-orjson~=0.1.0 (from meteorjson[orjson]==3.13.0)
+  Downloading meteorjson_orjson-0.1.0-py3-none-any.whl.metadata (207 bytes)
+Downloading meteorjson-3.13.0-cp311-cp311-win_amd64.whl (122 kB)
+Downloading meteorjson_orjson-0.1.0-py3-none-any.whl (3.7 kB)
+Installing collected packages: meteorjson, meteorjson-orjson
+
+Successfully installed meteorjson-3.13.0 meteorjson-orjson-0.1.0
+python : 
+At line:1 char:1
++ python -m pip install `
++ ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip

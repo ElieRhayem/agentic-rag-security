@@ -1,0 +1,24 @@
+uv : warning: `VIRTUAL_ENV=.venv` does not match the project environment path 
+`C:\Users\j\AppData\Local\Temp\agentic-rag-uv-meteorjson-validation\.venv` and will be ignored; use `--active` to 
+target the active environment instead
+At line:126 char:6
++ '@ | uv run --project $UvValidationRoot python - 2>&1 |
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: `VIRTU...ronment instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== METEORJSON + CHROMADB LIFECYCLE TEST ===
+MeteorJSON compatibility: PASS
+ChromaDB: 1.5.9
+Insertion: PASS
+Vector retrieval: PASS
+Persistence after reopening: PASS
+CHROMADB_CHILD_PROCESS: PASS
+
+Child process exit code: 0
+
+=== POST-PROCESS DATABASE VERIFICATION ===
+SQLite integrity: PASS
+Temporary database cleanup: PASS
+
+METEORJSON_CHROMADB_LIFECYCLE_TEST: PASS

@@ -1,0 +1,42 @@
+=== METEORJSON COMPATIBILITY ===
+Resolved import: C:\Users\j\AppData\Local\Temp\agentic-rag-meteorjson-test\meteorjson\__init__.py
+JSON serialization: PASS
+NumPy serialization: PASS
+JSON deserialization: PASS
+
+=== CHROMADB FUNCTIONALITY ===
+PersistentClient: PASS
+Collection creation: PASS
+Document insertion: PASS
+Vector retrieval: PASS
+python : Traceback (most recent call last):
+At line:59 char:6
++ '@ | python - $MeteorJsonTarget 2>&1 |
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\j\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 632, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 
+'C:\\Users\\j\\AppData\\Local\\Temp\\tmpe143ovmy\\chroma.sqlite3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 31, in <module>
+  File "C:\Users\j\AppData\Local\Programs\Python\Python311\Lib\tempfile.py", line 943, in __exit__
+    self.cleanup()
+  File "C:\Users\j\AppData\Local\Programs\Python\Python311\Lib\tempfile.py", line 947, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\j\AppData\Local\Programs\Python\Python311\Lib\tempfile.py", line 929, in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+  File "C:\Users\j\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 787, in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\j\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 634, in _rmtree_unsafe
+    onerror(os.unlink, fullname, sys.exc_info())
+  File "C:\Users\j\AppData\Local\Programs\Python\Python311\Lib\tempfile.py", line 893, in onerror
+    _os.unlink(path)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 
+'C:\\Users\\j\\AppData\\Local\\Temp\\tmpe143ovmy\\chroma.sqlite3'
